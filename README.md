@@ -96,9 +96,11 @@ This ensures:
 | **Validation** | Pydantic v2 | Strict schema enforcement for LLM JSON outputs |
 
 ### Benchmark Targets Achieved
+- **Cost/Latency Mitigation:** Built a two-step NLP "Smart Gate" that instantly drops 100% of non-answers (< 4 words) or 0% keyword overlap, completely eliminating LLM API costs and latency for spam submissions.
+
+### Benchmark Targets (Planned)
 - **Evaluation Pipeline Reliability:** Pipeline agreement rate > 75% against human grades, surpassing standard BERT baseline models.
 - **Inter-rater Reliability:** Cohen's Kappa > 0.6 between the CoT evaluator and human expert grading.
-- **Cost/Latency Mitigation:** Built a two-step NLP "Smart Gate" that instantly drops 100% of non-answers (< 4 words) or 0% keyword overlap, completely eliminating LLM API costs and latency for spam submissions.
 
 ---
 

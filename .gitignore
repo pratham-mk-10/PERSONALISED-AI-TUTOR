@@ -66,6 +66,8 @@ coverage/
 .vscode/
 .idea/
 *.code-workspace
+.claude/
+.mcp.json
 
 # OS files
 .DS_Store
