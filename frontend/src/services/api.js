@@ -255,4 +255,111 @@ export const evalDescriptiveAnswer = async ({ studentId, questionId, studentAnsw
     throw new Error(`Evaluation failed (${res.status}): ${text}`);
   }
   return res.json();
-};
+};
+
+// ── Material AI Tutor APIs ──
+
+export const uploadMaterialFile = async (file, sessionId = "default") => {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("session_id", sessionId);
+
+  const res = await fetch(`${BASE_URL}/api/material/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Failed to upload file (${res.status}): ${text}`);
+  }
+
+  return res.json();
+};
+
+export const chatWithMaterial = async ({ sessionId = "default", message, materialIds = null }) => {
+  const res = await fetch(`${BASE_URL}/api/material/chat`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      session_id: sessionId,
+      message,
+      material_ids: materialIds,
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Failed to get response (${res.status}): ${text}`);
+  }
+
+  return res.json();
+};
+
+export const listSessionMaterials = async (sessionId = "default") => {
+  const res = await fetch(`${BASE_URL}/api/material/${encodeURIComponent(sessionId)}/list`);
+  if (!res.ok) {
+    return { materials: [] };
+  }
+  return res.json();
+};
+
+export const deleteMaterialFile = async (sessionId = "default", materialId) => {
+  const res = await fetch(`${BASE_URL}/api/material/${encodeURIComponent(sessionId)}/${encodeURIComponent(materialId)}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Failed to delete material (${res.status}): ${text}`);
+  }
+  return res.json();
+};
+
+export const generateMaterialSlideDeck = async ({ sessionId = "default", mode = "quick", materialIds = null }) => {
+  const res = await fetch(`${BASE_URL}/api/material/slides/generate`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      session_id: sessionId,
+      mode,
+      material_ids: materialIds,
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Failed to generate slide deck (${res.status}): ${text}`);
+  }
+
+  return res.json();
+};
+
+export const getSessionSlideDeck = async (sessionId = "default", mode = null) => {
+  const query = mode ? `?mode=${encodeURIComponent(mode)}` : "";
+  const res = await fetch(`${BASE_URL}/api/material/${encodeURIComponent(sessionId)}/slides${query}`);
+  if (!res.ok) {
+    return null;
+  }
+  return res.json();
+};
+
+export const getSlidePodcastAudioUrl = (sessionId = "default", slideIndex = 0, mode = null) => {
+  const query = mode ? `?mode=${encodeURIComponent(mode)}` : "";
+  return `${BASE_URL}/api/material/${encodeURIComponent(sessionId)}/slides/${slideIndex}/podcast/audio${query}`;
+};
+
+export const fetchSlidePodcastTiming = async (sessionId = "default", slideIndex = 0, mode = null) => {
+  const query = mode ? `?mode=${encodeURIComponent(mode)}` : "";
+  const res = await fetch(`${BASE_URL}/api/material/${encodeURIComponent(sessionId)}/slides/${slideIndex}/podcast/timing${query}`);
+  if (!res.ok) {
+    return null;
+  }
+  return res.json();
+};
+
+
+

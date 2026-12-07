@@ -4,9 +4,14 @@ from pathlib import Path
 from typing import Any
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
+
+try:
+    from material_agent import MaterialTutorAgent
+except ImportError:
+    from backend.material_agent import MaterialTutorAgent
 
 try:
     from database.models import (
@@ -141,6 +146,8 @@ get_template_quiz_scope = getattr(_content_agent_module, "get_template_quiz_scop
 pick_svg_template = getattr(_content_agent_module, "pick_svg_template", lambda _topic, _tag=None: None)
 pick_svg_variant = getattr(_content_agent_module, "pick_svg_variant", lambda _tag=None: None)
 content_agent = ContentAgent(get_connection)
+# Material Tutor agent instance with multi-model Gemini Flash adapter
+material_tutor_agent = MaterialTutorAgent()
 
 
 class GetQuestionsRequest(BaseModel):
@@ -1044,4 +1051,159 @@ async def text_to_speech(text: str, voice: str = "en-IN-PrabhatNeural"):
         return Response(content=bytes(audio_data), media_type="audio/mpeg")
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
+
+
+# ── Material AI Tutor Endpoints (In-Memory Extensible Agent) ──
+
+class MaterialChatRequest(BaseModel):
+    session_id: str = "default"
+    message: str
+    material_ids: list[str] | None = None
+
+
+@router.post("/api/material/upload")
+async def upload_material(
+    file: UploadFile = File(...),
+    session_id: str = Form("default"),
+):
+    try:
+        content_bytes = await file.read()
+        res = material_tutor_agent.process_upload(
+            session_id=session_id,
+            filename=file.filename or "uploaded_file",
+            content_bytes=content_bytes,
+            mime_type=file.content_type or "",
+        )
+        return res
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to process upload: {str(exc)}")
+
+
+@router.post("/api/material/chat")
+async def chat_with_material(req: MaterialChatRequest):
+    if not req.message.strip():
+        raise HTTPException(status_code=400, detail="Message cannot be empty")
+    try:
+        res = material_tutor_agent.answer_query(
+            session_id=req.session_id,
+            student_query=req.message,
+            material_ids=req.material_ids,
+        )
+        return res
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to generate answer: {str(exc)}")
+
+
+@router.get("/api/material/{session_id}/list")
+async def list_session_materials(session_id: str):
+    records = material_tutor_agent.cache.get_session_materials(session_id)
+    return {
+        "materials": [
+            {
+                "material_id": r.material_id,
+                "filename": r.filename,
+                "page_count": r.page_count,
+                "created_at": r.created_at,
+            }
+            for r in records
+        ]
+    }
+
+
+@router.delete("/api/material/{session_id}/{material_id}")
+async def delete_session_material(session_id: str, material_id: str):
+    deleted = material_tutor_agent.cache.delete_material(session_id, material_id)
+    return {"deleted": deleted, "material_id": material_id}
+
+
+class MaterialSlidesRequest(BaseModel):
+    session_id: str = "default"
+    mode: str = "quick"  # "quick" or "detailed"
+    material_ids: list[str] | None = None
+
+
+@router.post("/api/material/slides/generate")
+async def generate_material_slides(req: MaterialSlidesRequest):
+    try:
+        res = material_tutor_agent.generate_slide_deck(
+            session_id=req.session_id,
+            mode=req.mode,
+            material_ids=req.material_ids,
+        )
+        if res.get("status") == "need_materials":
+            raise HTTPException(status_code=400, detail=res.get("error", "No materials found"))
+        return res
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to generate slide deck: {str(exc)}")
+
+
+@router.get("/api/material/{session_id}/slides")
+async def get_session_slides(session_id: str, mode: str | None = None):
+    deck = material_tutor_agent.cache.get_slide_deck(session_id, mode=mode)
+    if not deck:
+        raise HTTPException(status_code=404, detail="No generated slides found for this session")
+    return deck
+
+
+# ── NotebookLM Dual-Host Podcast Audio Endpoints ──
+
+@router.get("/api/material/{session_id}/slides/{slide_index}/podcast/audio")
+async def get_slide_podcast_audio(session_id: str, slide_index: int, mode: str | None = None):
+    """
+    Streams multi-voice audio (Dr. Sarah & Alex) for the given slide.
+    Uses cached disk storage with instant sub-millisecond retrieval on repeat listens.
+    """
+    from backend.material_agent.podcast_audio import get_or_create_podcast_audio, ensure_slide_dialogue
+
+    deck = material_tutor_agent.cache.get_slide_deck(session_id, mode=mode)
+    if not deck or "slides" not in deck or not deck["slides"]:
+        raise HTTPException(status_code=404, detail="Slide deck not found for this session")
+
+    slides = deck["slides"]
+    if slide_index < 0 or slide_index >= len(slides):
+        raise HTTPException(status_code=400, detail=f"Slide index {slide_index} out of bounds (0-{len(slides)-1})")
+
+    slide = slides[slide_index]
+    dialogue = ensure_slide_dialogue(slide)
+
+    try:
+        audio_bytes, _ = await get_or_create_podcast_audio(
+            dialogue, cache_prefix=f"{session_id}_{mode or 'deck'}_slide_{slide_index}"
+        )
+        return Response(content=audio_bytes, media_type="audio/mpeg")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Podcast synthesis failed: {str(exc)}")
+
+
+@router.get("/api/material/{session_id}/slides/{slide_index}/podcast/timing")
+async def get_slide_podcast_timing(session_id: str, slide_index: int, mode: str | None = None):
+    """
+    Returns dialogue turn boundaries, timestamps, and active speaker metadata
+    for precise real-time avatar highlighting and subtitle synchronization.
+    """
+    from backend.material_agent.podcast_audio import get_or_create_podcast_audio, ensure_slide_dialogue
+
+    deck = material_tutor_agent.cache.get_slide_deck(session_id, mode=mode)
+    if not deck or "slides" not in deck or not deck["slides"]:
+        raise HTTPException(status_code=404, detail="Slide deck not found for this session")
+
+    slides = deck["slides"]
+    if slide_index < 0 or slide_index >= len(slides):
+        raise HTTPException(status_code=400, detail=f"Slide index {slide_index} out of bounds (0-{len(slides)-1})")
+
+    slide = slides[slide_index]
+    dialogue = ensure_slide_dialogue(slide)
+
+    try:
+        _, metadata = await get_or_create_podcast_audio(
+            dialogue, cache_prefix=f"{session_id}_{mode or 'deck'}_slide_{slide_index}"
+        )
+        return metadata
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Podcast timing extraction failed: {str(exc)}")
+
+
+
 
