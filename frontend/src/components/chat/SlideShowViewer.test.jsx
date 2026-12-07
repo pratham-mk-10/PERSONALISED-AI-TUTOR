@@ -86,4 +86,27 @@ describe("SlideShowViewer Component", () => {
     render(<SlideShowViewer deck={mockDeck} isOpen={true} initialMode="panel" onClose={() => {}} />);
     expect(screen.queryByText("Deterministic Physics Simulation")).toBeNull();
   });
+
+  it("renders LaTeX formulas and subscripts cleanly in human-readable form", () => {
+    const latexDeck = {
+      ...mockDeck,
+      slides: [
+        {
+          ...mockDeck.slides[0],
+          formula: "\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}",
+          bullets: ["First Law: angle of incidence equals angle of reflection (θ_i = θ_r)."],
+        },
+      ],
+    };
+
+    const { container } = render(
+      <SlideShowViewer deck={latexDeck} isOpen={true} initialMode="panel" onClose={() => {}} />
+    );
+
+    const katexHtml = container.querySelector(".katex-html");
+    expect(container.querySelector(".katex")).toBeTruthy();
+    expect(katexHtml).toBeTruthy();
+    expect(katexHtml.textContent).not.toContain("\\frac");
+    expect(container.querySelectorAll("sub").length).toBe(2);
+  });
 });

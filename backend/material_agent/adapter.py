@@ -99,6 +99,7 @@ class ResilientLLMAdapter(BaseLLMAdapter):
         user_prompt: str,
         history: Optional[List[dict]] = None,
         max_tokens: int = 8192,
+        json_mode: bool = False,
     ) -> str:
         try:
             return call_llm(
@@ -107,6 +108,7 @@ class ResilientLLMAdapter(BaseLLMAdapter):
                 history=history,
                 temperature=0.4,
                 max_tokens=max_tokens,
+                json_mode=json_mode,
             )
         except RuntimeError as exc:
             # Gateway exhausted all providers — return a user-facing message

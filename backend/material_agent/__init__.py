@@ -3,6 +3,13 @@ from .cache import SessionMaterialCache
 from .parser import DocumentParser
 from .schema import SlideDeck, SlideItem, VisualWidget
 from .service import MaterialTutorAgent
+from .vector_store import (
+    BaseEmbeddingProvider,
+    ChunkRecord,
+    InMemoryVectorIndex,
+    OnnxEmbeddingProvider,
+    RetrievedChunk,
+)
 
 __all__ = [
     "BaseLLMAdapter",
@@ -12,6 +19,11 @@ __all__ = [
     "SessionMaterialCache",
     "DocumentParser",
     "MaterialTutorAgent",
+    "BaseEmbeddingProvider",
+    "InMemoryVectorIndex",
+    "OnnxEmbeddingProvider",
+    "ChunkRecord",
+    "RetrievedChunk",
     "VisualWidget",
     "SlideItem",
     "SlideDeck",

@@ -24,16 +24,44 @@ CACHE_DIR = os.path.join(os.path.dirname(__file__), "..", "cache", "podcast")
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 
+def clean_spoken_text(text: str) -> str:
+    """Strip Markdown/LaTeX artifacts so dialogue reads naturally on screen and in audio."""
+    if not text:
+        return ""
+    t = str(text)
+    # Remove markdown formatting markers
+    t = re.sub(r"\*\*\*([^*]+)\*\*\*", r"\1", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"\1", t)
+    t = re.sub(r"(?<!\w)\*([^*\n]+)\*(?!\w)", r"\1", t)
+    t = t.replace("`", "")
+    # Remove math delimiters
+    t = t.replace("$$", "").replace("$", "").replace("\\(", "").replace("\\)", "").replace("\\[", "").replace("\\]", "")
+    # Replace common LaTeX commands with readable forms
+    t = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"\1 / \2", t)
+    t = re.sub(r"\\text\{([^}]+)\}", r"\1", t)
+    t = t.replace("\\theta", "theta").replace("\\alpha", "alpha").replace("\\beta", "beta")
+    t = t.replace("\\angle", "angle ").replace("\\times", "times").replace("\\cdot", "times")
+    t = t.replace("\\sin", "sin").replace("\\cos", "cos").replace("\\tan", "tan")
+    t = t.replace("\\quad", " ")
+    t = t.replace("θ", "theta ").replace("∠", "angle ")
+    # Clean single-letter/greek subscripts like theta_i or n_1
+    t = re.sub(r"\b([A-Za-z]+)_([A-Za-z0-9]{1,3})\b", r"\1 \2", t)
+    # Remove any leftover lone backslashes before commands
+    t = re.sub(r"\\([A-Za-z]+)", r"\1", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
 def _clean_phonetics(text: str) -> str:
     """Fix common mathematical and physics pronunciation quirks in neural TTS."""
-    t = text
+    t = clean_spoken_text(text)
     t = re.sub(r"\bangles\b", "an-gles", t, flags=re.IGNORECASE)
     t = re.sub(r"\bsin\b", "sine", t, flags=re.IGNORECASE)
     t = re.sub(r"\bcos\b", "cosine", t, flags=re.IGNORECASE)
     t = re.sub(r"\btan\b", "tangent", t, flags=re.IGNORECASE)
     t = re.sub(r"\b(\d+)\s*\^\s*2\b", r"\1 squared", t)
     t = re.sub(r"\b(\d+)\s*\^\s*3\b", r"\1 cubed", t)
-    t = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"\1 divided by \2", t)
+    t = re.sub(r"(\w+)\s*/\s*(\w+)", r"\1 over \2", t)
     return t
 
 
@@ -46,15 +74,17 @@ def ensure_slide_dialogue(slide: Dict[str, Any]) -> List[Dict[str, Any]]:
     """
     raw_dialogue = slide.get("podcast_dialogue")
     if raw_dialogue and isinstance(raw_dialogue, list) and len(raw_dialogue) >= 2:
-        return [
-            t.model_dump() if hasattr(t, "model_dump") else (t if isinstance(t, dict) else dict(t))
-            for t in raw_dialogue
-        ]
+        cleaned_turns = []
+        for t in raw_dialogue:
+            d = t.model_dump() if hasattr(t, "model_dump") else (t if isinstance(t, dict) else dict(t))
+            d["text"] = clean_spoken_text(d.get("text", ""))
+            cleaned_turns.append(d)
+        return cleaned_turns
 
     title = slide.get("title", "this concept")
-    narration = slide.get("narration_script", "")
-    takeaway = slide.get("key_takeaway", "")
-    formula = slide.get("formula", "")
+    narration = clean_spoken_text(slide.get("narration_script", ""))
+    takeaway = clean_spoken_text(slide.get("key_takeaway", ""))
+    formula = clean_spoken_text(slide.get("formula", ""))
     bullets = slide.get("bullets", [])
 
     turn_1_text = (
@@ -68,7 +98,7 @@ def ensure_slide_dialogue(slide: Dict[str, Any]) -> List[Dict[str, Any]]:
             f"Dr. Sarah, looking at the formula {formula}, what's the key thing students usually trip over here?"
         )
     elif bullets and len(bullets) > 0:
-        first_bullet = bullets[0]
+        first_bullet = clean_spoken_text(bullets[0])
         turn_2_text = (
             f"Dr. Sarah, what's the intuition behind this: {first_bullet}?"
         )
@@ -87,17 +117,17 @@ def ensure_slide_dialogue(slide: Dict[str, Any]) -> List[Dict[str, Any]]:
         {
             "speaker": "host_1",
             "speaker_name": "Dr. Sarah",
-            "text": turn_1_text,
+            "text": clean_spoken_text(turn_1_text),
         },
         {
             "speaker": "host_2",
             "speaker_name": "Alex",
-            "text": turn_2_text,
+            "text": clean_spoken_text(turn_2_text),
         },
         {
             "speaker": "host_1",
             "speaker_name": "Dr. Sarah",
-            "text": turn_3_text,
+            "text": clean_spoken_text(turn_3_text),
         },
     ]
 

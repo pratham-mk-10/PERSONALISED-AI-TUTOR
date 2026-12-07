@@ -1104,6 +1104,8 @@ async def list_session_materials(session_id: str):
                 "filename": r.filename,
                 "page_count": r.page_count,
                 "created_at": r.created_at,
+                "indexing_status": material_tutor_agent.vector_index.get_indexing_status(r.material_id),
+                "chunk_count": material_tutor_agent.vector_index.get_chunk_count(r.material_id),
             }
             for r in records
         ]
@@ -1112,7 +1114,7 @@ async def list_session_materials(session_id: str):
 
 @router.delete("/api/material/{session_id}/{material_id}")
 async def delete_session_material(session_id: str, material_id: str):
-    deleted = material_tutor_agent.cache.delete_material(session_id, material_id)
+    deleted = material_tutor_agent.delete_material(session_id, material_id)
     return {"deleted": deleted, "material_id": material_id}
 
 

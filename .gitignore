@@ -76,6 +76,10 @@ Thumbs.db
 *.tmp
 *.swp
 backend/env
+backend/cache/vectors/
+backend/models/
+*.onnx
+*.onnx_data
 
 Review1-phase3_ppt.pptx.pdf
 

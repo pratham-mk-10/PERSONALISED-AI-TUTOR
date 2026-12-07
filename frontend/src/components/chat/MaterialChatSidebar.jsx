@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import SlideShowViewer from "./SlideShowViewer";
+import FormattedMarkdown from "../common/FormattedContent";
 import { generateMaterialSlideDeck } from "../../services/api";
 
 /**
@@ -52,57 +53,6 @@ function fileIcon(file) {
   if (type.startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(name)) return "🖼️";
   if (type.includes("word") || name.endsWith(".docx")) return "📝";
   return "📎";
-}
-
-function renderFormattedMessage(text) {
-  if (!text) return null;
-  const lines = text.split("\n");
-  return lines.map((line, lIdx) => {
-    const parts = [];
-    const regex = /(\*\*.*?\*\*|`.*?`)/g;
-    let lastIndex = 0;
-    let match;
-
-    while ((match = regex.exec(line)) !== null) {
-      if (match.index > lastIndex) {
-        parts.push(line.substring(lastIndex, match.index));
-      }
-      const token = match[0];
-      if (token.startsWith("**") && token.endsWith("**")) {
-        parts.push(
-          <strong key={`${lIdx}-${match.index}`} style={{ fontWeight: 600, color: "#F8FAFC" }}>
-            {token.slice(2, -2)}
-          </strong>
-        );
-      } else if (token.startsWith("`") && token.endsWith("`")) {
-        parts.push(
-          <code
-            key={`${lIdx}-${match.index}`}
-            style={{
-              background: "rgba(255,255,255,0.08)",
-              padding: "1px 5px",
-              borderRadius: "4px",
-              fontSize: "12px",
-              color: "#93C5FD",
-              fontFamily: "monospace",
-            }}
-          >
-            {token.slice(1, -1)}
-          </code>
-        );
-      }
-      lastIndex = regex.lastIndex;
-    }
-    if (lastIndex < line.length) {
-      parts.push(line.substring(lastIndex));
-    }
-
-    return (
-      <div key={lIdx} style={{ minHeight: line.trim() ? "auto" : "8px" }}>
-        {parts.length > 0 ? parts : "\u00A0"}
-      </div>
-    );
-  });
 }
 
 export default function MaterialChatSidebar({
@@ -543,7 +493,7 @@ export default function MaterialChatSidebar({
                     ...(isUser ? styles.userBubble : styles.agentBubble),
                   }}
                 >
-                  {isUser ? msg.text : renderFormattedMessage(msg.text)}
+                  {isUser ? msg.text : <FormattedMarkdown text={msg.text} />}
                 </div>
               </div>
             );
@@ -859,15 +809,14 @@ const styles = {
     whiteSpace: "pre-wrap",
   },
   agentBubble: {
-    maxWidth: "85%",
+    maxWidth: "88%",
     padding: "12px 16px",
     borderRadius: "18px 18px 18px 4px",
     backgroundColor: "#1E293B",
     color: "#E2E8F0",
     fontSize: "14px",
-    lineHeight: 1.5,
+    lineHeight: 1.55,
     wordBreak: "break-word",
-    whiteSpace: "pre-wrap",
   },
 
   /* Typing dots */

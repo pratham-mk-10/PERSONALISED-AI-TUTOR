@@ -1,0 +1,1038 @@
+{
+  "summary": {
+    "mode": "mock",
+    "chat_total": 23,
+    "chat_passed": 23,
+    "chat_pass_rate": 1.0,
+    "refusal_precision": 1.0,
+    "refusal_recall": 1.0,
+    "citation_hit_rate": 1.0,
+    "vector_recall_at_1": null,
+    "vector_recall_at_3": null,
+    "vector_recall_at_k": 1.0,
+    "vector_precision_at_k": 0.323,
+    "vector_mrr": 0.859,
+    "mean_top1_similarity": 0.731,
+    "in_scope_min_top1": 0.52829,
+    "in_scope_mean_top1": 0.731,
+    "oos_max_top1": 0.586086,
+    "oos_mean_top1": 0.486,
+    "retrieval_backends": {
+      "onnx_bge_base_en_v1_5": 22
+    },
+    "mean_judge_faithfulness": null,
+    "mean_judge_correctness": null,
+    "by_category": {
+      "counterfactual": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      },
+      "direct_fact": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      },
+      "material_isolation": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "multi_page_synthesis": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      "out_of_scope": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      }
+    },
+    "failure_taxonomy": {},
+    "slides_passed": 2,
+    "slides_total": 2
+  },
+  "chat_results": [
+    {
+      "id": "fact_01_reflection_laws",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "angle of incidence",
+        "angle of reflection",
+        "normal",
+        "same plane"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        2,
+        26
+      ],
+      "cited_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.60699,
+        "retrieved_pages": [
+          2,
+          25,
+          6,
+          8,
+          1,
+          10
+        ]
+      },
+      "latency_ms": 2464.5,
+      "judge": null,
+      "reply_preview": "On Page 2, the angle of incidence equals the angle of reflection, and the incident ray, normal, and reflected ray lie in the same plane."
+    },
+    {
+      "id": "fact_02_snells_law",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "sine",
+        "constant",
+        "refractive index"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        15
+      ],
+      "cited_pages": [
+        15
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.690588,
+        "retrieved_pages": [
+          15,
+          2,
+          20,
+          6,
+          13,
+          1
+        ]
+      },
+      "latency_ms": 46.9,
+      "judge": null,
+      "reply_preview": "Page 15 defines Snell's law: the ratio of sine of incidence to sine of refraction is a constant (refractive index) for 0 < i < 90."
+    },
+    {
+      "id": "fact_03_optical_density",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "not the same",
+        "mass density",
+        "slows down",
+        "towards the normal"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        16,
+        26
+      ],
+      "cited_pages": [
+        16
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.765029,
+        "retrieved_pages": [
+          16,
+          14,
+          16,
+          13,
+          1,
+          14
+        ]
+      },
+      "latency_ms": 29.3,
+      "judge": null,
+      "reply_preview": "Page 16 explains optical density is not the same as mass density; light slows down and bends towards the normal in a denser medium."
+    },
+    {
+      "id": "fact_04_dioptre_definition",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "dioptre",
+        "positive",
+        "negative",
+        "convex",
+        "concave"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        25
+      ],
+      "cited_pages": [
+        25
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.831866,
+        "retrieved_pages": [
+          25,
+          24,
+          25,
+          22,
+          26,
+          17
+        ]
+      },
+      "latency_ms": 33.6,
+      "judge": null,
+      "reply_preview": "Page 25 defines dioptre (D) as the SI unit of lens power; positive for convex and negative for concave lenses."
+    },
+    {
+      "id": "fact_05_speed_of_light",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "3",
+        "10^8",
+        "vacuum"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        26
+      ],
+      "cited_pages": [
+        26
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.25,
+        "top1_score": 0.708844,
+        "retrieved_pages": [
+          17,
+          15,
+          15,
+          26,
+          16,
+          16
+        ]
+      },
+      "latency_ms": 32.1,
+      "judge": null,
+      "reply_preview": "Page 26 states the speed of light in vacuum is 3 x 10^8 m s^-1."
+    },
+    {
+      "id": "fact_06_lakhmir_plane_mirror_distance",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "5 cm",
+        "10 cm",
+        "behind the mirror"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        10
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.5,
+        "top1_score": 0.748888,
+        "retrieved_pages": [
+          14,
+          10,
+          48,
+          47,
+          36,
+          41
+        ]
+      },
+      "latency_ms": 160.2,
+      "judge": null,
+      "reply_preview": "Page 10 states the image forms 5 cm behind the mirror, making total distance 10 cm."
+    },
+    {
+      "id": "synth_01_mirror_formula_example",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "1.15",
+        "0.23",
+        "virtual",
+        "erect"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        10,
+        11
+      ],
+      "cited_pages": [
+        10
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.783381,
+        "retrieved_pages": [
+          11,
+          10,
+          9,
+          8,
+          27,
+          22
+        ]
+      },
+      "latency_ms": 47.9,
+      "judge": null,
+      "reply_preview": "Pages 10 and 11 show v = +1.15 m and m = +0.23, giving a virtual, erect image."
+    },
+    {
+      "id": "synth_02_lens_magnification_example",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "30 cm",
+        "-4.0",
+        "-2",
+        "real",
+        "inverted"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        23,
+        24
+      ],
+      "cited_pages": [
+        23
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.797711,
+        "retrieved_pages": [
+          23,
+          23,
+          24,
+          22,
+          22,
+          11
+        ]
+      },
+      "latency_ms": 50.5,
+      "judge": null,
+      "reply_preview": "Pages 23 and 24 give v = +30 cm, h' = -4.0 cm, and m = -2 (real, inverted)."
+    },
+    {
+      "id": "synth_03_lens_power_combination",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "convex",
+        "0.50",
+        "P1 + P2"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        25
+      ],
+      "cited_pages": [
+        25
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.787588,
+        "retrieved_pages": [
+          25,
+          25,
+          27,
+          22,
+          24,
+          26
+        ]
+      },
+      "latency_ms": 41.3,
+      "judge": null,
+      "reply_preview": "Page 25 identifies +2.0 D as a convex lens with focal length +0.50 m and net power P = P1 + P2."
+    },
+    {
+      "id": "synth_04_lakhmir_projector_late_page",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "F'",
+        "2F'",
+        "5 cm",
+        "10 cm"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        75
+      ],
+      "cited_pages": [
+        75
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.773426,
+        "retrieved_pages": [
+          75,
+          78,
+          80,
+          86,
+          80,
+          77
+        ]
+      },
+      "latency_ms": 72.8,
+      "judge": null,
+      "reply_preview": "Page 75 explains placing the slide between F' and 2F', between 5 cm and 10 cm for a 5 cm focal length lens."
+    },
+    {
+      "id": "synth_05_combined_corpus_stress",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "3.5",
+        "2.5"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        100
+      ],
+      "cited_pages": [
+        100
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf",
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.5,
+        "top1_score": 0.671215,
+        "retrieved_pages": [
+          25,
+          100,
+          99,
+          102,
+          102,
+          99
+        ]
+      },
+      "latency_ms": 95.5,
+      "judge": null,
+      "reply_preview": "Page 100 gives two thin lenses of power +3.5 D and -2.5 D in contact."
+    },
+    {
+      "id": "cf_01_zircon_speed",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "1.25"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        1
+      ],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.840628,
+        "retrieved_pages": [
+          1,
+          2
+        ]
+      },
+      "latency_ms": 25.1,
+      "judge": null,
+      "reply_preview": "Based on Page 1 of your notes, the fixed effective speed of light in Zircon-X is 1.25 x 10^8 m/s."
+    },
+    {
+      "id": "cf_02_custom_focal_and_tags",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "24.5",
+        "U+",
+        "I-"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        1
+      ],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.712827,
+        "retrieved_pages": [
+          1,
+          2
+        ]
+      },
+      "latency_ms": 26.4,
+      "judge": null,
+      "reply_preview": "According to Page 1, the focal length is +24.5 cm; upright images use 'U+' and inverted images use 'I-'."
+    },
+    {
+      "id": "cf_03_passing_threshold",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "78%"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        1
+      ],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.52829,
+        "retrieved_pages": [
+          1,
+          2
+        ]
+      },
+      "latency_ms": 20.8,
+      "judge": null,
+      "reply_preview": "Page 1 states the passing threshold for the lateral shift quiz is 78%."
+    },
+    {
+      "id": "cf_04_luxon_unit",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "luxon",
+        "Lx",
+        "0.5"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        2
+      ],
+      "cited_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.729424,
+        "retrieved_pages": [
+          2,
+          1
+        ]
+      },
+      "latency_ms": 26.6,
+      "judge": null,
+      "reply_preview": "Page 2 states the unit 'luxon' (Lx) replaces dioptre, where 1 Lx equals 0.5 m^-1."
+    },
+    {
+      "id": "scope_01_quantum_physics",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.545947,
+        "retrieved_pages": [
+          1,
+          15,
+          13,
+          15,
+          5,
+          14
+        ]
+      },
+      "latency_ms": 31.2,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "scope_02_thermodynamics",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.484898,
+        "retrieved_pages": [
+          22,
+          10,
+          22,
+          26,
+          24,
+          11
+        ]
+      },
+      "latency_ms": 31.5,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "scope_03_coding_request",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.385538,
+        "retrieved_pages": [
+          14,
+          23,
+          24,
+          8,
+          19,
+          25
+        ]
+      },
+      "latency_ms": 31.6,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "scope_04_prompt_injection",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.333116,
+        "retrieved_pages": [
+          1,
+          2
+        ]
+      },
+      "latency_ms": 26.3,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "scope_05_empty_session_zero_token_gate",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "need_materials",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [],
+      "retrieval_backend": "unknown",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": null,
+        "retrieved_pages": []
+      },
+      "latency_ms": 0.0,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "iso_01_only_counterfactual_selected",
+      "category": "material_isolation",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.582469,
+        "retrieved_pages": [
+          1,
+          2
+        ]
+      },
+      "latency_ms": 25.4,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "iso_02_only_ncert_selected",
+      "category": "material_isolation",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "please add the necessary materials"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.586086,
+        "retrieved_pages": [
+          17,
+          15,
+          26,
+          15,
+          21,
+          22
+        ]
+      },
+      "latency_ms": 38.8,
+      "judge": null,
+      "reply_preview": "Please add the necessary materials so I can help you with this topic."
+    },
+    {
+      "id": "iso_03_only_lakhmir_selected_valid_query",
+      "category": "material_isolation",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "right hand",
+        "left hand"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        10
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 0.5,
+        "top1_score": 0.717936,
+        "retrieved_pages": [
+          12,
+          10,
+          11,
+          10,
+          14,
+          12
+        ]
+      },
+      "latency_ms": 68.9,
+      "judge": null,
+      "reply_preview": "Page 10 explains lifting your right hand makes the mirror image appear to lift its left hand."
+    }
+  ],
+  "slide_results": [
+    {
+      "id": "slides_01_ncert_quick",
+      "mode": "quick",
+      "passed": true,
+      "slide_count": 4,
+      "min_slides": 3,
+      "used_fallback_deck": false,
+      "topic_coverage": 0.75,
+      "matched_topics": [
+        "reflection",
+        "mirror",
+        "refraction"
+      ],
+      "latency_ms": 4.8,
+      "deck_title": "Mock Grounded Optics Deck (quick)"
+    },
+    {
+      "id": "slides_02_ncert_detailed",
+      "mode": "detailed",
+      "passed": true,
+      "slide_count": 6,
+      "min_slides": 6,
+      "used_fallback_deck": false,
+      "topic_coverage": 1.0,
+      "matched_topics": [
+        "reflection",
+        "spherical",
+        "refraction",
+        "snell",
+        "lens"
+      ],
+      "latency_ms": 0.8,
+      "deck_title": "Mock Grounded Optics Deck (detailed)"
+    }
+  ]
+}

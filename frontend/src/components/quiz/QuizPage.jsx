@@ -11,6 +11,7 @@ import {
 } from "../../services/api";
 import { useSessionStore } from "../../state/sessionStore";
 import QuizVisualCorrection from "./QuizVisualCorrection";
+import FormattedMarkdown, { InlineRichText } from "../common/FormattedContent";
 
 
 const QUESTION_HISTORY_KEY = "apt_seen_question_ids";
@@ -436,15 +437,9 @@ const getPersonalization = (topicId, progress) => {
   };
 };
 
-const renderFormattedText = (text) => {
+const renderFormattedText = (text, tone = "dark") => {
   if (!text) return "";
-  const parts = String(text).split(/(\*\*.*?\*\*)/g);
-  return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={index} style={{ color: "#F8FAFC" }}>{part.slice(2, -2)}</strong>;
-    }
-    return part;
-  });
+  return <InlineRichText text={text} tone={tone} />;
 };
 
 const LESSON_TEXTS = {
@@ -1330,7 +1325,9 @@ const QuizPage = ({ onGoBackToLesson = null, onAdvanceToNextTopic = null }) => {
                 {currentPlayingKey === "misconception" ? "⏸ Stop Audio" : loadingTts === "misconception" ? "⏳ Loading..." : "🔊 Listen Feedback"}
               </button>
             </div>
-            <p style={{ margin: 0, color: "#1E293B" }}>{renderFormattedText(report.misconceptionExplanation)}</p>
+            <div style={{ margin: 0, color: "#1E293B" }}>
+              <FormattedMarkdown text={report.misconceptionExplanation} tone="light" />
+            </div>
           </div>
         )}
 
@@ -1354,7 +1351,9 @@ const QuizPage = ({ onGoBackToLesson = null, onAdvanceToNextTopic = null }) => {
               {currentPlayingKey === "reason" ? "⏸ Stop Audio" : loadingTts === "reason" ? "⏳ Loading..." : "🔊 Listen Feedback"}
             </button>
           </div>
-          <p style={{ marginBottom: "12px", color: "#D1D5DB", lineHeight: 1.6 }}>{renderFormattedText(report.reason)}</p>
+          <div style={{ marginBottom: "12px", color: "#D1D5DB", lineHeight: 1.6 }}>
+            <FormattedMarkdown text={report.reason} />
+          </div>
           <p style={{ margin: 0, color: "#9CA3AF" }}>
             <strong style={{ color: "#F8FAFC" }}>Focus Area:</strong> {report.focusArea}
           </p>
