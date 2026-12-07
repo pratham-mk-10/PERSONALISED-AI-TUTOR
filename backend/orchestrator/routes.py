@@ -27,6 +27,7 @@ try:
         create_user,
         get_user_by_username,
         get_student_topic_progress,
+        record_descriptive_progress,
     )
     from database.queries import fetch_descriptive_questions_by_topic
     from database.connection import get_connection
@@ -57,6 +58,7 @@ except ImportError:
         create_user,
         get_user_by_username,
         get_student_topic_progress,
+        record_descriptive_progress,
     )
     from backend.database.queries import fetch_descriptive_questions_by_topic
     from backend.database.connection import get_connection
@@ -915,9 +917,7 @@ def evaluate_descriptive_answer_route(req: DescriptiveEvaluationRequest):
         elif weighted_score >= 5.0:
             level = "intermediate"
             
-        update_student_level(req.student_id, level)
-        set_student_current_topic(req.student_id, question["topic"])
-        update_student_topic_resolution(req.student_id, question["topic"], tag)
+        record_descriptive_progress(req.student_id, question["topic"], level, tag)
         log_descriptive_attempt(
             student_id=req.student_id,
             topic=question["topic"],
