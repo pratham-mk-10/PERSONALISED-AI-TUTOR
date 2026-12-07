@@ -83,3 +83,6 @@ backend/models/
 
 Review1-phase3_ppt.pptx.pdf
 
+
+# Generated caches (TTS audio, podcast JSON): never commit
+backend/cache/
