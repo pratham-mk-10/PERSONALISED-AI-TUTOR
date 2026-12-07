@@ -52,13 +52,18 @@ def _cleanup(student_id: str) -> None:
         conn.close()
 
 
-def test_first_request_returns_generated_questions(student):
+def test_first_request_returns_generated_questions(student, monkeypatch):
     calls = []
 
     def generate(n):
         calls.append(n)
         return _make_questions("first", 5)
 
+    # Give this test a topic key with no stored questions. The real bank already
+    # holds questions for "Laws of Reflection" and "general" (unknown topics map to
+    # "general"), so either would be served from the bank and never generate.
+    empty_key = f"qa_empty_topic_{uuid.uuid4().hex[:8]}"
+    monkeypatch.setattr(qb, "topic_key_for", lambda _topic: empty_key)
     qs = qb.next_questions(student_id=student, topic=TOPIC, difficulty="easy", count=3, generate=generate)
     assert len(qs) == 3
     assert all(isinstance(q["id"], int) for q in qs)

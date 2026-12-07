@@ -313,6 +313,33 @@ def update_student_topic_resolution(student_id, topic, main_misconception):
 	return student
 
 
+def record_descriptive_progress(student_id, topic, level, main_misconception):
+	"""One read and one write equivalent to calling update_student_level,
+	set_student_current_topic and update_student_topic_resolution in turn."""
+	student = get_student(student_id)
+	student["level"] = level
+	student["current_topic"] = topic
+	if not topic:
+		upsert_student(student)
+		return student
+
+	completed = set(student.get("completed_topics", []))
+	unresolved = set(student.get("unresolved_topics", []))
+	if main_misconception and main_misconception != "none":
+		unresolved.add(topic)
+		completed.discard(topic)
+		status = "attempted"
+	else:
+		completed.add(topic)
+		unresolved.discard(topic)
+		status = "completed"
+	student["completed_topics"] = sorted(completed)
+	student["unresolved_topics"] = sorted(unresolved)
+	upsert_student(student)
+	upsert_student_topic_status(student_id, topic, status)
+	return student
+
+
 def log_student_behavior(
 	student_id,
 	topic,
