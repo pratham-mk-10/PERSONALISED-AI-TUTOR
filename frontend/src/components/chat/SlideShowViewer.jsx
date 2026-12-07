@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import SlidePhysicsWidget from "./SlidePhysicsWidgetRegistry";
 import SlidePodcastPlayer from "./SlidePodcastPlayer";
+import { InlineRichText, MathFormula } from "../common/FormattedContent";
 
 /**
  * SlideShowViewer — NotebookLM-style presentation viewer for study materials.
@@ -187,16 +188,22 @@ export default function SlideShowViewer({
             )}
 
             {/* Slide Title & Subtitle */}
-            <h1 style={styles.slideTitle}>{currentSlide.title}</h1>
+            <h1 style={styles.slideTitle}>
+              <InlineRichText text={currentSlide.title} />
+            </h1>
             {currentSlide.subtitle && (
-              <p style={styles.slideSubtitle}>{currentSlide.subtitle}</p>
+              <p style={styles.slideSubtitle}>
+                <InlineRichText text={currentSlide.subtitle} />
+              </p>
             )}
 
             {/* Formula spotlight if present */}
             {currentSlide.formula && (
               <div style={styles.formulaBox}>
                 <span style={styles.formulaLabel}>Key Equation / Law:</span>
-                <div style={styles.formulaContent}>{currentSlide.formula}</div>
+                <div style={styles.formulaContent}>
+                  <MathFormula formula={currentSlide.formula} displayMode={true} />
+                </div>
               </div>
             )}
 
@@ -206,7 +213,9 @@ export default function SlideShowViewer({
                 {currentSlide.bullets.map((bullet, bIdx) => (
                   <li key={bIdx} style={styles.bulletItem}>
                     <span style={styles.bulletDot}>✦</span>
-                    <span style={styles.bulletText}>{bullet}</span>
+                    <span style={styles.bulletText}>
+                      <InlineRichText text={bullet} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -217,7 +226,8 @@ export default function SlideShowViewer({
               <div style={styles.takeawayBanner}>
                 <span style={styles.takeawayIcon}>💡</span>
                 <span style={styles.takeawayText}>
-                  <strong>Core Takeaway:</strong> {currentSlide.key_takeaway}
+                  <strong>Core Takeaway:</strong>{" "}
+                  <InlineRichText text={currentSlide.key_takeaway} />
                 </span>
               </div>
             )}
@@ -237,7 +247,7 @@ export default function SlideShowViewer({
                 <div style={styles.conceptVisualIcon}>🔬</div>
                 <h4 style={styles.conceptVisualTitle}>Concept Deep Dive</h4>
                 <p style={styles.conceptVisualText}>
-                  {currentSlide.visual_widget.caption}
+                  <InlineRichText text={currentSlide.visual_widget.caption} />
                 </p>
               </div>
             </aside>
@@ -531,11 +541,11 @@ const styles = {
     marginBottom: "4px",
   },
   formulaContent: {
-    fontSize: "18px",
-    fontWeight: 700,
+    fontSize: "20px",
+    fontWeight: 600,
     color: "#FFFFFF",
-    fontFamily: "monospace",
-    letterSpacing: "0.5px",
+    lineHeight: 1.5,
+    paddingTop: "4px",
   },
 
   /* Bullets */

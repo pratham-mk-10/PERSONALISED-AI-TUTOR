@@ -44,6 +44,7 @@ _MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions"
 # Ordered preference list — tested top-to-bottom; working model is cached
 _GEMINI_CANDIDATES: List[str] = [
     "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
     "gemini-flash-latest",
 ]
@@ -232,13 +233,9 @@ def call_llm(
         except urllib_error.HTTPError as e:
             err_msg = _parse_http_error(e)
             _log_terminal(f"❌ Cached model '{cached}' failed (HTTP {e.code}): {err_msg}")
-            if e.code in (404, 410):
-                _set_active_model(None)
-            elif e.code == 429:
-                _log_terminal("⚠️ Gemini quota / rate-limited (HTTP 429) — switching to Mistral")
-                gemini_key = ""  # skip remaining Gemini candidates
-            else:
-                _set_active_model(None)
+            _set_active_model(None)
+            if e.code == 429:
+                _log_terminal("⚠️ Rate-limited on cached model — falling back through remaining Gemini models")
         except Exception as exc:
             _log_terminal(f"⚠️ Cached model '{cached}' network error ({type(exc).__name__}): {exc}")
             _set_active_model(None)
@@ -260,8 +257,7 @@ def call_llm(
                 err_msg = _parse_http_error(e)
                 _log_terminal(f"❌ Gemini model '{model}' failed (HTTP {e.code}): {err_msg}")
                 if e.code == 429:
-                    _log_terminal(f"⚠️ Gemini rate-limited on '{model}' — skipping to Mistral")
-                    break
+                    _log_terminal(f"⚠️ Rate-limited on '{model}' — trying next Gemini fallback")
             except Exception as exc:
                 _log_terminal(f"⚠️ Gemini model '{model}' failed ({type(exc).__name__}): {exc}")
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { getSlidePodcastAudioUrl, fetchSlidePodcastTiming } from "../../services/api";
+import { InlineRichText } from "../common/FormattedContent";
 
 /**
  * SlidePodcastPlayer — NotebookLM-Style 2-Host AI Podcast Audio Engine.
@@ -313,7 +314,9 @@ export default function SlidePodcastPlayer({
           </span>
         </div>
         <p style={styles.transcriptText}>
-          {activeTurnText || currentSlide.narration_script || "Click 'Play 2-Host Podcast' to begin audio overview."}
+          <InlineRichText
+            text={activeTurnText || currentSlide.narration_script || "Click 'Play 2-Host Podcast' to begin audio overview."}
+          />
         </p>
       </div>
 

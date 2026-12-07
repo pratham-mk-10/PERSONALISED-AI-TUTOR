@@ -1,0 +1,77 @@
+{
+  "materials": [
+    "custom_mat_1"
+  ],
+  "results": [
+    {
+      "query": "Snelles lasw",
+      "backend": "gemini_embedding_001",
+      "latency_ms": 935.7,
+      "top1_score": 0.623818,
+      "chunks_above_threshold": 6,
+      "metrics": {},
+      "mapped_chunks": [
+        {
+          "rank": 1,
+          "score": 0.623818,
+          "chunk_id": "custom_mat_1_c32",
+          "filename": "Ncert_Light.pdf",
+          "page_number": 14,
+          "page_hit": null,
+          "text_hit": null,
+          "text_preview": "he opposite parallel faces AB (air-glass interface) and CD (glass-air interface) of the rectangular glass slab is equal and opposite. This is why the ray emerges parallel to the incident ray. However, the light ray is shifted sidewar d slightly. What happens when a light ray is incident normally to "
+        },
+        {
+          "rank": 2,
+          "score": 0.619067,
+          "chunk_id": "custom_mat_1_c35",
+          "filename": "Ncert_Light.pdf",
+          "page_number": 15,
+          "page_hit": null,
+          "text_hit": null,
+          "text_preview": "n terms of the refractive index, the \u201cconstant\u201d appearing on the right-hand side of Eq.(9.4). The refractive index can be linked to an important physical quantity, the relative speed of propagation of light in different media. It turns out that light propagates with different speeds in different med"
+        },
+        {
+          "rank": 3,
+          "score": 0.609844,
+          "chunk_id": "custom_mat_1_c34",
+          "filename": "Ncert_Light.pdf",
+          "page_number": 15,
+          "page_hit": null,
+          "text_hit": null,
+          "text_preview": "Science148 The following are the laws of refraction of light. (i) The incident ray, the refracted ray and the normal to the interface of two transparent media at the point of incidence, all lie in the same plane. (ii) The ratio of sine of angle of incidence to the sine of angle of refraction is a co"
+        },
+        {
+          "rank": 4,
+          "score": 0.605805,
+          "chunk_id": "custom_mat_1_c2",
+          "filename": "Ncert_Light.pdf",
+          "page_number": 1,
+          "page_hit": null,
+          "text_hit": null,
+          "text_preview": "ng the straight-line propagation of light. These basic concepts will help us in the study of some of the optical phenomena in nature. We shall try to understand in this Chapter the reflection of light by spherical mirrors and refraction of light and their application in real life situations. 9.1 REF"
+        },
+        {
+          "rank": 5,
+          "score": 0.600949,
+          "chunk_id": "custom_mat_1_c37",
+          "filename": "Ncert_Light.pdf",
+          "page_number": 16,
+          "page_hit": null,
+          "text_hit": null,
+          "text_preview": "Light \u2013 Reflection and Refraction 149 The ability of a medium to refract light is also expressed in terms of its optical density. Optical density has a definite connotation. It is not the same as mass density. We have been using the terms \u2018rarer medium\u2019 and \u2018denser medium\u2019 in this Chapter. It actual"
+        },
+        {
+          "rank": 6,
+          "score": 0.600516,
+          "chunk_id": "custom_mat_1_c30",
+          "filename": "Ncert_Light.pdf",
+          "page_number": 13,
+          "page_hit": null,
+          "text_hit": null,
+          "text_preview": "sturbing the coin. /square6Keep looking for the coin from your position. Does the coin becomes visible again from your position? How could this happen? The coin becomes visible again on pouring water into the bowl. The coin appears slightly raised above its actual position due to refraction of light"
+        }
+      ]
+    }
+  ]
+}
