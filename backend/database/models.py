@@ -5,7 +5,11 @@ except ImportError:
 from psycopg2.extras import Json
 import uuid
 
+_ENSURED_TABLES = set()
+
 def ensure_users_table():
+	if "users" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -20,6 +24,7 @@ def ensure_users_table():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("users")
 
 def create_user(username, password_hash):
 	ensure_users_table()
@@ -67,6 +72,8 @@ def get_user_by_username(username):
 	return None
 
 def ensure_student_topics_table():
+	if "student_topics" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -82,6 +89,7 @@ def ensure_student_topics_table():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("student_topics")
 
 def upsert_student_topic_status(student_id, topic_id, status):
 	ensure_student_topics_table()
@@ -118,6 +126,8 @@ def get_student_topic_progress(student_id):
 	return {row[0]: row[1] for row in rows}
 
 def ensure_student_table():
+	if "student_progress" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -141,9 +151,12 @@ def ensure_student_table():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("student_progress")
 
 
 def ensure_behavior_table():
+	if "student_behavior_events" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -162,6 +175,7 @@ def ensure_behavior_table():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("student_behavior_events")
 
 
 def get_student(student_id):
@@ -370,6 +384,8 @@ def get_student_profile(student_id, limit=25):
 
 
 def ensure_descriptive_tables():
+	if "descriptive_tables" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -398,6 +414,7 @@ def ensure_descriptive_tables():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("descriptive_tables")
 
 
 def get_descriptive_question(question_id):

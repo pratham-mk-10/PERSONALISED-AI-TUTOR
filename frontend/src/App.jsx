@@ -22,6 +22,7 @@ import ImageFormationLesson from "./svg-engine/reflection/spherical-mirrors/anim
 import RefractionSession, { topicIdForStage } from "./components/session/RefractionSession";
 import { REFRACTION_STAGES, REFRACTION_TOPICS, REFRACTION_TOPIC_ORDER } from "./config/refractionTopics";
 import Dashboard from "./components/dashboard/Dashboard";
+import StudentProgress from "./components/dashboard/StudentProgress";
 import NameEntry from "./components/onboarding/NameEntry";
 import { useSessionStore } from "./state/sessionStore";
 import Sandbox from "./Sandbox";
@@ -947,6 +948,15 @@ function App() {
     return <Sandbox />;
   }
 
+  if (view === "progress" && user) {
+    return (
+      <StudentProgress
+        studentId={user.student_id || user.name}
+        onBack={() => setView("dashboard")}
+      />
+    );
+  }
+
   if (!user) {
     return <NameEntry onSubmit={(user) => login(user)} />;
   }
@@ -959,6 +969,7 @@ function App() {
           setStage(flow?.[0]?.id || "test");
           setView("session");
         }}
+        onOpenProgress={() => setView("progress")}
       />
     </div>
   );

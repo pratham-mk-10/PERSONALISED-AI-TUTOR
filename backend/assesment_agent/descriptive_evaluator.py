@@ -76,6 +76,40 @@ def _load_severity_map() -> dict:
 SEVERITY_MAP = _load_severity_map()
 CAP_VALUES = {"HIGH": 2.5, "MEDIUM": 5.5, "LOW": 8.5}
 
+# Bump when the grading prompt changes: it is part of the grade-cache key.
+PROMPT_VERSION = "grader-v2"
+
+
+def _load_tag_hints() -> dict:
+    try:
+        catalogue = json.loads(_CATALOGUE_PATH.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    hints = {}
+    for tag, entry in catalogue.items():
+        text = str(entry.get("explanation", "")).strip()
+        hints[tag] = text[:220] + ("..." if len(text) > 220 else "")
+    return hints
+
+
+TAG_HINTS = _load_tag_hints()
+
+try:
+    from assesment_agent import grade_cache
+except ImportError:  # pragma: no cover - when imported as backend.<pkg>
+    from backend.assesment_agent import grade_cache
+
+
+def _normalise_tag(tag, allowed_tags):
+    """Map the model's tag onto a valid one; never return an invented name."""
+    text = str(tag).strip()
+    lookup = {t.lower(): t for t in allowed_tags}
+    if text.lower() in lookup:
+        return lookup[text.lower()]
+    if text.upper() == "NOVEL_UNTAGGED_ERROR":
+        return "NOVEL_UNTAGGED_ERROR"
+    return "general_concept_gap" if "general_concept_gap" in lookup else "NOVEL_UNTAGGED_ERROR"
+
 
 def _severity_caps_text() -> str:
     lines = ["SEVERITY CAPS (apply to BOTH understanding and completeness scores if tag is not null):"]
@@ -208,6 +242,19 @@ class DescriptiveEvaluator:
             }
 
         # --- STAGE 2: UNIFIED CoT LLM ENGINE ---
+        # Same answer, same question, same tags -> same grade, with no model call.
+        cache_key = grade_cache.make_key(
+            version=PROMPT_VERSION,
+            question_text=question,
+            rubric_items=rubric_items,
+            allowed_tags=[f"{t}|{TAG_HINTS.get(t, '')}" for t in known_misconceptions],
+            severity_map=SEVERITY_MAP,
+            answer=student_answer,
+        )
+        cached = grade_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
         severity_caps_info = _severity_caps_text()
 
         system_instruction = f"""You are an expert Class 10 Physics examiner grading a student's descriptive answer using Chain-of-Thought (CoT) reasoning.
@@ -334,14 +381,17 @@ Anchor Example 4 (Keyword Dump / Lack of Lexical Meaning - Low Score):
 }
 """
 
+        tag_lines = "\n".join(
+            f"- {t}: {TAG_HINTS.get(t, '')}" for t in known_misconceptions
+        )
         prompt = f"""
 Question: {question}
 
 Rubric Requirements:
 {json.dumps(rubric_items, indent=2)}
 
-Allowed Misconception Tags:
-{json.dumps(known_misconceptions, indent=2)}
+Allowed Misconception Tags (use the exact name; the description says when to use it):
+{tag_lines}
 
 {few_shot_anchors}
 
@@ -373,6 +423,10 @@ Evaluate the student answer following the Chain of Thought grading process and o
                 cleaned = cleaned.strip()
 
                 parsed_dict = json.loads(cleaned)
+                if parsed_dict.get("misconception_tag"):
+                    parsed_dict["misconception_tag"] = _normalise_tag(
+                        parsed_dict["misconception_tag"], known_misconceptions
+                    )
                 
                 # Apply severity caps in python
                 tag = parsed_dict.get("misconception_tag")
@@ -390,7 +444,9 @@ Evaluate the student answer following the Chain of Thought grading process and o
                                 parsed_dict["scores"]["keywords"] = int(round(min(float(parsed_dict["scores"]["keywords"]), cap)))
 
                 val = DescriptiveEvaluation(**parsed_dict)
-                return val.model_dump()
+                result = val.model_dump()
+                grade_cache.put(cache_key, result)
+                return result
             except Exception as e:
                 last_error = str(e)
 

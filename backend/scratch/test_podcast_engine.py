@@ -3,6 +3,13 @@ Automated end-to-end test for Architecture 2: NotebookLM Dual-Host Podcast Engin
 """
 
 import asyncio
+import sys
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+if str(REPO_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "backend"))
 from backend.material_agent.schema import PodcastTurn, SlideItem, SlideDeck
 from backend.material_agent.podcast_audio import (
     get_or_create_podcast_audio,

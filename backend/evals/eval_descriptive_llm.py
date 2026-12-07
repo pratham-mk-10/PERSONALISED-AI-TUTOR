@@ -47,9 +47,10 @@ KEYWORDS = ["concave", "convex", "real", "virtual", "converge", "diverge", "mirr
 GATE_FAIL_TRACE = "Stage 1 Smart Gate check failed."
 FALLBACK_TRACE = "Reliability layer double failure fallback."
 
-# Severity names that the Python cap code recognises (parsed from the evaluator source).
-_src = EVALUATOR_SRC.read_text(encoding="utf8")
-SEVERITY_NAMES = set(re.findall(r'"([A-Z_]+)": "(?:HIGH|MEDIUM|LOW)"', _src))
+# Tags the cap code can score: every catalogue tag that has a severity, plus legacy names.
+_catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf8"))
+SEVERITY_NAMES = {t.upper() for t, v in _catalogue.items() if v.get("severity")}
+SEVERITY_NAMES |= set(re.findall(r'"([A-Z_]+)": "(?:HIGH|MEDIUM|LOW)"', EVALUATOR_SRC.read_text(encoding="utf8")))
 
 
 def pct(num, den):

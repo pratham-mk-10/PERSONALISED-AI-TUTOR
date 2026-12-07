@@ -41,6 +41,8 @@ try:
     from assesment_agent.evaluator import Evaluator
     from assesment_agent.descriptive_evaluator import DescriptiveEvaluator
     from assesment_agent.question_gen import SYLLABUS_SCOPE, generate_questions
+    from assesment_agent.question_bank import next_questions
+    from database.progress_queries import get_student_dashboard, log_descriptive_attempt
 except ImportError:
     from backend.database.models import (
         get_student as get_student_record,
@@ -69,6 +71,8 @@ except ImportError:
     from backend.assesment_agent.evaluator import Evaluator
     from backend.assesment_agent.descriptive_evaluator import DescriptiveEvaluator
     from backend.assesment_agent.question_gen import SYLLABUS_SCOPE, generate_questions
+    from backend.assesment_agent.question_bank import next_questions
+    from backend.database.progress_queries import get_student_dashboard, log_descriptive_attempt
 
 
 
@@ -165,6 +169,7 @@ class AuthRequest(BaseModel):
 
 
 class GenerateQuestionsRequest(BaseModel):
+    student_id: str | None = None
     topic: str | None = None
     difficulty: str | None = "easy"
     syllabus_scope: str | None = None
@@ -238,6 +243,21 @@ def _trim_feedback(text: str, max_len: int = 520) -> str:
     return cleaned[: max_len - 3].rstrip() + "..."
 
 
+@router.get("/health")
+def health_check():
+    connection = None
+    try:
+        connection = get_connection()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        return {"status": "ok", "database": "ok"}
+    except Exception as exc:
+        return {"status": "ok", "database": "unavailable", "detail": str(exc)}
+    finally:
+        if connection is not None:
+            connection.close()
+
+
 @router.post("/get-questions")
 def get_questions(data: GetQuestionsRequest | None = None):
     topic = data.topic if data else "reflection_refraction"
@@ -250,8 +270,21 @@ def get_questions(data: GetQuestionsRequest | None = None):
         except Exception:
             difficulty = "easy"
 
+    limit = data.limit if data and data.limit else 5
+    if data and data.student_id:
+        asked = {int(i) for i in (data.asked_question_ids or []) if isinstance(i, int)}
+        questions = next_questions(
+            student_id=data.student_id,
+            topic=topic,
+            difficulty=difficulty,
+            count=limit,
+            generate=lambda n: generate_questions(topic, difficulty, question_count=n),
+            extra_exclude=asked,
+        )
+        return {"questions": questions}
+
     questions = generate_questions(topic, difficulty)
-    return {"questions": questions[:5]}
+    return {"questions": questions[:limit]}
 
 
 @router.post("/api/auth/register")
@@ -303,17 +336,30 @@ def generate_questions_route(data: GenerateQuestionsRequest | None = None):
         if not untaught_concepts:
             untaught_concepts = scope_profile.get("untaught_concepts") or []
 
-    try:
-        questions = generate_questions(
+    def _generate(n: int):
+        return generate_questions(
             topic=payload.topic or "Laws of Reflection",
             difficulty=payload.difficulty or "easy",
             syllabus_scope=payload.syllabus_scope or SYLLABUS_SCOPE,
-            question_count=payload.question_count,
+            question_count=n,
             tutor_context=payload.tutor_context,
             taught_concepts=taught_concepts,
             untaught_concepts=untaught_concepts,
             lesson_content=payload.lesson_content,
         )
+
+    try:
+        if payload.student_id:
+            # Serve questions this student has not seen; generate only when the bank runs out.
+            questions = next_questions(
+                student_id=payload.student_id,
+                topic=payload.topic or "Laws of Reflection",
+                difficulty=payload.difficulty or "easy",
+                count=payload.question_count or 5,
+                generate=_generate,
+            )
+        else:
+            questions = _generate(payload.question_count or 5)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
@@ -872,6 +918,14 @@ def evaluate_descriptive_answer_route(req: DescriptiveEvaluationRequest):
         update_student_level(req.student_id, level)
         set_student_current_topic(req.student_id, question["topic"])
         update_student_topic_resolution(req.student_id, question["topic"], tag)
+        log_descriptive_attempt(
+            student_id=req.student_id,
+            topic=question["topic"],
+            question_id=req.question_id,
+            scores=scores,
+            weighted_score=weighted_score,
+            misconception_tag=tag,
+        )
     except Exception as exc:
         print(f"Failed to update student profile / log behavior: {exc}")
 
@@ -881,6 +935,15 @@ def evaluate_descriptive_answer_route(req: DescriptiveEvaluationRequest):
         "is_correct": is_correct
     }
 
+
+
+@router.get("/api/student/{student_id}/dashboard")
+def get_student_dashboard_route(student_id: str):
+    """Per-student progress: summary, topic breakdown, daily accuracy, misconceptions, descriptive scores."""
+    try:
+        return get_student_dashboard(student_id)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @router.get("/student/{student_id}")

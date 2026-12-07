@@ -32,8 +32,10 @@ export const getGeneratedQuestions = async ({
   taughtConcepts = null,
   untaughtConcepts = null,
   lessonContent = null,
+  studentId = null,
 } = {}) => {
   const payload = {
+    student_id: studentId,
     topic,
     difficulty,
     syllabus_scope: syllabusScope,
@@ -361,5 +363,12 @@ export const fetchSlidePodcastTiming = async (sessionId = "default", slideIndex 
   return res.json();
 };
 
-
-
+export const getStudentDashboard = async (studentId) => {
+  if (!studentId) throw new Error("Student ID is required");
+  const res = await fetch(`${BASE_URL}/api/student/${encodeURIComponent(studentId)}/dashboard`);
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Failed to load progress (${res.status}): ${text}`);
+  }
+  return res.json();
+};

@@ -81,7 +81,7 @@ const CHAPTERS = [
   },
 ];
 
-export default function Dashboard({ onStartTopic }) {
+export default function Dashboard({ onStartTopic, onOpenProgress }) {
   const {
     user,
     currentChapterId,
@@ -351,6 +351,11 @@ export default function Dashboard({ onStartTopic }) {
             <h1 style={styles.title}>Personalised AI Tutor</h1>
             <p style={styles.subtitle}>Chapters &amp; Topics</p>
           </div>
+          {onOpenProgress && (
+            <button style={styles.logoutBtn} onClick={onOpenProgress}>
+              My progress
+            </button>
+          )}
           <button style={styles.logoutBtn} onClick={logout}>
             Logout
           </button>
