@@ -40,6 +40,52 @@ def _get_api_key():
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
     return api_key
 
+# Severity per misconception tag. The catalogue (shared/misconception_tags.json)
+# is the source of truth; the legacy uppercase names are kept so older stored
+# tags still get capped.
+_LEGACY_SEVERITY_MAP = {
+    "CONVEX_REAL_IMAGE": "HIGH", "VIRTUAL_ON_SCREEN": "HIGH", "PLANE_REAL_IMAGE": "HIGH",
+    "REFRACTION_REFLECTION_CONFUSED": "HIGH", "SPEED_OF_LIGHT_MEDIUM": "HIGH",
+    "TOTAL_INTERNAL_LESS_DENSE": "HIGH", "CONCAVE_LENS_REAL_IMAGE": "HIGH", "EYE_DEFECT_LENS_WRONG": "HIGH",
+    "CONCAVE_ALWAYS_REAL": "MEDIUM", "FOCAL_LENGTH_NEGATIVE": "MEDIUM", "CONCAVE_ALWAYS_VIRTUAL": "MEDIUM",
+    "LENS_MIRROR_CONFUSED": "MEDIUM", "OBJECT_AT_FOCUS": "MEDIUM", "IMAGE_SAME_SIDE_VIRTUAL": "MEDIUM",
+    "MIRROR_FORMULA_INVERTED": "MEDIUM", "CRITICAL_ANGLE_CONFUSION": "MEDIUM", "SCATTERING_ALL_EQUAL": "MEDIUM",
+    "CONVEX_LENS_ALWAYS_MAGNIFIED": "MEDIUM", "RAINBOW_REFLECTION_ONLY": "MEDIUM", "NOVEL_UNTAGGED_ERROR": "MEDIUM",
+    "CONVEX_INVERTED": "LOW", "FOCAL_POINT_ON_MIRROR": "LOW", "MAGNIFICATION_ALWAYS_POSITIVE": "LOW",
+    "OBJECT_BEYOND_CENTRE": "LOW", "LENS_FOCAL_BOTH_SIDES": "LOW", "POWER_UNIT_WRONG": "LOW",
+    "APERTURE_BRIGHTNESS_WRONG": "LOW", "DISPERSION_SINGLE_COLOUR": "LOW", "HUMAN_EYE_INVERTED_IGNORED": "LOW",
+    "ACCOMMODATION_PERMANENT": "LOW",
+}
+
+_CATALOGUE_PATH = BACKEND_ROOT.parent / "shared" / "misconception_tags.json"
+
+
+def _load_severity_map() -> dict:
+    severity = dict(_LEGACY_SEVERITY_MAP)
+    try:
+        catalogue = json.loads(_CATALOGUE_PATH.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return severity
+    for tag, entry in catalogue.items():
+        sev = str(entry.get("severity", "")).upper()
+        if sev in {"HIGH", "MEDIUM", "LOW"}:
+            severity[tag.upper()] = sev
+    return severity
+
+
+SEVERITY_MAP = _load_severity_map()
+CAP_VALUES = {"HIGH": 2.5, "MEDIUM": 5.5, "LOW": 8.5}
+
+
+def _severity_caps_text() -> str:
+    lines = ["SEVERITY CAPS (apply to BOTH understanding and completeness scores if tag is not null):"]
+    for level in ("HIGH", "MEDIUM", "LOW"):
+        names = sorted(t for t, s in SEVERITY_MAP.items() if s == level)
+        lines.append(f"- {level} severity misconceptions: maximum allowed score = {CAP_VALUES[level]} / 10")
+        lines.append("  Tags: " + ", ".join(names))
+    return "\n".join(lines)
+
+
 # 1. Pydantic Schemas for Validation
 class EvaluationScores(BaseModel):
     understanding: int = Field(ge=0, le=10, description="Score for conceptual understanding, physical correctness, and semantic intent (0-10). Heaviest weight.")
@@ -162,20 +208,7 @@ class DescriptiveEvaluator:
             }
 
         # --- STAGE 2: UNIFIED CoT LLM ENGINE ---
-        severity_caps_info = """
-SEVERITY CAPS (apply to BOTH understanding and completeness scores if tag is not null):
-- HIGH severity misconceptions: maximum allowed score = 2.5 / 10
-  Tags: CONVEX_REAL_IMAGE, VIRTUAL_ON_SCREEN, PLANE_REAL_IMAGE, REFRACTION_REFLECTION_CONFUSED,
-        SPEED_OF_LIGHT_MEDIUM, TOTAL_INTERNAL_LESS_DENSE, CONCAVE_LENS_REAL_IMAGE, EYE_DEFECT_LENS_WRONG
-- MEDIUM severity misconceptions: maximum allowed score = 5.5 / 10
-  Tags: CONCAVE_ALWAYS_REAL, FOCAL_LENGTH_NEGATIVE, CONCAVE_ALWAYS_VIRTUAL, LENS_MIRROR_CONFUSED,
-        OBJECT_AT_FOCUS, IMAGE_SAME_SIDE_VIRTUAL, MIRROR_FORMULA_INVERTED, CRITICAL_ANGLE_CONFUSION,
-        SCATTERING_ALL_EQUAL, CONVEX_LENS_ALWAYS_MAGNIFIED, RAINBOW_REFLECTION_ONLY, NOVEL_UNTAGGED_ERROR
-- LOW severity misconceptions: maximum allowed score = 8.5 / 10
-  Tags: CONVEX_INVERTED, FOCAL_POINT_ON_MIRROR, MAGNIFICATION_ALWAYS_POSITIVE, OBJECT_BEYOND_CENTRE,
-        LENS_FOCAL_BOTH_SIDES, POWER_UNIT_WRONG, APERTURE_BRIGHTNESS_WRONG, DISPERSION_SINGLE_COLOUR,
-        HUMAN_EYE_INVERTED_IGNORED, ACCOMMODATION_PERMANENT
-"""
+        severity_caps_info = _severity_caps_text()
 
         system_instruction = f"""You are an expert Class 10 Physics examiner grading a student's descriptive answer using Chain-of-Thought (CoT) reasoning.
 
@@ -318,45 +351,9 @@ Student Answer to Evaluate:
 Evaluate the student answer following the Chain of Thought grading process and output JSON strictly conforming to the schema.
 """
 
-        # Severity maps for capping
-        severity_map = {
-            "CONVEX_REAL_IMAGE": "HIGH",
-            "VIRTUAL_ON_SCREEN": "HIGH",
-            "PLANE_REAL_IMAGE": "HIGH",
-            "REFRACTION_REFLECTION_CONFUSED": "HIGH",
-            "SPEED_OF_LIGHT_MEDIUM": "HIGH",
-            "TOTAL_INTERNAL_LESS_DENSE": "HIGH",
-            "CONCAVE_LENS_REAL_IMAGE": "HIGH",
-            "EYE_DEFECT_LENS_WRONG": "HIGH",
-            "CONCAVE_ALWAYS_REAL": "MEDIUM",
-            "FOCAL_LENGTH_NEGATIVE": "MEDIUM",
-            "CONCAVE_ALWAYS_VIRTUAL": "MEDIUM",
-            "LENS_MIRROR_CONFUSED": "MEDIUM",
-            "OBJECT_AT_FOCUS": "MEDIUM",
-            "IMAGE_SAME_SIDE_VIRTUAL": "MEDIUM",
-            "MIRROR_FORMULA_INVERTED": "MEDIUM",
-            "CRITICAL_ANGLE_CONFUSION": "MEDIUM",
-            "SCATTERING_ALL_EQUAL": "MEDIUM",
-            "CONVEX_LENS_ALWAYS_MAGNIFIED": "MEDIUM",
-            "RAINBOW_REFLECTION_ONLY": "MEDIUM",
-            "NOVEL_UNTAGGED_ERROR": "MEDIUM",
-            "CONVEX_INVERTED": "LOW",
-            "FOCAL_POINT_ON_MIRROR": "LOW",
-            "MAGNIFICATION_ALWAYS_POSITIVE": "LOW",
-            "OBJECT_BEYOND_CENTRE": "LOW",
-            "LENS_FOCAL_BOTH_SIDES": "LOW",
-            "POWER_UNIT_WRONG": "LOW",
-            "APERTURE_BRIGHTNESS_WRONG": "LOW",
-            "DISPERSION_SINGLE_COLOUR": "LOW",
-            "HUMAN_EYE_INVERTED_IGNORED": "LOW",
-            "ACCOMMODATION_PERMANENT": "LOW",
-        }
-
-        cap_values = {
-            "HIGH": 2.5,
-            "MEDIUM": 5.5,
-            "LOW": 8.5,
-        }
+        # Severity caps come from the module-level SEVERITY_MAP (catalogue-driven).
+        severity_map = SEVERITY_MAP
+        cap_values = CAP_VALUES
 
         raw_response = ""
         last_error = ""

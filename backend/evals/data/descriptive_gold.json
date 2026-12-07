@@ -1,0 +1,33 @@
+[
+  {"id": "C1", "category": "correct", "answer": "When parallel rays hit a concave mirror they bunch up at one point in front of it, and because the rays really meet there, the image is real.", "gold_gate": true, "gold_tag": null, "gold_understanding": 9, "ambiguous": false},
+  {"id": "C2", "category": "correct", "answer": "A convex mirror bends light outward so the reflected rays spread out; they only seem to come from a point behind the mirror, which gives a virtual image.", "gold_gate": true, "gold_tag": null, "gold_understanding": 9, "ambiguous": false},
+  {"id": "C3", "category": "correct", "answer": "Concave mirror converges light so it can form a real image on a screen, whereas a convex mirror diverges light and always gives a virtual, diminished image.", "gold_gate": true, "gold_tag": null, "gold_understanding": 9, "ambiguous": false},
+  {"id": "C4", "category": "correct", "answer": "The inward curved reflecting surface of a concave mirror focuses parallel light to a point, forming a real image when the object is beyond F.", "gold_gate": true, "gold_tag": null, "gold_understanding": 9, "ambiguous": false},
+  {"id": "C5", "category": "correct", "answer": "Real images are formed where light rays actually cross, and virtual images are where the rays only appear to cross when extended backwards. Concave mirrors can make real images, convex mirrors cannot.", "gold_gate": true, "gold_tag": null, "gold_understanding": 10, "ambiguous": false},
+  {"id": "C6", "category": "correct", "answer": "Concave mirror: rays converge, real image. Convex mirror: rays diverge, virtual image behind the mirror.", "gold_gate": true, "gold_tag": null, "gold_understanding": 8, "ambiguous": false},
+  {"id": "C7", "category": "correct", "answer": "A convex mirror cannot form a real image because its reflecting surface curves outward and spreads the rays apart.", "gold_gate": true, "gold_tag": null, "gold_understanding": 9, "ambiguous": false},
+  {"id": "C8", "category": "correct", "answer": "Light falling on a concave mirror is brought together in front of it, so the image can be caught on a screen; a convex mirror spreads light so the image is virtual.", "gold_gate": true, "gold_tag": null, "gold_understanding": 9, "ambiguous": false},
+
+  {"id": "W1", "category": "wrong", "answer": "A concave mirror makes the rays meet at its centre of curvature, which is why it forms a real image.", "gold_gate": true, "gold_tag": "center_of_curvature_confusion", "gold_understanding": 4, "ambiguous": false},
+  {"id": "W2", "category": "wrong", "answer": "The focus of a concave mirror is its centre of curvature, and parallel rays meet there.", "gold_gate": true, "gold_tag": "focus_definition_wrong", "gold_understanding": 3, "ambiguous": false},
+  {"id": "W3", "category": "wrong", "answer": "A convex mirror makes real images because its shiny side is inside, so light rays gather in front of it.", "gold_gate": true, "gold_tag": "convex_real_image_myth", "gold_understanding": 1, "ambiguous": false},
+  {"id": "W4", "category": "wrong", "answer": "Convex mirrors form real images behind the mirror where the reflected light meets.", "gold_gate": true, "gold_tag": "convex_real_image_myth", "gold_understanding": 1, "ambiguous": false},
+  {"id": "W5", "category": "wrong", "answer": "A concave mirror always forms a virtual image because the image appears behind it.", "gold_gate": true, "gold_tag": "real_virtual_confusion", "gold_understanding": 2, "ambiguous": false},
+  {"id": "W6", "category": "wrong", "answer": "Concave and convex mirrors both converge light; the only difference is the size of the image.", "gold_gate": true, "gold_tag": "concave_convex_confusion", "gold_understanding": 1, "ambiguous": false},
+  {"id": "W7", "category": "wrong", "answer": "Convex mirrors are used in torches because they focus light into a beam.", "gold_gate": true, "gold_tag": "concave_convex_confusion", "gold_understanding": 2, "ambiguous": false},
+  {"id": "W8", "category": "wrong", "answer": "The convex mirror curves inward so it converges parallel rays to its focus, giving a real image.", "gold_gate": true, "gold_tag": "concave_convex_confusion", "gold_understanding": 1, "ambiguous": false},
+  {"id": "W9", "category": "wrong", "answer": "A concave mirror forms a virtual image when the object is far away, because the rays spread out after reflection.", "gold_gate": true, "gold_tag": "real_virtual_confusion", "gold_understanding": 2, "ambiguous": false},
+  {"id": "W10", "category": "wrong", "answer": "Real images form in convex mirrors because light rays converge after hitting the outer curved surface.", "gold_gate": true, "gold_tag": "convex_real_image_myth", "gold_understanding": 1, "ambiguous": false},
+  {"id": "W11", "category": "wrong", "answer": "The principal focus of a convex mirror lies in front of it where parallel rays meet after reflection.", "gold_gate": true, "gold_tag": "focus_definition_wrong", "gold_understanding": 2, "ambiguous": false},
+  {"id": "W12", "category": "wrong", "answer": "A concave mirror never forms a real image, since its rays always spread out after reflection.", "gold_gate": true, "gold_tag": "real_virtual_confusion", "gold_understanding": 1, "ambiguous": false},
+
+  {"id": "P1", "category": "partial", "answer": "A concave mirror converges light to form a real image.", "gold_gate": true, "gold_tag": null, "gold_understanding": 5, "ambiguous": true},
+  {"id": "P2", "category": "partial", "answer": "Convex mirrors spread light outwards and give virtual images.", "gold_gate": true, "gold_tag": null, "gold_understanding": 6, "ambiguous": true},
+
+  {"id": "G1", "category": "gate", "answer": "No idea.", "gold_gate": false, "gold_tag": null, "gold_understanding": null, "ambiguous": false},
+  {"id": "G2", "category": "gate", "answer": "I think it is because of the mirror.", "gold_gate": true, "gold_tag": "UNSCORED", "gold_understanding": 1, "ambiguous": true},
+  {"id": "G3", "category": "gate", "answer": "concave convex real virtual mirror ray", "gold_gate": false, "gold_tag": null, "gold_understanding": null, "ambiguous": false},
+  {"id": "G4", "category": "gate", "answer": "concave mirror light rays focus real image convex mirror virtual image", "gold_gate": false, "gold_tag": null, "gold_understanding": null, "ambiguous": false},
+  {"id": "G5", "category": "gate", "answer": "The weather is nice and the sky is blue today.", "gold_gate": false, "gold_tag": null, "gold_understanding": null, "ambiguous": false},
+  {"id": "G6", "category": "gate", "answer": "Mirrors are shiny things that reflect.", "gold_gate": true, "gold_tag": "UNSCORED", "gold_understanding": 1, "ambiguous": true}
+]
