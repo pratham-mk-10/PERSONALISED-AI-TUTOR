@@ -1,3 +1,8 @@
+import asyncio
+import hashlib
+import os
+import re
+import uuid
 from collections import Counter
 import importlib.util
 from pathlib import Path
@@ -1087,33 +1092,71 @@ def submit_numeric_answer(req: NumericAnswerLogRequest):
 
     return {"explanation": explanation, "misconception_tag": tag}
 
+_TTS_CACHE_DIR = Path(__file__).resolve().parent.parent / "cache" / "tts"
+# Edge TTS throttles bursts of parallel connections from one client: a lesson that
+# requests ~10 clips at once saw each clip slow from ~2s to 25-40s+, with some
+# failing outright. Cap concurrency so clips complete quickly in sequence instead.
+_TTS_SEMAPHORE = asyncio.Semaphore(3)
+_TTS_ATTEMPTS = 3
+_TTS_TIMEOUT_S = 20
+
+
 @router.get("/api/tts")
 async def text_to_speech(text: str, voice: str = "en-IN-PrabhatNeural"):
     if not text:
         raise HTTPException(status_code=400, detail="Text is required")
-    
+
     try:
         import edge_tts
-        import re
     except ImportError:
         raise HTTPException(status_code=500, detail="edge-tts package is not installed. Please run 'pip install edge-tts'.")
 
     # Fix TTS mispronouncing "angles" as "angels"
     tts_text = re.sub(r'\bangles\b', 'an-gles', text, flags=re.IGNORECASE)
 
-    try:
-        communicate = edge_tts.Communicate(tts_text, voice)
-        
-        audio_data = bytearray()
-        print("Starting stream...")
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_data.extend(chunk["data"])
-        print("Finished stream, total bytes:", len(audio_data))
+    # Lesson narration is fixed text, so cache each clip on disk: repeat views are instant
+    # and don't depend on the network at all.
+    cache_key = hashlib.sha256(f"{voice}\n{tts_text}".encode("utf-8")).hexdigest()
+    cache_path = _TTS_CACHE_DIR / f"{cache_key}.mp3"
+    if cache_path.is_file() and cache_path.stat().st_size > 0:
+        return Response(content=cache_path.read_bytes(), media_type="audio/mpeg")
 
-        return Response(content=bytes(audio_data), media_type="audio/mpeg")
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+    last_exc: Exception | None = None
+    async with _TTS_SEMAPHORE:
+        # Another request may have filled the cache while this one waited for a slot.
+        if cache_path.is_file() and cache_path.stat().st_size > 0:
+            return Response(content=cache_path.read_bytes(), media_type="audio/mpeg")
+
+        for attempt in range(1, _TTS_ATTEMPTS + 1):
+            try:
+                async def _synthesize() -> bytes:
+                    audio = bytearray()
+                    async for chunk in edge_tts.Communicate(tts_text, voice).stream():
+                        if chunk["type"] == "audio":
+                            audio.extend(chunk["data"])
+                    return bytes(audio)
+
+                audio_data = await asyncio.wait_for(_synthesize(), timeout=_TTS_TIMEOUT_S)
+                if not audio_data:
+                    raise RuntimeError("TTS returned no audio")
+                break
+            except Exception as exc:
+                last_exc = exc
+                print(f"[TTS] attempt {attempt}/{_TTS_ATTEMPTS} failed: {exc!r}")
+                if attempt < _TTS_ATTEMPTS:
+                    await asyncio.sleep(0.5 * attempt)
+        else:
+            raise HTTPException(status_code=502, detail=f"TTS service unavailable: {last_exc}")
+
+    try:
+        _TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_path = cache_path.with_suffix(f".{uuid.uuid4().hex}.tmp")
+        tmp_path.write_bytes(audio_data)
+        os.replace(tmp_path, cache_path)
+    except OSError as exc:
+        print(f"[TTS] warning: could not write cache: {exc}")
+
+    return Response(content=audio_data, media_type="audio/mpeg")
 
 
 # ── Material AI Tutor Endpoints (In-Memory Extensible Agent) ──
