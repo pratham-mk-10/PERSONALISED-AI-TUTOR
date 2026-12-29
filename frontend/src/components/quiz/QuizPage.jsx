@@ -11,6 +11,7 @@ import {
 } from "../../services/api";
 import { useSessionStore } from "../../state/sessionStore";
 import QuizVisualCorrection from "./QuizVisualCorrection";
+import FormattedMarkdown, { InlineRichText } from "../common/FormattedContent";
 
 
 const QUESTION_HISTORY_KEY = "apt_seen_question_ids";
@@ -436,15 +437,9 @@ const getPersonalization = (topicId, progress) => {
   };
 };
 
-const renderFormattedText = (text) => {
+const renderFormattedText = (text, tone = "dark") => {
   if (!text) return "";
-  const parts = String(text).split(/(\*\*.*?\*\*)/g);
-  return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={index} style={{ color: "#F8FAFC" }}>{part.slice(2, -2)}</strong>;
-    }
-    return part;
-  });
+  return <InlineRichText text={text} tone={tone} />;
 };
 
 const LESSON_TEXTS = {
@@ -494,7 +489,7 @@ Power P = 1/f (f in metres), unit dioptre (D). Sign convention: u negative, conv
 Combined lenses in contact: P = P1 + P2.`
 };
 
-const QuizPage = ({ onGoBackToLesson = null }) => {
+const QuizPage = ({ onGoBackToLesson = null, onAdvanceToNextTopic = null }) => {
   const currentTopicId = useSessionStore((s) => s.currentTopicId);
   const user = useSessionStore((s) => s.user);
   const progress = useSessionStore((s) => s.progress);
@@ -518,6 +513,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
   const [loadingTts, setLoadingTts] = useState(null);
   const [openTraceIndex, setOpenTraceIndex] = useState(null);
   const audioInstanceRef = useRef(null);
+  const autoAdvanceTriggeredRef = useRef(false);
 
   // Clean up audio on unmount or report change
   useEffect(() => {
@@ -532,6 +528,34 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
   useEffect(() => {
     loadQuestions();
   }, [currentTopicId, quizType]);
+
+  useEffect(() => {
+    autoAdvanceTriggeredRef.current = false;
+  }, [currentTopicId, quizType]);
+
+  useEffect(() => {
+    if (!report || autoAdvanceTriggeredRef.current) {
+      return;
+    }
+
+    const isPerfectFirstAttempt =
+      report.type === "mcq" &&
+      report.accuracy === 100 &&
+      report.mainMisconception === "none" &&
+      report.serverAttemptNumber === 1 &&
+      typeof onAdvanceToNextTopic === "function";
+
+    if (!isPerfectFirstAttempt) {
+      return;
+    }
+
+    autoAdvanceTriggeredRef.current = true;
+    const timer = window.setTimeout(() => {
+      onAdvanceToNextTopic();
+    }, 500);
+
+    return () => window.clearTimeout(timer);
+  }, [onAdvanceToNextTopic, report]);
 
   const handlePlaySpeech = (text, key) => {
     if (audioInstanceRef.current) {
@@ -576,6 +600,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
   };
 
   const loadQuestions = async () => {
+    autoAdvanceTriggeredRef.current = false;
     setLoading(true);
     setError("");
     setReport(null);
@@ -587,7 +612,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
     const seenIds = loadQuestionHistory();
     const quizTopicContext = getQuizTopicContext(currentTopicId);
     const personalization = getPersonalization(currentTopicId, progress);
-    const studentId = user?.id || user?.name || "guest-student";
+    const studentId = user?.student_id || user?.name || "guest-student";
     const tutorContext = [quizTopicContext.lessonFocus, personalization.tutorContext]
       .filter(Boolean)
       .join(" ");
@@ -699,7 +724,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
     setSubmitting(true);
     try {
       const quizTopicContext = getQuizTopicContext(currentTopicId);
-      const studentId = user?.id || user?.name || "guest-student";
+      const studentId = user?.student_id || user?.name || "guest-student";
 
       const formatted = questions.map(q => ({
         question_id: q.id ?? q._key,
@@ -824,7 +849,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
 
     setSubmitting(true);
     try {
-      const studentId = user?.id || user?.name || "guest-student";
+      const studentId = user?.student_id || user?.name || "guest-student";
       const topicContext = getQuizTopicContext(currentTopicId);
 
       const evaluationPromises = questions.map(async (q) => {
@@ -953,7 +978,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
     }
 
     const quizTopicContext = getQuizTopicContext(currentTopicId);
-    const studentId = user?.id || user?.name || "guest-student";
+    const studentId = user?.student_id || user?.name || "guest-student";
     const wrongItems = report.detailedResults.filter((item) => !item.isCorrect);
     // Count occurrences instead of just deduping, so a tag the student
     // tripped on 3 times in this quiz gets proportionally more questions
@@ -1037,7 +1062,7 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
       return (
         <div style={{ padding: "20px" }}>
           <h1 style={{ color: "#F8FAFC", marginBottom: "4px" }}>Descriptive Practice Evaluation</h1>
-          <p style={{ color: "#9CA3AF", marginTop: 0 }}>Gemini 3.5 Flash CoT Evaluation Pipeline</p>
+          <p style={{ color: "#9CA3AF", marginTop: 0 }}>Gemini 2.5 Flash CoT Evaluation Pipeline</p>
 
           {/* Core score meters */}
           <div style={{
@@ -1300,7 +1325,9 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
                 {currentPlayingKey === "misconception" ? "⏸ Stop Audio" : loadingTts === "misconception" ? "⏳ Loading..." : "🔊 Listen Feedback"}
               </button>
             </div>
-            <p style={{ margin: 0, color: "#1E293B" }}>{renderFormattedText(report.misconceptionExplanation)}</p>
+            <div style={{ margin: 0, color: "#1E293B" }}>
+              <FormattedMarkdown text={report.misconceptionExplanation} tone="light" />
+            </div>
           </div>
         )}
 
@@ -1324,7 +1351,9 @@ const QuizPage = ({ onGoBackToLesson = null }) => {
               {currentPlayingKey === "reason" ? "⏸ Stop Audio" : loadingTts === "reason" ? "⏳ Loading..." : "🔊 Listen Feedback"}
             </button>
           </div>
-          <p style={{ marginBottom: "12px", color: "#D1D5DB", lineHeight: 1.6 }}>{renderFormattedText(report.reason)}</p>
+          <div style={{ marginBottom: "12px", color: "#D1D5DB", lineHeight: 1.6 }}>
+            <FormattedMarkdown text={report.reason} />
+          </div>
           <p style={{ margin: 0, color: "#9CA3AF" }}>
             <strong style={{ color: "#F8FAFC" }}>Focus Area:</strong> {report.focusArea}
           </p>

@@ -25,6 +25,10 @@ describe("NormalOrientationWrongFeedback", () => {
   it("advances to the corrected orientation after the animation runs", () => {
     render(<NormalOrientationWrongFeedback />);
 
+    const startBtn = screen.getByText("▶ Start Lesson");
+    act(() => {
+      startBtn.click();
+    });
     act(() => {
       vi.advanceTimersByTime(7000);
     });

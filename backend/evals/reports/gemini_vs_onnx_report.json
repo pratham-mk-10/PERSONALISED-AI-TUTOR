@@ -1,0 +1,523 @@
+{
+  "onnx_load_s": 2.78,
+  "onnx_index_times": {
+    "Ncert_Light.pdf": {
+      "chunks": 65,
+      "seconds": 22.54
+    },
+    "Lakhmir_Singh_Light.pdf": {
+      "chunks": 357,
+      "seconds": 118.29
+    }
+  },
+  "results": {
+    "gemini_embedding_001": {
+      "standard": {
+        "cases": 16,
+        "recall_at_1": 0.938,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 0.969,
+        "mean_query_ms": 1522.0
+      },
+      "stress_single": {
+        "recall_at_1": 0.75,
+        "recall_at_3": 0.833,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.347,
+        "mrr": 0.808,
+        "mean_query_ms": 1162.1,
+        "in_scope_mean_top1": 0.673,
+        "in_scope_min_top1": 0.617,
+        "oos_mean_top1": 0.543,
+        "oos_max_top1": 0.591,
+        "per_case": [
+          {
+            "id": "blind_01_dentist_mirror",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 1.0,
+            "mrr": 0.2,
+            "top1": 0.618491,
+            "lat_ms": 747.2
+          },
+          {
+            "id": "blind_02_side_mirror_typo",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.686497,
+            "lat_ms": 1040.2
+          },
+          {
+            "id": "blind_03_sunlight_fire",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.715246,
+            "lat_ms": 929.1
+          },
+          {
+            "id": "blind_04_pool_floor_shallow",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.704247,
+            "lat_ms": 1200.2
+          },
+          {
+            "id": "blind_05_clear_gemstone_slows_light",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.667026,
+            "lat_ms": 3533.8
+          },
+          {
+            "id": "blind_06_glasses_minus_2_5",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.333,
+            "top1": 0.676938,
+            "lat_ms": 1270.4
+          },
+          {
+            "id": "blind_07_straight_perpendicular_bounce",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.651844,
+            "lat_ms": 1082.6
+          },
+          {
+            "id": "blind_08_solar_cooker_dish",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 1.0,
+            "mrr": 0.167,
+            "top1": 0.67979,
+            "lat_ms": 884.8
+          },
+          {
+            "id": "blind_09_thick_window_sideways_shift",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.702301,
+            "lat_ms": 651.5
+          },
+          {
+            "id": "blind_10_lens_middle_no_bend",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.688754,
+            "lat_ms": 626.6
+          },
+          {
+            "id": "blind_11_bathroom_mirror_left_right",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.616713,
+            "lat_ms": 909.7
+          },
+          {
+            "id": "blind_12_projector_wall_screen",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.664461,
+            "lat_ms": 1068.8
+          }
+        ]
+      },
+      "stress_combined": {
+        "recall_at_1": 0.75,
+        "recall_at_3": 0.917,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.57,
+        "mrr": 0.854,
+        "mean_query_ms": 854.5,
+        "in_scope_mean_top1": 0.707,
+        "in_scope_min_top1": 0.663,
+        "oos_mean_top1": 0.583,
+        "oos_max_top1": 0.613,
+        "per_case": [
+          {
+            "id": "blind_01_dentist_mirror",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.5,
+            "top1": 0.662562,
+            "lat_ms": 1200.3
+          },
+          {
+            "id": "blind_02_side_mirror_typo",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.712788,
+            "lat_ms": 804.6
+          },
+          {
+            "id": "blind_03_sunlight_fire",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.715246,
+            "lat_ms": 622.0
+          },
+          {
+            "id": "blind_04_pool_floor_shallow",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 1.0,
+            "mrr": 0.25,
+            "top1": 0.730941,
+            "lat_ms": 612.1
+          },
+          {
+            "id": "blind_05_clear_gemstone_slows_light",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.689949,
+            "lat_ms": 894.9
+          },
+          {
+            "id": "blind_06_glasses_minus_2_5",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.5,
+            "top1": 0.713981,
+            "lat_ms": 1035.4
+          },
+          {
+            "id": "blind_07_straight_perpendicular_bounce",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.704476,
+            "lat_ms": 1132.3
+          },
+          {
+            "id": "blind_08_solar_cooker_dish",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.689355,
+            "lat_ms": 1227.1
+          },
+          {
+            "id": "blind_09_thick_window_sideways_shift",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.72019,
+            "lat_ms": 709.1
+          },
+          {
+            "id": "blind_10_lens_middle_no_bend",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.699292,
+            "lat_ms": 762.8
+          },
+          {
+            "id": "blind_11_bathroom_mirror_left_right",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.716995,
+            "lat_ms": 615.6
+          },
+          {
+            "id": "blind_12_projector_wall_screen",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.723111,
+            "lat_ms": 637.7
+          }
+        ]
+      }
+    },
+    "onnx_bge_base_en_v1_5": {
+      "standard": {
+        "cases": 16,
+        "recall_at_1": 0.75,
+        "recall_at_3": 0.938,
+        "recall_at_k": 1.0,
+        "mrr": 0.849,
+        "mean_query_ms": 35.3
+      },
+      "stress_single": {
+        "recall_at_1": 0.5,
+        "recall_at_3": 0.667,
+        "recall_at_k": 0.75,
+        "precision_at_k": 0.264,
+        "mrr": 0.597,
+        "mean_query_ms": 35.9,
+        "in_scope_mean_top1": 0.618,
+        "in_scope_min_top1": 0.531,
+        "oos_mean_top1": 0.508,
+        "oos_max_top1": 0.577,
+        "per_case": [
+          {
+            "id": "blind_01_dentist_mirror",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.5,
+            "top1": 0.530766,
+            "lat_ms": 29.4
+          },
+          {
+            "id": "blind_02_side_mirror_typo",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.636211,
+            "lat_ms": 27.7
+          },
+          {
+            "id": "blind_03_sunlight_fire",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.652677,
+            "lat_ms": 31.1
+          },
+          {
+            "id": "blind_04_pool_floor_shallow",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.587351,
+            "lat_ms": 26.5
+          },
+          {
+            "id": "blind_05_clear_gemstone_slows_light",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.563235,
+            "lat_ms": 27.5
+          },
+          {
+            "id": "blind_06_glasses_minus_2_5",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 1.0,
+            "mrr": 0.167,
+            "top1": 0.690138,
+            "lat_ms": 33.4
+          },
+          {
+            "id": "blind_07_straight_perpendicular_bounce",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.5,
+            "top1": 0.611832,
+            "lat_ms": 28.7
+          },
+          {
+            "id": "blind_08_solar_cooker_dish",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 0.0,
+            "mrr": 0.0,
+            "top1": 0.589313,
+            "lat_ms": 31.8
+          },
+          {
+            "id": "blind_09_thick_window_sideways_shift",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.623891,
+            "lat_ms": 28.7
+          },
+          {
+            "id": "blind_10_lens_middle_no_bend",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.683118,
+            "lat_ms": 38.6
+          },
+          {
+            "id": "blind_11_bathroom_mirror_left_right",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 0.0,
+            "mrr": 0.0,
+            "top1": 0.636806,
+            "lat_ms": 98.4
+          },
+          {
+            "id": "blind_12_projector_wall_screen",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 0.0,
+            "mrr": 0.0,
+            "top1": 0.608249,
+            "lat_ms": 29.2
+          }
+        ]
+      },
+      "stress_combined": {
+        "recall_at_1": 0.583,
+        "recall_at_3": 0.75,
+        "recall_at_k": 0.917,
+        "precision_at_k": 0.375,
+        "mrr": 0.701,
+        "mean_query_ms": 48.1,
+        "in_scope_mean_top1": 0.67,
+        "in_scope_min_top1": 0.635,
+        "oos_mean_top1": 0.531,
+        "oos_max_top1": 0.577,
+        "per_case": [
+          {
+            "id": "blind_01_dentist_mirror",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.638465,
+            "lat_ms": 51.5
+          },
+          {
+            "id": "blind_02_side_mirror_typo",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.674028,
+            "lat_ms": 48.8
+          },
+          {
+            "id": "blind_03_sunlight_fire",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.652677,
+            "lat_ms": 47.1
+          },
+          {
+            "id": "blind_04_pool_floor_shallow",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 1.0,
+            "mrr": 0.167,
+            "top1": 0.695655,
+            "lat_ms": 50.6
+          },
+          {
+            "id": "blind_05_clear_gemstone_slows_light",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 1.0,
+            "mrr": 0.25,
+            "top1": 0.635387,
+            "lat_ms": 45.1
+          },
+          {
+            "id": "blind_06_glasses_minus_2_5",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.702737,
+            "lat_ms": 49.3
+          },
+          {
+            "id": "blind_07_straight_perpendicular_bounce",
+            "r1": 0.0,
+            "r3": 0.0,
+            "rk": 0.0,
+            "mrr": 0.0,
+            "top1": 0.652892,
+            "lat_ms": 47.6
+          },
+          {
+            "id": "blind_08_solar_cooker_dish",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.705892,
+            "lat_ms": 45.0
+          },
+          {
+            "id": "blind_09_thick_window_sideways_shift",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.639901,
+            "lat_ms": 50.7
+          },
+          {
+            "id": "blind_10_lens_middle_no_bend",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.5,
+            "top1": 0.702424,
+            "lat_ms": 45.2
+          },
+          {
+            "id": "blind_11_bathroom_mirror_left_right",
+            "r1": 1.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 1.0,
+            "top1": 0.653749,
+            "lat_ms": 48.8
+          },
+          {
+            "id": "blind_12_projector_wall_screen",
+            "r1": 0.0,
+            "r3": 1.0,
+            "rk": 1.0,
+            "mrr": 0.5,
+            "top1": 0.682363,
+            "lat_ms": 47.2
+          }
+        ]
+      }
+    }
+  }
+}

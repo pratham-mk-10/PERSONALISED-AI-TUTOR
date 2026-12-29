@@ -22,6 +22,7 @@ import ImageFormationLesson from "./svg-engine/reflection/spherical-mirrors/anim
 import RefractionSession, { topicIdForStage } from "./components/session/RefractionSession";
 import { REFRACTION_STAGES, REFRACTION_TOPICS, REFRACTION_TOPIC_ORDER } from "./config/refractionTopics";
 import Dashboard from "./components/dashboard/Dashboard";
+import StudentProgress from "./components/dashboard/StudentProgress";
 import NameEntry from "./components/onboarding/NameEntry";
 import { useSessionStore } from "./state/sessionStore";
 import Sandbox from "./Sandbox";
@@ -167,12 +168,27 @@ function App() {
   };
   const currentFlow = TOPIC_FLOWS[currentTopicId] || [];
   const currentFlowIds = currentFlow.map((s) => s.id);
+  const TOPIC_SEQUENCE = Object.keys(TOPIC_FLOWS);
   const stageLabels = Object.fromEntries(
     Object.values(TOPIC_FLOWS).flat().map((s) => [s.id, s.label])
   );
 
   const handleGoBackToLesson = () => {
     setStage(currentFlow[0]?.id || "pmTell");
+  };
+
+  const handleAdvanceToNextTopic = () => {
+    const currentIndex = TOPIC_SEQUENCE.indexOf(currentTopicId);
+    const nextTopicId = currentIndex >= 0 ? TOPIC_SEQUENCE[currentIndex + 1] : null;
+
+    if (!nextTopicId) {
+      setView("dashboard");
+      return;
+    }
+
+    selectTopic(nextTopicId);
+    setStage(TOPIC_FLOWS[nextTopicId]?.[0]?.id || "pmTell");
+    setView("session");
   };
 
   const renderSession = () => (
@@ -377,6 +393,7 @@ function App() {
         <div style={styles.card}>
           <QuizPage
             onGoBackToLesson={handleGoBackToLesson}
+            onAdvanceToNextTopic={handleAdvanceToNextTopic}
           />
         </div>
       )}
@@ -756,6 +773,7 @@ function App() {
           setStage={setStage}
           setView={setView}
           selectTopic={selectTopic}
+          onAdvanceToNextTopic={handleAdvanceToNextTopic}
           styles={styles}
         />
       )}
@@ -930,8 +948,17 @@ function App() {
     return <Sandbox />;
   }
 
+  if (view === "progress" && user) {
+    return (
+      <StudentProgress
+        studentId={user.student_id || user.name}
+        onBack={() => setView("dashboard")}
+      />
+    );
+  }
+
   if (!user) {
-    return <NameEntry onSubmit={(name) => login({ name })} />;
+    return <NameEntry onSubmit={(user) => login(user)} />;
   }
 
   return (
@@ -942,6 +969,7 @@ function App() {
           setStage(flow?.[0]?.id || "test");
           setView("session");
         }}
+        onOpenProgress={() => setView("progress")}
       />
     </div>
   );

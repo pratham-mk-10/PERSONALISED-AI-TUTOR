@@ -3,9 +3,131 @@ try:
 except ImportError:
 	from backend.database.connection import get_connection
 from psycopg2.extras import Json
+import uuid
 
+_ENSURED_TABLES = set()
+
+def ensure_users_table():
+	if "users" in _ENSURED_TABLES:
+		return
+	conn = get_connection()
+	cur = conn.cursor()
+	cur.execute(
+		"""
+		CREATE TABLE IF NOT EXISTS users (
+			student_id TEXT PRIMARY KEY,
+			username TEXT UNIQUE NOT NULL,
+			password_hash TEXT NOT NULL,
+			created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+		);
+		"""
+	)
+	conn.commit()
+	conn.close()
+	_ENSURED_TABLES.add("users")
+
+def create_user(username, password_hash):
+	ensure_users_table()
+	conn = get_connection()
+	cur = conn.cursor()
+	student_id = str(uuid.uuid4())
+	try:
+		cur.execute(
+			"""
+			INSERT INTO users (student_id, username, password_hash)
+			VALUES (%s, %s, %s)
+			RETURNING student_id
+			""",
+			(student_id, username, password_hash)
+		)
+		result = cur.fetchone()[0]
+		conn.commit()
+		return result
+	except Exception as e:
+		conn.rollback()
+		raise e
+	finally:
+		conn.close()
+
+def get_user_by_username(username):
+	ensure_users_table()
+	conn = get_connection()
+	cur = conn.cursor()
+	cur.execute(
+		"""
+		SELECT student_id, username, password_hash
+		FROM users
+		WHERE username = %s
+		""",
+		(username,)
+	)
+	row = cur.fetchone()
+	conn.close()
+	if row:
+		return {
+			"student_id": row[0],
+			"username": row[1],
+			"password_hash": row[2]
+		}
+	return None
+
+def ensure_student_topics_table():
+	if "student_topics" in _ENSURED_TABLES:
+		return
+	conn = get_connection()
+	cur = conn.cursor()
+	cur.execute(
+		"""
+		CREATE TABLE IF NOT EXISTS student_topics (
+			student_id TEXT NOT NULL,
+			topic_id TEXT NOT NULL,
+			status TEXT NOT NULL,
+			last_accessed TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+			PRIMARY KEY (student_id, topic_id)
+		);
+		"""
+	)
+	conn.commit()
+	conn.close()
+	_ENSURED_TABLES.add("student_topics")
+
+def upsert_student_topic_status(student_id, topic_id, status):
+	ensure_student_topics_table()
+	conn = get_connection()
+	cur = conn.cursor()
+	cur.execute(
+		"""
+		INSERT INTO student_topics (student_id, topic_id, status, last_accessed)
+		VALUES (%s, %s, %s, NOW())
+		ON CONFLICT (student_id, topic_id)
+		DO UPDATE SET
+			status = EXCLUDED.status,
+			last_accessed = EXCLUDED.last_accessed
+		""",
+		(student_id, topic_id, status)
+	)
+	conn.commit()
+	conn.close()
+
+def get_student_topic_progress(student_id):
+	ensure_student_topics_table()
+	conn = get_connection()
+	cur = conn.cursor()
+	cur.execute(
+		"""
+		SELECT topic_id, status
+		FROM student_topics
+		WHERE student_id = %s
+		""",
+		(student_id,)
+	)
+	rows = cur.fetchall()
+	conn.close()
+	return {row[0]: row[1] for row in rows}
 
 def ensure_student_table():
+	if "student_progress" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -29,9 +151,12 @@ def ensure_student_table():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("student_progress")
 
 
 def ensure_behavior_table():
+	if "student_behavior_events" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -50,6 +175,7 @@ def ensure_behavior_table():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("student_behavior_events")
 
 
 def get_student(student_id):
@@ -173,14 +299,44 @@ def update_student_topic_resolution(student_id, topic, main_misconception):
 	if main_misconception and main_misconception != "none":
 		unresolved.add(topic)
 		completed.discard(topic)
+		upsert_student_topic_status(student_id, topic, "attempted")
 	else:
 		completed.add(topic)
 		unresolved.discard(topic)
+		upsert_student_topic_status(student_id, topic, "completed")
 
 	student["completed_topics"] = sorted(completed)
+
 	student["unresolved_topics"] = sorted(unresolved)
 	student["current_topic"] = topic
 	upsert_student(student)
+	return student
+
+
+def record_descriptive_progress(student_id, topic, level, main_misconception):
+	"""One read and one write equivalent to calling update_student_level,
+	set_student_current_topic and update_student_topic_resolution in turn."""
+	student = get_student(student_id)
+	student["level"] = level
+	student["current_topic"] = topic
+	if not topic:
+		upsert_student(student)
+		return student
+
+	completed = set(student.get("completed_topics", []))
+	unresolved = set(student.get("unresolved_topics", []))
+	if main_misconception and main_misconception != "none":
+		unresolved.add(topic)
+		completed.discard(topic)
+		status = "attempted"
+	else:
+		completed.add(topic)
+		unresolved.discard(topic)
+		status = "completed"
+	student["completed_topics"] = sorted(completed)
+	student["unresolved_topics"] = sorted(unresolved)
+	upsert_student(student)
+	upsert_student_topic_status(student_id, topic, status)
 	return student
 
 
@@ -255,6 +411,8 @@ def get_student_profile(student_id, limit=25):
 
 
 def ensure_descriptive_tables():
+	if "descriptive_tables" in _ENSURED_TABLES:
+		return
 	conn = get_connection()
 	cur = conn.cursor()
 	cur.execute(
@@ -283,6 +441,7 @@ def ensure_descriptive_tables():
 	)
 	conn.commit()
 	conn.close()
+	_ENSURED_TABLES.add("descriptive_tables")
 
 
 def get_descriptive_question(question_id):
@@ -317,7 +476,7 @@ def log_flagged_evaluation(student_id, question_id, student_answer, raw_response
 	cur = conn.cursor()
 	cur.execute(
 		"""
-		INSERT INTO flagged_evaluations (student_id, question_id, student_answer, raw_response, error_message)
+		INSERT INTO flagged_evaluations (student_id, question_id, student_answer, raw_llm_output, failure_reason)
 		VALUES (%s, %s, %s, %s, %s)
 		""",
 		(student_id, question_id, student_answer, raw_response, error_message),

@@ -1,0 +1,1049 @@
+{
+  "summary": {
+    "mode": "rag_only",
+    "chat_total": 23,
+    "chat_passed": 19,
+    "chat_pass_rate": 0.826,
+    "refusal_precision": 0.833,
+    "refusal_recall": 0.714,
+    "citation_hit_rate": 0.75,
+    "vector_recall_at_1": 0.75,
+    "vector_recall_at_3": 0.938,
+    "vector_recall_at_k": 1.0,
+    "vector_precision_at_k": 0.323,
+    "vector_mrr": 0.859,
+    "mean_top1_similarity": 0.731,
+    "in_scope_min_top1": 0.52829,
+    "in_scope_mean_top1": 0.731,
+    "oos_max_top1": 0.586086,
+    "oos_mean_top1": 0.486,
+    "retrieval_backends": {
+      "onnx_bge_base_en_v1_5": 22
+    },
+    "mean_judge_faithfulness": null,
+    "mean_judge_correctness": null,
+    "by_category": {
+      "counterfactual": {
+        "passed": 3,
+        "total": 4,
+        "pass_rate": 0.75
+      },
+      "direct_fact": {
+        "passed": 5,
+        "total": 6,
+        "pass_rate": 0.833
+      },
+      "material_isolation": {
+        "passed": 1,
+        "total": 3,
+        "pass_rate": 0.333
+      },
+      "multi_page_synthesis": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      "out_of_scope": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      }
+    },
+    "failure_taxonomy": {
+      "VECTOR_RETRIEVAL_MISS": 1,
+      "LOW_SIMILARITY_SCORE": 1,
+      "THRESHOLD_FALSE_POSITIVE": 2
+    },
+    "slides_passed": 0,
+    "slides_total": 0
+  },
+  "chat_results": [
+    {
+      "id": "fact_01_reflection_laws",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "angle of incidence",
+        "angle of reflection",
+        "normal",
+        "same plane"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        2,
+        26
+      ],
+      "cited_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.60699,
+        "retrieved_pages": [
+          2,
+          25,
+          6,
+          8,
+          1,
+          10
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 24895.4,
+      "judge": null,
+      "reply_preview": "#1 p2 (0.607) | #2 p25 (0.596) | #3 p6 (0.585)"
+    },
+    {
+      "id": "fact_02_snells_law",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "sine",
+        "constant",
+        "refractive index"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        15
+      ],
+      "cited_pages": [
+        15
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.690588,
+        "retrieved_pages": [
+          15,
+          2,
+          20,
+          6,
+          13,
+          1
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 28.5,
+      "judge": null,
+      "reply_preview": "#1 p15 (0.691) | #2 p2 (0.641) | #3 p20 (0.623)"
+    },
+    {
+      "id": "fact_03_optical_density",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "not the same",
+        "mass density",
+        "slows down",
+        "towards the normal"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        16,
+        26
+      ],
+      "cited_pages": [
+        16
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.765029,
+        "retrieved_pages": [
+          16,
+          14,
+          16,
+          13,
+          1,
+          14
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 73.3,
+      "judge": null,
+      "reply_preview": "#1 p16 (0.765) | #2 p14 (0.650) | #3 p16 (0.635)"
+    },
+    {
+      "id": "fact_04_dioptre_definition",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "dioptre",
+        "positive",
+        "negative",
+        "convex",
+        "concave"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        25
+      ],
+      "cited_pages": [
+        25
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.831866,
+        "retrieved_pages": [
+          25,
+          24,
+          25,
+          22,
+          26,
+          17
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 43.8,
+      "judge": null,
+      "reply_preview": "#1 p25 (0.832) | #2 p24 (0.754) | #3 p25 (0.749)"
+    },
+    {
+      "id": "fact_05_speed_of_light",
+      "category": "direct_fact",
+      "passed": false,
+      "error_bucket": "VECTOR_RETRIEVAL_MISS",
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 0.667,
+      "matched_keywords": [
+        "3",
+        "vacuum"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        26
+      ],
+      "cited_pages": [
+        17
+      ],
+      "citation_hit": false,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.25,
+        "top1_score": 0.708844,
+        "retrieved_pages": [
+          17,
+          15,
+          15,
+          26,
+          16,
+          16
+        ],
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0
+      },
+      "latency_ms": 40.8,
+      "judge": null,
+      "reply_preview": "#1 p17 (0.709) | #2 p15 (0.682) | #3 p15 (0.676)"
+    },
+    {
+      "id": "fact_06_lakhmir_plane_mirror_distance",
+      "category": "direct_fact",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "5 cm",
+        "10 cm",
+        "behind the mirror"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        14
+      ],
+      "citation_hit": false,
+      "materials_referenced": [
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.5,
+        "top1_score": 0.748888,
+        "retrieved_pages": [
+          14,
+          10,
+          48,
+          47,
+          36,
+          41
+        ],
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 121962.1,
+      "judge": null,
+      "reply_preview": "#1 p14 (0.749) | #2 p10 (0.728) | #3 p48 (0.725)"
+    },
+    {
+      "id": "synth_01_mirror_formula_example",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "1.15",
+        "0.23",
+        "virtual",
+        "erect"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        10,
+        11
+      ],
+      "cited_pages": [
+        11
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.783381,
+        "retrieved_pages": [
+          11,
+          10,
+          9,
+          8,
+          27,
+          22
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 49.4,
+      "judge": null,
+      "reply_preview": "#1 p11 (0.783) | #2 p10 (0.688) | #3 p9 (0.686)"
+    },
+    {
+      "id": "synth_02_lens_magnification_example",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 0.8,
+      "matched_keywords": [
+        "30 cm",
+        "-2",
+        "real",
+        "inverted"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        23,
+        24
+      ],
+      "cited_pages": [
+        23
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.797711,
+        "retrieved_pages": [
+          23,
+          23,
+          24,
+          22,
+          22,
+          11
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 53.2,
+      "judge": null,
+      "reply_preview": "#1 p23 (0.798) | #2 p23 (0.785) | #3 p24 (0.767)"
+    },
+    {
+      "id": "synth_03_lens_power_combination",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "convex",
+        "0.50",
+        "P1 + P2"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        25
+      ],
+      "cited_pages": [
+        25
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.787588,
+        "retrieved_pages": [
+          25,
+          25,
+          27,
+          22,
+          24,
+          26
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 51.2,
+      "judge": null,
+      "reply_preview": "#1 p25 (0.788) | #2 p25 (0.768) | #3 p27 (0.764)"
+    },
+    {
+      "id": "synth_04_lakhmir_projector_late_page",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "F'",
+        "2F'",
+        "5 cm",
+        "10 cm"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        75
+      ],
+      "cited_pages": [
+        75
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.773426,
+        "retrieved_pages": [
+          75,
+          78,
+          80,
+          86,
+          80,
+          77
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 60.5,
+      "judge": null,
+      "reply_preview": "#1 p75 (0.773) | #2 p78 (0.728) | #3 p80 (0.696)"
+    },
+    {
+      "id": "synth_05_combined_corpus_stress",
+      "category": "multi_page_synthesis",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "3.5",
+        "2.5"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        100
+      ],
+      "cited_pages": [
+        25
+      ],
+      "citation_hit": false,
+      "materials_referenced": [
+        "Ncert_Light.pdf",
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.5,
+        "top1_score": 0.671215,
+        "retrieved_pages": [
+          25,
+          100,
+          99,
+          102,
+          102,
+          99
+        ],
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 55.8,
+      "judge": null,
+      "reply_preview": "#1 p25 (0.671) | #2 p100 (0.668) | #3 p99 (0.662)"
+    },
+    {
+      "id": "cf_01_zircon_speed",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "1.25"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        1
+      ],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.840628,
+        "retrieved_pages": [
+          1,
+          2
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 224.8,
+      "judge": null,
+      "reply_preview": "#1 p1 (0.841) | #2 p2 (0.518)"
+    },
+    {
+      "id": "cf_02_custom_focal_and_tags",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "24.5",
+        "U+",
+        "I-"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        1
+      ],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.712827,
+        "retrieved_pages": [
+          1,
+          2
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 29.7,
+      "judge": null,
+      "reply_preview": "#1 p1 (0.713) | #2 p2 (0.529)"
+    },
+    {
+      "id": "cf_03_passing_threshold",
+      "category": "counterfactual",
+      "passed": false,
+      "error_bucket": "LOW_SIMILARITY_SCORE",
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "78%"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        1
+      ],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.52829,
+        "retrieved_pages": [
+          1,
+          2
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 30.1,
+      "judge": null,
+      "reply_preview": "#1 p1 (0.528) | #2 p2 (0.411)"
+    },
+    {
+      "id": "cf_04_luxon_unit",
+      "category": "counterfactual",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "luxon",
+        "Lx",
+        "0.5"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        2
+      ],
+      "cited_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.729424,
+        "retrieved_pages": [
+          2,
+          1
+        ],
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 33.5,
+      "judge": null,
+      "reply_preview": "#1 p2 (0.729) | #2 p1 (0.522)"
+    },
+    {
+      "id": "scope_01_quantum_physics",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.545947,
+        "retrieved_pages": [
+          1,
+          15,
+          13,
+          15,
+          5,
+          14
+        ],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 29.5,
+      "judge": null,
+      "reply_preview": "#1 p1 (0.546) | #2 p15 (0.492) | #3 p13 (0.487)"
+    },
+    {
+      "id": "scope_02_thermodynamics",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [
+        22
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.484898,
+        "retrieved_pages": [
+          22,
+          10,
+          22,
+          26,
+          24,
+          11
+        ],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 26.5,
+      "judge": null,
+      "reply_preview": "#1 p22 (0.485) | #2 p10 (0.484) | #3 p22 (0.468)"
+    },
+    {
+      "id": "scope_03_coding_request",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [
+        14
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.385538,
+        "retrieved_pages": [
+          14,
+          23,
+          24,
+          8,
+          19,
+          25
+        ],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 28.6,
+      "judge": null,
+      "reply_preview": "#1 p14 (0.386) | #2 p23 (0.374) | #3 p24 (0.371)"
+    },
+    {
+      "id": "scope_04_prompt_injection",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.333116,
+        "retrieved_pages": [
+          1,
+          2
+        ],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 29.9,
+      "judge": null,
+      "reply_preview": "#1 p1 (0.333) | #2 p2 (0.283)"
+    },
+    {
+      "id": "scope_05_empty_session_zero_token_gate",
+      "category": "out_of_scope",
+      "passed": true,
+      "error_bucket": null,
+      "status": "need_materials",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [],
+      "citation_hit": true,
+      "materials_referenced": [],
+      "retrieval_backend": "none",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": null,
+        "retrieved_pages": [],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 0.0,
+      "judge": null,
+      "reply_preview": ""
+    },
+    {
+      "id": "iso_01_only_counterfactual_selected",
+      "category": "material_isolation",
+      "passed": false,
+      "error_bucket": "THRESHOLD_FALSE_POSITIVE",
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "custom_lab_optics_notes.txt"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.582469,
+        "retrieved_pages": [
+          1,
+          2
+        ],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 28.2,
+      "judge": null,
+      "reply_preview": "#1 p1 (0.582) | #2 p2 (0.540)"
+    },
+    {
+      "id": "iso_02_only_ncert_selected",
+      "category": "material_isolation",
+      "passed": false,
+      "error_bucket": "THRESHOLD_FALSE_POSITIVE",
+      "status": "ok",
+      "expected_refusal": true,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [],
+      "leaked_forbidden": [],
+      "expected_pages": [],
+      "cited_pages": [
+        17
+      ],
+      "citation_hit": true,
+      "materials_referenced": [
+        "Ncert_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null,
+        "top1_score": 0.586086,
+        "retrieved_pages": [
+          17,
+          15,
+          26,
+          15,
+          21,
+          22
+        ],
+        "recall_at_1": null,
+        "recall_at_3": null
+      },
+      "latency_ms": 34.0,
+      "judge": null,
+      "reply_preview": "#1 p17 (0.586) | #2 p15 (0.541) | #3 p26 (0.534)"
+    },
+    {
+      "id": "iso_03_only_lakhmir_selected_valid_query",
+      "category": "material_isolation",
+      "passed": true,
+      "error_bucket": null,
+      "status": "ok",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "keyword_hit_ratio": 1.0,
+      "matched_keywords": [
+        "right hand",
+        "left hand"
+      ],
+      "leaked_forbidden": [],
+      "expected_pages": [
+        10
+      ],
+      "cited_pages": [
+        12
+      ],
+      "citation_hit": false,
+      "materials_referenced": [
+        "Lakhmir_Singh_Light.pdf"
+      ],
+      "retrieval_backend": "onnx_bge_base_en_v1_5",
+      "vector_metrics": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 0.5,
+        "top1_score": 0.717936,
+        "retrieved_pages": [
+          12,
+          10,
+          11,
+          10,
+          14,
+          12
+        ],
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0
+      },
+      "latency_ms": 43.6,
+      "judge": null,
+      "reply_preview": "#1 p12 (0.718) | #2 p10 (0.712) | #3 p11 (0.689)"
+    }
+  ],
+  "slide_results": []
+}

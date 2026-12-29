@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import QuizCard from "../components/quiz/QuizCard";
 import QuizVisualCorrection from "../components/quiz/QuizVisualCorrection";
+import { InlineRichText } from "../components/common/FormattedContent";
 import { getDescriptiveQuestions, evalDescriptiveAnswer, getMisconceptionReason } from "../services/api";
 
 const TOPIC_CONTEXTS = {
@@ -53,13 +54,7 @@ const resolveVisualTemplateByTag = (tag) => {
 
 const renderFormattedText = (text) => {
   if (!text) return "";
-  const parts = String(text).split(/(\*\*.*?\*\*)/g);
-  return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={index} style={{ color: "#F8FAFC" }}>{part.slice(2, -2)}</strong>;
-    }
-    return part;
-  });
+  return <InlineRichText text={text} />;
 };
 
 const DescriptiveSandbox = () => {

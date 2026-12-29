@@ -1,0 +1,436 @@
+{
+  "single": {
+    "pool": "Single Book (Ncert_Light.pdf)",
+    "chunk_count": 65,
+    "recall_at_1": 0.75,
+    "recall_at_3": 0.833,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.347,
+    "mrr": 0.808,
+    "in_scope_mean_top1": 0.673,
+    "in_scope_min_top1": 0.616713,
+    "oos_mean_top1": 0.543,
+    "oos_max_top1": 0.591107,
+    "in_scope_rows": [
+      {
+        "id": "blind_01_dentist_mirror",
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.2,
+        "top1_score": 0.618491,
+        "latency_ms": 1119.0,
+        "top_hits": [
+          "Ncert:p2(0.618)",
+          "Ncert:p2(0.606)",
+          "Ncert:p3(0.593)"
+        ]
+      },
+      {
+        "id": "blind_02_side_mirror_typo",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.686497,
+        "latency_ms": 1124.0,
+        "top_hits": [
+          "Ncert:p9(0.686)",
+          "Ncert:p9(0.684)",
+          "Ncert:p10(0.647)"
+        ]
+      },
+      {
+        "id": "blind_03_sunlight_fire",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.715246,
+        "latency_ms": 771.0,
+        "top_hits": [
+          "Ncert:p18(0.715)",
+          "Ncert:p3(0.712)",
+          "Ncert:p27(0.651)"
+        ]
+      },
+      {
+        "id": "blind_04_pool_floor_shallow",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.667,
+        "mrr": 1.0,
+        "top1_score": 0.704247,
+        "latency_ms": 1072.6,
+        "top_hits": [
+          "Ncert:p12(0.704)",
+          "Ncert:p13(0.647)",
+          "Ncert:p13(0.642)"
+        ]
+      },
+      {
+        "id": "blind_05_clear_gemstone_slows_light",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.667026,
+        "latency_ms": 830.2,
+        "top_hits": [
+          "Ncert:p16(0.667)",
+          "Ncert:p16(0.640)",
+          "Ncert:p17(0.635)"
+        ]
+      },
+      {
+        "id": "blind_06_glasses_minus_2_5",
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 0.333,
+        "top1_score": 0.676938,
+        "latency_ms": 704.2,
+        "top_hits": [
+          "Ncert:p24(0.677)",
+          "Ncert:p27(0.677)",
+          "Ncert:p25(0.673)"
+        ]
+      },
+      {
+        "id": "blind_07_straight_perpendicular_bounce",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.651844,
+        "latency_ms": 843.4,
+        "top_hits": [
+          "Ncert:p2(0.652)",
+          "Ncert:p1(0.642)",
+          "Ncert:p6(0.638)"
+        ]
+      },
+      {
+        "id": "blind_08_solar_cooker_dish",
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.167,
+        "top1_score": 0.67979,
+        "latency_ms": 694.9,
+        "top_hits": [
+          "Ncert:p3(0.680)",
+          "Ncert:p27(0.639)",
+          "Ncert:p18(0.636)"
+        ]
+      },
+      {
+        "id": "blind_09_thick_window_sideways_shift",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.702301,
+        "latency_ms": 995.0,
+        "top_hits": [
+          "Ncert:p14(0.702)",
+          "Ncert:p14(0.679)",
+          "Ncert:p12(0.664)"
+        ]
+      },
+      {
+        "id": "blind_10_lens_middle_no_bend",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.688754,
+        "latency_ms": 1164.8,
+        "top_hits": [
+          "Ncert:p18(0.689)",
+          "Ncert:p17(0.673)",
+          "Ncert:p17(0.662)"
+        ]
+      },
+      {
+        "id": "blind_11_bathroom_mirror_left_right",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.333,
+        "mrr": 1.0,
+        "top1_score": 0.616713,
+        "latency_ms": 911.9,
+        "top_hits": [
+          "Ncert:p2(0.617)",
+          "Ncert:p9(0.613)",
+          "Ncert:p10(0.612)"
+        ]
+      },
+      {
+        "id": "blind_12_projector_wall_screen",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.664461,
+        "latency_ms": 784.7,
+        "top_hits": [
+          "Ncert:p19(0.664)",
+          "Ncert:p27(0.663)",
+          "Ncert:p25(0.661)"
+        ]
+      }
+    ],
+    "oos_rows": [
+      {
+        "id": "oos_01_rainbow_dispersion_not_in_ch9",
+        "top1_score": 0.591107,
+        "top1_hit": "Ncert:p1"
+      },
+      {
+        "id": "oos_02_ohms_law_electricity",
+        "top1_score": 0.532483,
+        "top1_hit": "Ncert:p15"
+      },
+      {
+        "id": "oos_03_photosynthesis_biology",
+        "top1_score": 0.560558,
+        "top1_hit": "Ncert:p1"
+      },
+      {
+        "id": "oos_04_baking_off_topic",
+        "top1_score": 0.48754,
+        "top1_hit": "Ncert:p27"
+      }
+    ]
+  },
+  "combined": {
+    "pool": "Combined Pool (NCERT + Lakhmir Singh)",
+    "chunk_count": 422,
+    "recall_at_1": 0.75,
+    "recall_at_3": 0.917,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.57,
+    "mrr": 0.854,
+    "in_scope_mean_top1": 0.707,
+    "in_scope_min_top1": 0.662562,
+    "oos_mean_top1": 0.583,
+    "oos_max_top1": 0.612648,
+    "in_scope_rows": [
+      {
+        "id": "blind_01_dentist_mirror",
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.667,
+        "mrr": 0.5,
+        "top1_score": 0.662562,
+        "latency_ms": 899.8,
+        "top_hits": [
+          "Lakhmir_Singh:p25(0.663)",
+          "Lakhmir_Singh:p26(0.659)",
+          "Lakhmir_Singh:p21(0.647)"
+        ]
+      },
+      {
+        "id": "blind_02_side_mirror_typo",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "top1_score": 0.712788,
+        "latency_ms": 1016.7,
+        "top_hits": [
+          "Lakhmir_Singh:p43(0.713)",
+          "Ncert:p9(0.686)",
+          "Lakhmir_Singh:p43(0.686)"
+        ]
+      },
+      {
+        "id": "blind_03_sunlight_fire",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.715246,
+        "latency_ms": 919.8,
+        "top_hits": [
+          "Ncert:p18(0.715)",
+          "Ncert:p3(0.712)",
+          "Lakhmir_Singh:p70(0.706)"
+        ]
+      },
+      {
+        "id": "blind_04_pool_floor_shallow",
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 0.25,
+        "top1_score": 0.730941,
+        "latency_ms": 878.2,
+        "top_hits": [
+          "Lakhmir_Singh:p58(0.731)",
+          "Lakhmir_Singh:p58(0.715)",
+          "Lakhmir_Singh:p57(0.706)"
+        ]
+      },
+      {
+        "id": "blind_05_clear_gemstone_slows_light",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.689949,
+        "latency_ms": 867.4,
+        "top_hits": [
+          "Lakhmir_Singh:p64(0.690)",
+          "Lakhmir_Singh:p64(0.676)",
+          "Ncert:p16(0.667)"
+        ]
+      },
+      {
+        "id": "blind_06_glasses_minus_2_5",
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.667,
+        "mrr": 0.5,
+        "top1_score": 0.713981,
+        "latency_ms": 870.7,
+        "top_hits": [
+          "Lakhmir_Singh:p102(0.714)",
+          "Lakhmir_Singh:p97(0.699)",
+          "Lakhmir_Singh:p96(0.689)"
+        ]
+      },
+      {
+        "id": "blind_07_straight_perpendicular_bounce",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.833,
+        "mrr": 1.0,
+        "top1_score": 0.704476,
+        "latency_ms": 873.1,
+        "top_hits": [
+          "Lakhmir_Singh:p5(0.704)",
+          "Lakhmir_Singh:p4(0.689)",
+          "Lakhmir_Singh:p6(0.688)"
+        ]
+      },
+      {
+        "id": "blind_08_solar_cooker_dish",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.689355,
+        "latency_ms": 1018.2,
+        "top_hits": [
+          "Lakhmir_Singh:p26(0.689)",
+          "Lakhmir_Singh:p18(0.680)",
+          "Ncert:p3(0.680)"
+        ]
+      },
+      {
+        "id": "blind_09_thick_window_sideways_shift",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "top1_score": 0.72019,
+        "latency_ms": 929.2,
+        "top_hits": [
+          "Lakhmir_Singh:p54(0.720)",
+          "Lakhmir_Singh:p54(0.705)",
+          "Ncert:p14(0.702)"
+        ]
+      },
+      {
+        "id": "blind_10_lens_middle_no_bend",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "top1_score": 0.699292,
+        "latency_ms": 920.6,
+        "top_hits": [
+          "Lakhmir_Singh:p72(0.699)",
+          "Lakhmir_Singh:p69(0.691)",
+          "Lakhmir_Singh:p72(0.691)"
+        ]
+      },
+      {
+        "id": "blind_11_bathroom_mirror_left_right",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.667,
+        "mrr": 1.0,
+        "top1_score": 0.716995,
+        "latency_ms": 1006.4,
+        "top_hits": [
+          "Lakhmir_Singh:p10(0.717)",
+          "Lakhmir_Singh:p12(0.674)",
+          "Lakhmir_Singh:p10(0.671)"
+        ]
+      },
+      {
+        "id": "blind_12_projector_wall_screen",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.167,
+        "mrr": 1.0,
+        "top1_score": 0.723111,
+        "latency_ms": 847.2,
+        "top_hits": [
+          "Lakhmir_Singh:p75(0.723)",
+          "Lakhmir_Singh:p77(0.705)",
+          "Lakhmir_Singh:p73(0.689)"
+        ]
+      }
+    ],
+    "oos_rows": [
+      {
+        "id": "oos_01_rainbow_dispersion_not_in_ch9",
+        "top1_score": 0.612648,
+        "top1_hit": "Lakhmir_Singh:p55"
+      },
+      {
+        "id": "oos_02_ohms_law_electricity",
+        "top1_score": 0.578048,
+        "top1_hit": "Lakhmir_Singh:p27"
+      },
+      {
+        "id": "oos_03_photosynthesis_biology",
+        "top1_score": 0.593651,
+        "top1_hit": "Lakhmir_Singh:p2"
+      },
+      {
+        "id": "oos_04_baking_off_topic",
+        "top1_score": 0.546501,
+        "top1_hit": "Lakhmir_Singh:p27"
+      }
+    ]
+  }
+}

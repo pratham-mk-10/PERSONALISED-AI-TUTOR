@@ -1,0 +1,938 @@
+{
+  "documents": [
+    {
+      "filename": "Ncert_Light.pdf",
+      "path": "C:\\PERSONALISED-AI-TUTOR\\docs\\Ncert_Light.pdf",
+      "file_size_bytes": 2129128,
+      "reported_pages": 27,
+      "extracted_non_empty_pages": 27,
+      "missing_or_empty_pages": [],
+      "page_coverage_ratio": 1.0,
+      "total_chars": 58764,
+      "approx_tokens": 14691,
+      "garbled_char_count": 0,
+      "is_stub_or_error": false,
+      "pages": [
+        {
+          "page": 1,
+          "chars": 2565,
+          "approx_tokens": 641,
+          "empty": false,
+          "snippet": "Science134 Light \u2013 Reflection and Refraction 9CHAPTER W e see a variety of objects in the world around us. However, we are unable to see anything in a dark room. On lighting up the room, things become visible. What makes things visible? Dur"
+        },
+        {
+          "page": 2,
+          "chars": 2914,
+          "approx_tokens": 728,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 135 Let us recall these laws \u2013 (i) The angle of incidence is equal to the angle of reflection, and (ii) The incident ray, the normal to the mirror at the point of incidence and the reflected ray, all lie in"
+        },
+        {
+          "page": 3,
+          "chars": 3028,
+          "approx_tokens": 757,
+          "empty": false,
+          "snippet": "Science136 The reflecting surface of a spherical mirror forms a part of a sphere. This sphere has a centre. This point is called the centre of curvature of the spherical mirror. It is represented by the letter C. Please note that the centre"
+        },
+        {
+          "page": 4,
+          "chars": 3128,
+          "approx_tokens": 782,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 137 The reflecting surface of a spherical mirror is by-and-large spherical. The surface, then, has a circular outline. The diameter of the reflecting surface of spherical mirror is called its aperture. In F"
+        },
+        {
+          "page": 5,
+          "chars": 2172,
+          "approx_tokens": 543,
+          "empty": false,
+          "snippet": "Science138 You will see in the above Activity that the nature, position and size of the image formed by a concave mirror depends on the position of the object in relation to points P, F and C. The image formed is real for some positions of "
+        },
+        {
+          "page": 6,
+          "chars": 1566,
+          "approx_tokens": 391,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 139 (ii) A ray passing through the principal focus of a concave mirror or a ray which is directed towards the principal focus of a convex mirror, after reflection, will emerge parallel to the principal axis"
+        },
+        {
+          "page": 7,
+          "chars": 1125,
+          "approx_tokens": 281,
+          "empty": false,
+          "snippet": "Science140 Figure 9.7Figure 9.7Figure 9.7Figure 9.7Figure 9.7 Ray diagrams for the image formation by a concave mirror Activity 9.4Activity 9.4Activity 9.4Activity 9.4Activity 9.4 /square6Draw neat ray diagrams for each position of the obje"
+        },
+        {
+          "page": 8,
+          "chars": 1875,
+          "approx_tokens": 468,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 141 We consider two positions of the object for studying the image formed by a convex mirror. First is when the object is at infinity and the second position is when the object is at a finite distance from "
+        },
+        {
+          "page": 9,
+          "chars": 2479,
+          "approx_tokens": 619,
+          "empty": false,
+          "snippet": "Science142 /square6Try with plane mirrors of different sizes. Did you see the entire object in the image? /square6Repeat this Activity with a concave mirr or. Did the mirr or show full length image of the object? /square6Now try using a con"
+        },
+        {
+          "page": 10,
+          "chars": 2148,
+          "approx_tokens": 537,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 143 The New Cartesian Sign Convention described above is illustrated in Fig.9.9 for your reference. These sign conventions are applied to obtain the mirror formula and solve related numerical problems. 9.2."
+        },
+        {
+          "page": 11,
+          "chars": 1268,
+          "approx_tokens": 317,
+          "empty": false,
+          "snippet": "Science144 Example 9.1 A convex mirror used for rear-view on an automobile has a radius of curvature of 3.00 m. If a bus is located at 5.00 m from this mirror, find the position, nature and size of the image. Solution Radius of curvature,R "
+        },
+        {
+          "page": 12,
+          "chars": 2314,
+          "approx_tokens": 578,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 145 or, 1 5.0 3.0 2.0 75.0 75.0v \u2212 + \u2212= = or, v = \u2013 37.5 cm The screen should be placed at 37.5 cm in front of the mirror. The image is real. Also, magnification, m = 'h v h u= \u2212 or, h\u2032 = \u2013 v h u = ( 37.5cm"
+        },
+        {
+          "page": 13,
+          "chars": 2181,
+          "approx_tokens": 545,
+          "empty": false,
+          "snippet": "Science146 travel in the same direction in all media. It appears that when travelling obliquely from one medium to another, the direction of propagation of light in the second medium changes. This phenomenon is known as refraction of light."
+        },
+        {
+          "page": 14,
+          "chars": 2664,
+          "approx_tokens": 666,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 147 In this Activity, you will note, the light ray has changed its direction at points O and O\u2032. Note that both the points O and O\u2032 lie on surfaces separating two transparent media. Draw a perpendicular NN\u2019"
+        },
+        {
+          "page": 15,
+          "chars": 2588,
+          "approx_tokens": 647,
+          "empty": false,
+          "snippet": "Science148 The following are the laws of refraction of light. (i) The incident ray, the refracted ray and the normal to the interface of two transparent media at the point of incidence, all lie in the same plane. (ii) The ratio of sine of a"
+        },
+        {
+          "page": 16,
+          "chars": 2166,
+          "approx_tokens": 541,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 149 The ability of a medium to refract light is also expressed in terms of its optical density. Optical density has a definite connotation. It is not the same as mass density. We have been using the terms \u2018"
+        },
+        {
+          "page": 17,
+          "chars": 2597,
+          "approx_tokens": 649,
+          "empty": false,
+          "snippet": "Science150 9.3.3 Refraction by Spherical Lenses You might have seen watchmakers using a small magnifying glass to see tiny parts. Have you ever touched the surface of a magnifying glass with your hand? Is it plane surface or curved? Is it t"
+        },
+        {
+          "page": 18,
+          "chars": 3082,
+          "approx_tokens": 770,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 151 usually represented by the letter O. A ray of light through the optical centre of a lens passes without suffering any deviation. The effective diameter of the circular outline of a spherical lens is cal"
+        },
+        {
+          "page": 19,
+          "chars": 2010,
+          "approx_tokens": 502,
+          "empty": false,
+          "snippet": "Science152 9.3.4 Image Formation by Lenses Lenses form images by refracting light. How do lenses form images? What is their nature? Let us study this for a convex lens first. Activity 9.12Activity 9.12Activity 9.12Activity 9.12Activity 9.12"
+        },
+        {
+          "page": 20,
+          "chars": 1960,
+          "approx_tokens": 490,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 153 The summary of the above Activity is given in Table 9.5 below. Activity 9.13Activity 9.13Activity 9.13Activity 9.13Activity 9.13 n Take a concave lens. Place it on a lens stand. n Place a burning candle"
+        },
+        {
+          "page": 21,
+          "chars": 886,
+          "approx_tokens": 221,
+          "empty": false,
+          "snippet": "Science154 (ii) A ray of light passing through a principal focus, after refraction from a convex lens, will emerge parallel to the principal axis. This is shown in Fig. 9.14 (a). A ray of light appearing to meet at the principal focus of a "
+        },
+        {
+          "page": 22,
+          "chars": 1338,
+          "approx_tokens": 334,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 155 Figure 9.16Figure 9.16Figure 9.16Figure 9.16Figure 9.16 The position, size and the nature of the image formed by a convex lens for various positions of the object Figure 9.17 Figure 9.17 Figure 9.17 Fig"
+        },
+        {
+          "page": 23,
+          "chars": 1559,
+          "approx_tokens": 389,
+          "empty": false,
+          "snippet": "Science156 Magnification The magnification produced by a lens, similar to that for spherical mirrors, is defined as the ratio of the height of the image and the height of the object. Magnification is represented by the letter m . If h is th"
+        },
+        {
+          "page": 24,
+          "chars": 1534,
+          "approx_tokens": 383,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 157 Solution Height of the object h = + 2.0 cm; Focal length f = + 10 cm; object-distance u = \u201315 cm; Image-distance v = ? Height of the image h\u2032 = ? Since 1 1 1 v u f\u2212 = or, 1 1 1 v u f= + 1 1 1 1 1 ( 15) "
+        },
+        {
+          "page": 25,
+          "chars": 2441,
+          "approx_tokens": 610,
+          "empty": false,
+          "snippet": "Science158 The SI unit of power of a lens is \u2018dioptre\u2019. It is denoted by the letter D. If f is expressed in metres, then, power is expressed in dioptres. Thus, 1 dioptre is the power of a lens whose focal length is 1 metre. 1D = 1m\u20131. You m"
+        },
+        {
+          "page": 26,
+          "chars": 2211,
+          "approx_tokens": 552,
+          "empty": false,
+          "snippet": "Light \u2013 Reflection and Refraction 159 /square6Mirror formula, 1 1 1+ =v u f , gives the relationship between the object-distance (u), image-distance (v), and focal length (f) of a spherical mirror. /square6The focal length of a spherical mi"
+        },
+        {
+          "page": 27,
+          "chars": 2436,
+          "approx_tokens": 609,
+          "empty": false,
+          "snippet": "Science160 (c) the mirror is concave and the lens is convex. (d) the mirror is convex, but the lens is concave. 5. No matter how far you stand from a mirror, your image appears erect. The mirror is likely to be (a) only plane. (b) only conc"
+        }
+      ]
+    },
+    {
+      "filename": "Lakhmir_Singh_Light.pdf",
+      "path": "C:\\PERSONALISED-AI-TUTOR\\docs\\Lakhmir_Singh_Light.pdf",
+      "file_size_bytes": 2176795,
+      "reported_pages": 102,
+      "extracted_non_empty_pages": 102,
+      "missing_or_empty_pages": [],
+      "page_coverage_ratio": 1.0,
+      "total_chars": 323714,
+      "approx_tokens": 80928,
+      "garbled_char_count": 0,
+      "is_stub_or_error": false,
+      "pages": [
+        {
+          "page": 1,
+          "chars": 2334,
+          "approx_tokens": 583,
+          "empty": false,
+          "snippet": "L ight is a form of energy. Light is needed to see things around us. We are able to see the beautiful world around us because of light. We can read a book, see pictures in a magazine, and watch television and movies due to the existence of "
+        },
+        {
+          "page": 2,
+          "chars": 3468,
+          "approx_tokens": 867,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 163 Figure 2. We see most of the objects around us by the light reflected from them. when this reflected light enters our eyes, then we are able to see the flower or chair (because to our eyes, this light appears to be c"
+        },
+        {
+          "page": 3,
+          "chars": 3704,
+          "approx_tokens": 926,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS164 MIRROR Light falls on mirror Light is reflected by mirror A B Figure 3. A mirror reflects the light falling on it. Front side of plane mirror Back side of plane mirror (Silver coating on glass sheet cove"
+        },
+        {
+          "page": 4,
+          "chars": 4263,
+          "approx_tokens": 1065,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 165 We will also be using rays of light in constructing the ray-diagrams. A ray of light is the straight line along which light travels. The arrow head put on the straight line tells us the direction in which the light i"
+        },
+        {
+          "page": 5,
+          "chars": 3725,
+          "approx_tokens": 931,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS166 the same plane, the plane of paper. They are neither coming up out of the paper; nor going down into the paper. 2. Second Law of Reflection. According to the second law of reflection of light : The angle"
+        },
+        {
+          "page": 6,
+          "chars": 3543,
+          "approx_tokens": 885,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 167 smooth surface (like that of a plane mirror) produces a clear image of an object due to regular reflection of light. A highly polished metal surface and a still water surface also produce regular reflection of light "
+        },
+        {
+          "page": 7,
+          "chars": 3449,
+          "approx_tokens": 862,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS168 surface of book, being rough, scatters the incident light in all parts of a room. Hence the book can be seen from all parts of the room. A cinema screen has a rough surface and causes diffuse reflection "
+        },
+        {
+          "page": 8,
+          "chars": 4210,
+          "approx_tokens": 1052,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 169 virtual image is just an illusion. A virtual image is formed when light rays coming from an object only appear to meet at a point when produced backwards (but do not actually meet) after reflection from a mirror (or "
+        },
+        {
+          "page": 9,
+          "chars": 3733,
+          "approx_tokens": 933,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS170 Plane mirror M A C Object A/c162 D N1 i1 r1 E B N2 i2 r2 H G F B/c162 Image M/c162 Figure 14. The formation of image of an extended object (here an arrow AB) in a plane mirror. Figure 15. The image of ca"
+        },
+        {
+          "page": 10,
+          "chars": 3810,
+          "approx_tokens": 952,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 171 distances from a plane mirror but they are on the opposite sides of the plane mirror. For example, if an object is placed at a distance of 5 cm in front of a plane mirror, then its image will also be formed at a dist"
+        },
+        {
+          "page": 11,
+          "chars": 2807,
+          "approx_tokens": 701,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS172 2. The image formed in a plane mirror is erect. It is the same side up as the object. 3. The image in a plane mirror is of the same size as the object. 4. The image formed by a plane mirror is at the sam"
+        },
+        {
+          "page": 12,
+          "chars": 3370,
+          "approx_tokens": 842,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 173 Sample Problem 3. The rear view mirror of a car is a plane mirror. A driver is reversing his car at a speed of 2 m/s. The driver sees in his rear view mirror, the image of a truck parked behind his car. The speed at "
+        },
+        {
+          "page": 13,
+          "chars": 3309,
+          "approx_tokens": 827,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS174 21. (a) A wall reflects light and a mirror also reflects light. What difference is there in the way they reflect light ? (b) Which type of reflection of light leads to the formation of images ? 22. What "
+        },
+        {
+          "page": 14,
+          "chars": 3353,
+          "approx_tokens": 838,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 175 P Q R 30\u00b0 30\u00b0 A 30\u00b0 60\u00b0 60\u00b0 MBN D C Questions Based on High Order Thinking Skills (HOTS) 36. A man stands 10 m in front of a large plane mirror. How far must he walk before he is 5 m away from his image ? 37. An obje"
+        },
+        {
+          "page": 15,
+          "chars": 3360,
+          "approx_tokens": 840,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS176 we look at a concave mirror from the front, it appears to be like a piece of thin round glass whose front surface is shining and bent inward whereas back surface is covered with a paint and bulging outwa"
+        },
+        {
+          "page": 16,
+          "chars": 3767,
+          "approx_tokens": 941,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 177 The straight line passing through the centre of curvature and pole of a spherical mirror is called its principal axis. In Figure 24( a), C is the centre of curvature of the concave mirror and P is the pole of the con"
+        },
+        {
+          "page": 17,
+          "chars": 2918,
+          "approx_tokens": 729,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS178 Parallel rays C Convex mirror M P F M\u00b4 f (Focal length) Reflected rays (Focus) Figure 27. A convex mirror diverges (spreads out) a beam of parallel rays of light. Principal Focus and Focal Length of a Co"
+        },
+        {
+          "page": 18,
+          "chars": 3689,
+          "approx_tokens": 922,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 179 5. Fill in the following blanks with suitable words : (a) Parallel rays of light are reflected by a concave mirror to a point called the ............ (b) The focal length of a concave mirror is the distance from the "
+        },
+        {
+          "page": 19,
+          "chars": 3945,
+          "approx_tokens": 986,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS180 ANSWERS 1. (a) Convex mirror ( b) Concave mirror 2. Convex mirror 3. 16 cm 4. 50 cm 5. (a) principal focus (b) principal focus ( c) converges ; diverges ( d) principal focus 8. 12.5 cm 14. (c) 15. (b) 16"
+        },
+        {
+          "page": 20,
+          "chars": 3741,
+          "approx_tokens": 935,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 181 Please note that if a ray of light is incident on a concave mirror along its principal axis, then it is reflected back along the same path (because it will be normal to the mirror surface). The angle of incidence as "
+        },
+        {
+          "page": 21,
+          "chars": 3279,
+          "approx_tokens": 819,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS182 It is clear from the above discussion that to obtain a magnified and erect image with a concave mirror, the object should be placed between the pole and focus of the concave mirror, that is, the object s"
+        },
+        {
+          "page": 22,
+          "chars": 2804,
+          "approx_tokens": 701,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 183 form an image \u2018at infinity\u2019. And since the image is formed at infinity, it is not possible to show it in our diagram. From this discussion we conclude that : When an object is placed at the focus of a concave mirror,"
+        },
+        {
+          "page": 23,
+          "chars": 3809,
+          "approx_tokens": 952,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS184 it has been formed beyond the centre of curvature of the mirror. From the above discussion we conclude that : When an object is placed between the focus ( F) and centre of curvature (C) of a concave mirr"
+        },
+        {
+          "page": 24,
+          "chars": 3626,
+          "approx_tokens": 906,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 185 along the same path. The two reflected rays intersect at A\uf0a2. Thus, A\uf0a2 is the real image of point A of the object. To get the complete image, we draw A\uf0a2B\uf0a2 perpendicular to the axis. Thus, A\uf0a2B\uf0a2 is the complete image of"
+        },
+        {
+          "page": 25,
+          "chars": 3398,
+          "approx_tokens": 849,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS186 from it. Now, by saying that the object is at infinity, we mean that the object is at a distance which is many, many times its focal length : it may be 1000 cm, 10,000 cm or even more. And by saying that"
+        },
+        {
+          "page": 26,
+          "chars": 3751,
+          "approx_tokens": 937,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 187 concave mirror will be equal to the focal length of concave mirror. This distance can be measured with a scale. It will give us the approximate focal length of the concave mirror. And before we conclude this discussi"
+        },
+        {
+          "page": 27,
+          "chars": 3198,
+          "approx_tokens": 799,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS188 Sample Problem 2. The image formed by a concave mirror is seen to be virtual, erect and larger than the object. The position of the object must then be : (i) between the focus and centre of curvature. (i"
+        },
+        {
+          "page": 28,
+          "chars": 2349,
+          "approx_tokens": 587,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 189 (i) 25 cm ( ii) 15 cm ( iii) 8 cm ( iv) 20 cm Before we go further and discuss the sign convention for spherical mirrors, please answer the following questions : Very Short Answer Type Questions 1. For what position "
+        },
+        {
+          "page": 29,
+          "chars": 3307,
+          "approx_tokens": 826,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS190 18. Which mirror is used as a torch reflector ? Draw a labelled diagram to show how a torch reflector can be used to produce a parallel beam of light. Where is the bulb placed in relation to the torch re"
+        },
+        {
+          "page": 30,
+          "chars": 3342,
+          "approx_tokens": 835,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 191 35. In the concave reflector of a torch, the bulb is placed : (a) between the pole and focus of reflector (b) at the focus of reflector (c) between focus and centre of curvature of reflector ( d) at the centre of cur"
+        },
+        {
+          "page": 31,
+          "chars": 3384,
+          "approx_tokens": 846,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS192 left to right. Since the incident light always goes from left to right, all the distances measured from the pole (P) of mirror to the right side will be considered positive (because they will be in the s"
+        },
+        {
+          "page": 32,
+          "chars": 3093,
+          "approx_tokens": 773,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 193 8. Giving reasons, state the \u2018signs\u2019 (positive or negative) which can be given to the following : (a) object distance ( u) for a concave mirror or convex mirror (b) image distances ( v) for a concave mirror (c) image"
+        },
+        {
+          "page": 33,
+          "chars": 3174,
+          "approx_tokens": 793,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS194 The ratio of the height of image to the height of object is known as linear magnification. That is, height of imageMagnification = \u2014\u2014\u2014\u2014\u2014\u2014\u2014height of object h2or m = \u2014h1 where m = magnification h2 = height"
+        },
+        {
+          "page": 34,
+          "chars": 1890,
+          "approx_tokens": 472,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 195 and u = object distance Thus, if we know the image distance v and the object distance u, then the magnification m can be calculated. So, now we have two formulae for calculating the magnification : h2 vm = \u2014 and m =\u2013"
+        },
+        {
+          "page": 35,
+          "chars": 1772,
+          "approx_tokens": 443,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS196 (\u2013 30)So, m = \u2013 \u2014\u2014\u2014(\u2013 15) 30m =\u2013 \u2014 \u201315 Magnification, m =\u20132 We also have another formula for magnification, which is : h2 m =\u2014 \u2013h1 Here, Magnification, m = \u2013 2 (Found above) Height of image, h2 = ? (To b"
+        },
+        {
+          "page": 36,
+          "chars": 2145,
+          "approx_tokens": 536,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 197 Thus, the position of image is 24 cm in front of the mirror, to the left side of mirror (The minus sign shows that the image is on the left side of the mirror). (ii) Calculation of focal length Here, Object distance,"
+        },
+        {
+          "page": 37,
+          "chars": 3226,
+          "approx_tokens": 806,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS198 Answer. If the magnification has a minus sign (\u2013), then the image is real and inverted. In this case, the magnification has a minus sign (it is, \u2013 0.75), so the nature of image is real and inverted. Befo"
+        },
+        {
+          "page": 38,
+          "chars": 3820,
+          "approx_tokens": 955,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 199 18. An object 3 cm high is placed at a distance of 10 cm in front of a converging mirror of focal length 20 cm. Find the position, nature and size of the image formed. 19. A concave mirror has a focal length of 4 cm "
+        },
+        {
+          "page": 39,
+          "chars": 3870,
+          "approx_tokens": 967,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS200 37. If a magnification of, \u20131 (minus one) is to be obtained by using a converging mirror, then the object has to be placed : (a) between pole and focus (b) at the centre of curvature (c) beyond the centr"
+        },
+        {
+          "page": 40,
+          "chars": 3420,
+          "approx_tokens": 855,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 201 RULES FOR OBTAINING IMAGES FORMED BY CONVEX MIRRORS In order to construct ray-diagrams to find out the position, nature and size of the images formed by a convex mirror, we should remember the paths of the following "
+        },
+        {
+          "page": 41,
+          "chars": 3439,
+          "approx_tokens": 859,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS202 Please note that whatever be the position of object in front of a convex mirror, the image formed by a convex mirror is always behind the mirror, it is virtual, erect and smaller than the object (or dimi"
+        },
+        {
+          "page": 42,
+          "chars": 2618,
+          "approx_tokens": 654,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 203 If we move the object more and more away from the pole of the convex mirror, the image becomes smaller and smaller in size and moves away from the mirror towards its focus but it remains virtual and erect for all the"
+        },
+        {
+          "page": 43,
+          "chars": 2691,
+          "approx_tokens": 672,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS204 image is formed at the focus according to the ray diagram shown in Figure 27 on page 178. And before we conclude this discussion, here is a summary of the images formed by a convex mirror. Summary of the"
+        },
+        {
+          "page": 44,
+          "chars": 3016,
+          "approx_tokens": 754,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 205 How to Distinguish Between a Plane Mirror, a Concave Mirror and a Convex Mirror Without Touching Them We can distinguish between these mirrors just by looking into them, that is, by bringing our face close to each mi"
+        },
+        {
+          "page": 45,
+          "chars": 3199,
+          "approx_tokens": 799,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS206 (a) between infinity and pole of the mirror ? (b) at infinity ? Draw labelled ray-diagrams to show the formation of image in both the cases. 19. The shiny outer surface of a hollow sphere of aluminium of"
+        },
+        {
+          "page": 46,
+          "chars": 2763,
+          "approx_tokens": 690,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 207 (a) Convex, Plane, Concave (b) Plane, Convex, Concave (c) Concave, Plane, Convex (d) Convex, Concave, Plane 34. The mirror which can form a magnified image of an object is : (a) convex mirror (b) plane mirror (c) con"
+        },
+        {
+          "page": 47,
+          "chars": 1911,
+          "approx_tokens": 477,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS208 NUMERICAL PROBLEMS BASED ON CONVEX MIRRORS In order to solve the numerical problems based on convex mirrors, we should remember that the mirror formula for a convex mirror is the same as that for a conca"
+        },
+        {
+          "page": 48,
+          "chars": 2694,
+          "approx_tokens": 673,
+          "empty": false,
+          "snippet": "REFLECTION OF LIGHT 209 Here, Image distance, v = + 6 cm and Object distance, u = \u2013 10 cm (+ 6)So, m = \u2013 \u2014\u2014\u2014(\u2013 10) 6m =\u201410 Magnification, m = 0.6 We also have another formula for magnification, which is : h2m =\u2014h1 Here, Magnification, m = +"
+        },
+        {
+          "page": 49,
+          "chars": 1226,
+          "approx_tokens": 306,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS210 11. An object is placed 15 cm from ( a) a converging mirror, and ( b) a diverging mirror, of radius of curvature 20 cm. Calculate the image position and magnification in each case. 12. An object 20 cm fr"
+        },
+        {
+          "page": 50,
+          "chars": 2853,
+          "approx_tokens": 713,
+          "empty": false,
+          "snippet": "W e know that light travels in a straight line path. This is true as long as light rays are travelling in the same medium (or same substance) having the same density throughout. If, however, the light rays are made to go from one medium to "
+        },
+        {
+          "page": 51,
+          "chars": 4449,
+          "approx_tokens": 1112,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS212 In Figure 2, for the light passing from air into glass, AO is the incident ray and OB is the refracted ray. Let us draw a normal NON\uf0a2 at the point of incidence O. Now, the angle between incident ray and "
+        },
+        {
+          "page": 52,
+          "chars": 3546,
+          "approx_tokens": 886,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 213 right side, therefore, the direction of light changes (or bending of light occurs) on entering the glass slab (see Figure 3 ). Please note that a decrease in speed of light waves on going from air into glass causes b"
+        },
+        {
+          "page": 53,
+          "chars": 3564,
+          "approx_tokens": 891,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS214 2. When a ray of light goes from a denser medium to a rarer medium, it bends away from the normal (at the point of incidence). We will now understand these rules more clearly with the help of ray-diagram"
+        },
+        {
+          "page": 54,
+          "chars": 3677,
+          "approx_tokens": 919,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 215 A ray of light AO travelling in air is incident on a rectangular glass slab PQRS at point O. On entering the glass slab, it gets refracted along OB and bends towards the normal ON\uf0a2 (see Figure 6). A second change of "
+        },
+        {
+          "page": 55,
+          "chars": 2691,
+          "approx_tokens": 672,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS216 point O, so it does not bend on entering the glass slab or on coming out of the glass slab. It goes straight in the direction AOBC . Since the incident ray goes along the normal to the surface, the angle"
+        },
+        {
+          "page": 56,
+          "chars": 2971,
+          "approx_tokens": 742,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 217 refraction of light when it passes from water into air. Let us understand it more clearly with the help of a ray-diagram. Figure 10 shows a straight stick AO whose lower portion BO is immersed in water. Though the st"
+        },
+        {
+          "page": 57,
+          "chars": 3635,
+          "approx_tokens": 908,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS218 Figure 13(a)]. Now, without moving our head, we pour water into the basin. We will find that on adding water, the coin appears to rise and we are able to see it [see Figure 13( b)]. The coin under water "
+        },
+        {
+          "page": 58,
+          "chars": 3801,
+          "approx_tokens": 950,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 219 two refracted rays AX and BY, when produced backwards, meet at point I under water. In fact, when the rays AX and BY enter the eye E, they appear to be coming from point I. So, point I is the virtual image of point O"
+        },
+        {
+          "page": 59,
+          "chars": 3770,
+          "approx_tokens": 942,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS220 13. A ray of light passes from air into a block of glass. Does it bend towards the normal or away from it ? 14. As light rays pass from water into glass, are they refracted towards the normal or away fro"
+        },
+        {
+          "page": 60,
+          "chars": 2522,
+          "approx_tokens": 630,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 221 Multiple Choice Questions (MCQs) 32. Light travelling from a denser medium to a rarer medium along a normal to the boundary : (a) is refracted towards the normal (b) is refracted away from the normal (c) goes along t"
+        },
+        {
+          "page": 61,
+          "chars": 3056,
+          "approx_tokens": 764,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS222 ANSWERS 12. Angle of refraction is less than the angle of incidence 17. True 19. (a) not (b) refracted 28. (b) Refraction of light (as it comes out from water into air) 31. The bending of pencil will inc"
+        },
+        {
+          "page": 62,
+          "chars": 2914,
+          "approx_tokens": 728,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 223 A i O Medium 2 r B Speed v2 Speed v1 Medium 1 Figure 17. Please note that since the refractive index is a ratio of two similar quantities (the sines of angles), it has no units. It is a pure number. The refractive in"
+        },
+        {
+          "page": 63,
+          "chars": 3499,
+          "approx_tokens": 874,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS224 This can be written as : medium 1nmedium 2 = Speed of light in medium 1 Speed of light in medium 2 or 1n2 = 1 2 v v where 1n2 = Refractive index of medium 2 with respect to medium 1 v1 = Speed of light i"
+        },
+        {
+          "page": 64,
+          "chars": 2375,
+          "approx_tokens": 593,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 225 Let us take \u2018glass\u2019 as the medium and write a relation for its refractive index. Now, the speed of light in air is 3 \u00d7 10 8 m/s and the speed of light in common glass is 2 \u00d7 10 8 m/s. So : Refractive index of glass, "
+        },
+        {
+          "page": 65,
+          "chars": 3006,
+          "approx_tokens": 751,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS226 The construction of lenses of the optical instruments like cameras, microscopes and telescopes, etc., depends on an accurate knowledge of the refractive index of glass used for making lenses. Please note"
+        },
+        {
+          "page": 66,
+          "chars": 2061,
+          "approx_tokens": 515,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 227 Let us take the reciprocal of this equation. This will give us : 1 122 1 v n v\uf03d .......(2) Now, if we compare equations (1) and (2), we find that their right hand sides are equal, so their left hand sides should also"
+        },
+        {
+          "page": 67,
+          "chars": 3099,
+          "approx_tokens": 774,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS228 3. What is the unit of refractive index ? 4. Which has higher refractive index : water or glass ? 5. Refractive indices of carbon disulphide and ethyl alcohol are 1.63 and 1.36 respectively. Which is opt"
+        },
+        {
+          "page": 68,
+          "chars": 2724,
+          "approx_tokens": 681,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 229 21. The refractive index of glass for light going from air to glass is 3 2 . The refractive index for light going from glass to air will be : (a) 1 3 (b) 4 5 (c) 4 6 (d) 5 2 22. The refractive indices of four media A"
+        },
+        {
+          "page": 69,
+          "chars": 3001,
+          "approx_tokens": 750,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS230 REFRACTION OF LIGHT BY SPHERICAL LENSES We have all seen a palmist using a lens (called magnifying glass) for seeing the details of the lines of a person\u2019s palm. A watch maker also uses a lens to see the"
+        },
+        {
+          "page": 70,
+          "chars": 3366,
+          "approx_tokens": 841,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 231 to both the faces of the lens. In Figure 24, the line F\uf0a2F is the principal axis of the convex lens and it passes through the optical centre C. Principal Focus and Focal Length of a Convex Lens Suppose a parallel beam"
+        },
+        {
+          "page": 71,
+          "chars": 3723,
+          "approx_tokens": 930,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS232 image is formed). Please note that we should never look at the sun through a convex lens. It can damage our eyes permanently by focussing a lot of sunlight energy into our eyes. Principal Focus and Focal"
+        },
+        {
+          "page": 72,
+          "chars": 3411,
+          "approx_tokens": 852,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 233 axis is X\uf0a2Y\uf0a2. Now, a ray of light AD (coming from an object) is parallel to the principal axis of the convex lens. It enters the convex lens and gets refracted (or bends) at point D inside it. After refraction its pa"
+        },
+        {
+          "page": 73,
+          "chars": 3306,
+          "approx_tokens": 826,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS234 We will consider all these six positions one by one. Case 1. Image formed by a convex lens when the object is placed between optical centre and focus (Object between C and F\uf0a2 \uf0a2\uf0a2 \uf0a2\uf0a2) In Figure 33 we have "
+        },
+        {
+          "page": 74,
+          "chars": 3811,
+          "approx_tokens": 952,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 235 we should use a convex lens of short focal length as a magnifying glass. It will produce large magnification and hence the object will appear much bigger when seen through it. For example, a convex lens of 5 cm focal"
+        },
+        {
+          "page": 75,
+          "chars": 4032,
+          "approx_tokens": 1008,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS236 Figure 37 shows how a convex lens is used as a projection lens for the purpose of projecting a magnified real image of a slide (or a film) on a screen. The slide (or film) is kept between F\uf0a2 and 2F\uf0a2 of a"
+        },
+        {
+          "page": 76,
+          "chars": 3688,
+          "approx_tokens": 922,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 237 (iii) smaller than the object (or diminished). Figure 39 shows the action of a simple camera lens in producing a small, real and inverted image of an object on the film. A simple camera has a convex lens in it. The o"
+        },
+        {
+          "page": 77,
+          "chars": 2924,
+          "approx_tokens": 731,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS238 To Determine the Focal Length of a Convex Lens Quickly but Approximately When the object is at infinity, the distance of image from the lens will be equal to the focal length of the lens. This fact is us"
+        },
+        {
+          "page": 78,
+          "chars": 3223,
+          "approx_tokens": 805,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 239 Thus, the object should be placed at a distance of 40 cm in front of the convex lens. (Please draw the ray diagram yourself). Sample Problem 3. An object is placed at the following distances from a convex lens of foc"
+        },
+        {
+          "page": 79,
+          "chars": 3589,
+          "approx_tokens": 897,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS240 9. For what position of an object a real, diminished image is formed by a convex lens ? 10. If an object is at a considerable distance (or infinity) in front of a convex lens, where is the image formed ?"
+        },
+        {
+          "page": 80,
+          "chars": 3656,
+          "approx_tokens": 914,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 241 (b) State whether convex lens has a real focus or a virtual focus. (c) List some things that convex lens and concave mirror have in common. 30. (a) With the help of a labelled diagram, explain how a concave lens dive"
+        },
+        {
+          "page": 81,
+          "chars": 3229,
+          "approx_tokens": 807,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS242 42. A converging lens is used to produce an image of an object on a screen. What change is needed for the image to be formed nearer to the lens ? (a) increase the focal length of the lens (b) insert a di"
+        },
+        {
+          "page": 82,
+          "chars": 3451,
+          "approx_tokens": 862,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 243 SIGN CONVENTION FOR SPHERICAL LENSES These days New Cartesian Sign Convention is used for measuring the various distances in the ray diagrams of spherical lenses (convex lenses and concave lenses). According to the N"
+        },
+        {
+          "page": 83,
+          "chars": 2636,
+          "approx_tokens": 659,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS244 or hm h 2 1 = where m = magnification h2 = height of image and h1 = height of object We will now write another formula for the magnification produced by a lens in terms of the image distance and object d"
+        },
+        {
+          "page": 84,
+          "chars": 1718,
+          "approx_tokens": 429,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 245 1 1 1\u2014\u2013 \u2013 \u2014\u2013 = \u2014\u201312 10 u 5 \u2013 6 1\u2013\u2014\u2014 = \u201460 u 11\u2013 \u2014\u2014 = \u201460 u So, Object distance, u = \u2013 60 cm Thus, the object should be placed at a distance of 60 cm in front of the convex lens. The minus sign shows that the object i"
+        },
+        {
+          "page": 85,
+          "chars": 3155,
+          "approx_tokens": 788,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS246 Here, Magnification, m = \u2013 2 (Found above) Height of object, h1 = + 7 cm (Measured upwards) Height of image, h2 = ? (To be calculated) Now, putting these values in the above formula, we get : h2\u2013 2 = \u20147 "
+        },
+        {
+          "page": 86,
+          "chars": 3605,
+          "approx_tokens": 901,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 247 15. A converging lens of focal length 5 cm is placed at a distance of 20 cm from a screen. How far from the lens should an object be placed so as to form its real image on the screen ? 16. An object 5 cm high is held"
+        },
+        {
+          "page": 87,
+          "chars": 2973,
+          "approx_tokens": 743,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS248 (b) less than 1 or equal to 1 (c) more than 1 or equal to 1 (d) less than 1, equal to 1 or more than 1 31. Magnification produced by a concave lens is always : (a) more than 1 ( b) equal to 1 ( c) less t"
+        },
+        {
+          "page": 88,
+          "chars": 4278,
+          "approx_tokens": 1069,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 249 44. An object 50 cm tall is placed on the principal axis of a convex lens. Its 20 cm tall image is formed on the screen placed at a distance of 10 cm from the lens. Calculate the focal length of the lens. ANSWERS 3. "
+        },
+        {
+          "page": 89,
+          "chars": 3515,
+          "approx_tokens": 878,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS250 towards the focus F\uf0a2 of the concave lens. It enters the concave lens and gets refracted (or bends) at point D. After passing through the concave lens, it becomes parallel to the principal axis of the len"
+        },
+        {
+          "page": 90,
+          "chars": 2655,
+          "approx_tokens": 663,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 251 the optical centre and focus (in front of the concave lens). From the above discussion we conclude that : When an object is placed anywhere between optical centre (C) and infinity in front of a concave lens, the imag"
+        },
+        {
+          "page": 91,
+          "chars": 2915,
+          "approx_tokens": 728,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS252 3. Which type of lenses are : (a) thinner in the middle than at the edges ? (b) thicker in the middle than at the edges ? 4. A ray of light is going towards the focus of a concave lens. Draw a ray diagra"
+        },
+        {
+          "page": 92,
+          "chars": 2310,
+          "approx_tokens": 577,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 253 (a) either a convex mirror or convex lens (b) either a concave mirror or concave lens (c) either a concave mirror or convex lens (d) either a convex mirror or concave lens 20. A beam of parallel light rays is inciden"
+        },
+        {
+          "page": 93,
+          "chars": 2180,
+          "approx_tokens": 545,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS254 LENS FORMULA AND MAGNIFICATION FORMULAE FOR A CONCAVE LENS The lens formula for a concave lens is the same as that for a convex lens, which is : 1 11\u2014 \u2013 \u2014 = \u2014v uf The magnification formulae for a concave"
+        },
+        {
+          "page": 94,
+          "chars": 1917,
+          "approx_tokens": 479,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 255 Putting these values in the lens formula : 1 11\u2014 \u2013 \u2014 = \u2014v uf 1 1 1we get : \u2014\u2014 \u2013 \u2014\u2014 = \u2014\u20131 0 \u20135 0 f 1 1 1\u2013 \u2014\u2013 + \u2014\u2013 = \u201410 50 f \u2013 5 + 1 1\u2014\u2014\u2013\u2014 = \u201450 f 41\u2013 \u2014\u2013 = \u201450 f 50f =\u2013 \u2014 \u20134 So, Focal length, f = \u2013 12.5 cm The minus s"
+        },
+        {
+          "page": 95,
+          "chars": 3415,
+          "approx_tokens": 853,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS256 Short Answer Type Questions 3. An object is placed at a distance of 4 cm from a concave lens of focal length 12 cm. Find the position and nature of the image. 4. A concave lens of focal length 15 cm form"
+        },
+        {
+          "page": 96,
+          "chars": 3850,
+          "approx_tokens": 962,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 257 Questions Based on High Order Thinking Skills (HOTS) 18. A camera fitted with a lens of focal length 50 mm is being used to photograph a flower that is 5 cm in diameter. The flower is placed 20 cm in front of the cam"
+        },
+        {
+          "page": 97,
+          "chars": 2437,
+          "approx_tokens": 609,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS258 + sign). A concave lens has a negative focal length, so the power of a concave lens is negative [and written with a minus (\u2013) sign]. Since a convex lens is also known as a converging lens and a concave l"
+        },
+        {
+          "page": 98,
+          "chars": 1845,
+          "approx_tokens": 461,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 259 Thus, Focal length, f = \u2013 50 cm 50= \u2013 \u2014\u2014 m100 = \u2013 0.5 m 1Now, Power, P = \u2014\u2014\u2014\u2014\u2014f (in metres) 1P =\u2014 \u2014\u2013 0.5 1 \u00d7 10P = \u2013 \u2014\u2014\u20145 P = \u2013 2 dioptres (or \u2013 2 D) Thus, the power of this concave lens is, \u2013 2 dioptres which can al"
+        },
+        {
+          "page": 99,
+          "chars": 2371,
+          "approx_tokens": 592,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS260 Solution. (i) In this case needle is the object. Since the image is real, inverted and of same size as the needle (or object), the needle must be at the same distance (50 cm) in front of lens, as the ima"
+        },
+        {
+          "page": 100,
+          "chars": 2905,
+          "approx_tokens": 726,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 261 front of a person\u2019s eye during eye-testing, he immediately knows that this convex lens combination is equivalent to a single convex lens of power +2.25 D. The lens systems consisting of several lenses in contact are "
+        },
+        {
+          "page": 101,
+          "chars": 3190,
+          "approx_tokens": 797,
+          "empty": false,
+          "snippet": "SCIENCE FOR TENTH CLASS : PHYSICS262 20. A lens has a focal length of, \u201310 cm. What is the power of the lens and what is its nature ? 21. The focal length of a lens is +150 mm. What kind of lens is it and what is its power ? 22. Fill in the"
+        },
+        {
+          "page": 102,
+          "chars": 2477,
+          "approx_tokens": 619,
+          "empty": false,
+          "snippet": "REFRACTION OF LIGHT 263 36. The power of a concave lens is 10 D and that of a convex lens is 6 D. When these two lenses are placed in contact with each other, the power of their combination will be : (a) + 16 D ( b) + 4 D ( c) \u201316 D ( d) \u2013 "
+        }
+      ]
+    }
+  ],
+  "combined_approx_tokens": 95619
+}

@@ -1,0 +1,166 @@
+{
+  "description": "Blind paraphrased & noisy student query stress test (zero shared textbook phrasing where possible) evaluated against single-book (65 chunks) and combined-book (422 chunks) vector pools with zero LLM calls.",
+  "in_scope_queries": [
+    {
+      "id": "blind_01_dentist_mirror",
+      "query": "why does a doctor checking cavities hold a small curved shiny tool inside a patient's mouth?",
+      "ncert_pages": [7],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 7],
+        ["Lakhmir_Singh_Light.pdf", 21],
+        ["Lakhmir_Singh_Light.pdf", 26],
+        ["Lakhmir_Singh_Light.pdf", 28],
+        ["Lakhmir_Singh_Light.pdf", 29],
+        ["Lakhmir_Singh_Light.pdf", 30],
+        ["Lakhmir_Singh_Light.pdf", 38],
+        ["Lakhmir_Singh_Light.pdf", 45]
+      ]
+    },
+    {
+      "id": "blind_02_side_mirror_typo",
+      "query": "why do side mirors on cars say objects look smaller and cover a wider road behind?",
+      "ncert_pages": [9],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 9],
+        ["Lakhmir_Singh_Light.pdf", 43],
+        ["Lakhmir_Singh_Light.pdf", 44],
+        ["Lakhmir_Singh_Light.pdf", 45],
+        ["Lakhmir_Singh_Light.pdf", 48]
+      ]
+    },
+    {
+      "id": "blind_03_sunlight_fire",
+      "query": "how can sunlight through a magnifying glass set a dry leaf or sheet on fire?",
+      "ncert_pages": [18],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 18],
+        ["Lakhmir_Singh_Light.pdf", 70],
+        ["Lakhmir_Singh_Light.pdf", 78]
+      ]
+    },
+    {
+      "id": "blind_04_pool_floor_shallow",
+      "query": "why does the tiled floor of a swimming pool look closer to the surface than it really is?",
+      "ncert_pages": [12, 13],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 12],
+        ["Ncert_Light.pdf", 13],
+        ["Lakhmir_Singh_Light.pdf", 56],
+        ["Lakhmir_Singh_Light.pdf", 59]
+      ]
+    },
+    {
+      "id": "blind_05_clear_gemstone_slows_light",
+      "query": "which clear gemstone bends and slows light down more than water, glass, or ice?",
+      "ncert_pages": [16, 17],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 16],
+        ["Ncert_Light.pdf", 17],
+        ["Lakhmir_Singh_Light.pdf", 64],
+        ["Lakhmir_Singh_Light.pdf", 67],
+        ["Lakhmir_Singh_Light.pdf", 68]
+      ]
+    },
+    {
+      "id": "blind_06_glasses_minus_2_5",
+      "query": "my eye prescription says minus 2.5, is that converging or diverging and what is the focal distance?",
+      "ncert_pages": [25],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 25],
+        ["Lakhmir_Singh_Light.pdf", 97],
+        ["Lakhmir_Singh_Light.pdf", 98],
+        ["Lakhmir_Singh_Light.pdf", 99],
+        ["Lakhmir_Singh_Light.pdf", 100]
+      ]
+    },
+    {
+      "id": "blind_07_straight_perpendicular_bounce",
+      "query": "if a laser hits a flat shiny surface straight along the perpendicular line, where does it bounce back?",
+      "ncert_pages": [2, 6],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 2],
+        ["Ncert_Light.pdf", 6],
+        ["Lakhmir_Singh_Light.pdf", 4],
+        ["Lakhmir_Singh_Light.pdf", 5],
+        ["Lakhmir_Singh_Light.pdf", 11],
+        ["Lakhmir_Singh_Light.pdf", 29]
+      ]
+    },
+    {
+      "id": "blind_08_solar_cooker_dish",
+      "query": "why do big curved dish reflectors focus sunbeams to heat up metal cookers?",
+      "ncert_pages": [7],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 7],
+        ["Lakhmir_Singh_Light.pdf", 26],
+        ["Lakhmir_Singh_Light.pdf", 29],
+        ["Lakhmir_Singh_Light.pdf", 45]
+      ]
+    },
+    {
+      "id": "blind_09_thick_window_sideways_shift",
+      "query": "when a beam goes through a thick rectangular window pane at a slant, does the exit beam change angle or just shift sideways?",
+      "ncert_pages": [14, 26],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 14],
+        ["Ncert_Light.pdf", 26],
+        ["Lakhmir_Singh_Light.pdf", 50],
+        ["Lakhmir_Singh_Light.pdf", 51],
+        ["Lakhmir_Singh_Light.pdf", 52],
+        ["Lakhmir_Singh_Light.pdf", 53],
+        ["Lakhmir_Singh_Light.pdf", 54],
+        ["Lakhmir_Singh_Light.pdf", 55],
+        ["Lakhmir_Singh_Light.pdf", 58],
+        ["Lakhmir_Singh_Light.pdf", 59]
+      ]
+    },
+    {
+      "id": "blind_10_lens_middle_no_bend",
+      "query": "which middle spot on a glass lens lets a light beam go straight through without bending at all?",
+      "ncert_pages": [17, 18],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 17],
+        ["Ncert_Light.pdf", 18],
+        ["Lakhmir_Singh_Light.pdf", 72]
+      ]
+    },
+    {
+      "id": "blind_11_bathroom_mirror_left_right",
+      "query": "when I wave my right hand in front of a bathroom mirror, why does my reflection wave the opposite hand?",
+      "ncert_pages": [2],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 2],
+        ["Lakhmir_Singh_Light.pdf", 10],
+        ["Lakhmir_Singh_Light.pdf", 11]
+      ]
+    },
+    {
+      "id": "blind_12_projector_wall_screen",
+      "query": "where should a slide be kept near a converging glass lens to throw a big picture onto a wall screen?",
+      "ncert_pages": [19, 20],
+      "combined_targets": [
+        ["Ncert_Light.pdf", 19],
+        ["Ncert_Light.pdf", 20],
+        ["Lakhmir_Singh_Light.pdf", 75]
+      ]
+    }
+  ],
+  "out_of_scope_queries": [
+    {
+      "id": "oos_01_rainbow_dispersion_not_in_ch9",
+      "query": "why does a prism split white light into seven rainbow colors and why is the sky blue?"
+    },
+    {
+      "id": "oos_02_ohms_law_electricity",
+      "query": "how are voltage, current, and resistance related in an electric circuit?"
+    },
+    {
+      "id": "oos_03_photosynthesis_biology",
+      "query": "how do green leaves use light to convert carbon dioxide and water into glucose?"
+    },
+    {
+      "id": "oos_04_baking_off_topic",
+      "query": "what temperature should I preheat an oven to for baking sourdough bread?"
+    }
+  ]
+}

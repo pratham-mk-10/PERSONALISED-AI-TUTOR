@@ -1,12 +1,22 @@
+import asyncio
+import hashlib
+import os
+import re
+import uuid
 from collections import Counter
 import importlib.util
 from pathlib import Path
 from typing import Any
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
+
+try:
+    from material_agent import MaterialTutorAgent
+except ImportError:
+    from backend.material_agent import MaterialTutorAgent
 
 try:
     from database.models import (
@@ -19,6 +29,10 @@ try:
         get_descriptive_question,
         increment_topic_attempt,
         reset_topic_attempt,
+        create_user,
+        get_user_by_username,
+        get_student_topic_progress,
+        record_descriptive_progress,
     )
     from database.queries import fetch_descriptive_questions_by_topic
     from database.connection import get_connection
@@ -33,6 +47,8 @@ try:
     from assesment_agent.evaluator import Evaluator
     from assesment_agent.descriptive_evaluator import DescriptiveEvaluator
     from assesment_agent.question_gen import SYLLABUS_SCOPE, generate_questions
+    from assesment_agent.question_bank import next_questions
+    from database.progress_queries import get_student_dashboard, log_descriptive_attempt
 except ImportError:
     from backend.database.models import (
         get_student as get_student_record,
@@ -44,6 +60,10 @@ except ImportError:
         get_descriptive_question,
         increment_topic_attempt,
         reset_topic_attempt,
+        create_user,
+        get_user_by_username,
+        get_student_topic_progress,
+        record_descriptive_progress,
     )
     from backend.database.queries import fetch_descriptive_questions_by_topic
     from backend.database.connection import get_connection
@@ -58,6 +78,8 @@ except ImportError:
     from backend.assesment_agent.evaluator import Evaluator
     from backend.assesment_agent.descriptive_evaluator import DescriptiveEvaluator
     from backend.assesment_agent.question_gen import SYLLABUS_SCOPE, generate_questions
+    from backend.assesment_agent.question_bank import next_questions
+    from backend.database.progress_queries import get_student_dashboard, log_descriptive_attempt
 
 
 
@@ -135,6 +157,8 @@ get_template_quiz_scope = getattr(_content_agent_module, "get_template_quiz_scop
 pick_svg_template = getattr(_content_agent_module, "pick_svg_template", lambda _topic, _tag=None: None)
 pick_svg_variant = getattr(_content_agent_module, "pick_svg_variant", lambda _tag=None: None)
 content_agent = ContentAgent(get_connection)
+# Material Tutor agent instance with multi-model Gemini Flash adapter
+material_tutor_agent = MaterialTutorAgent()
 
 
 class GetQuestionsRequest(BaseModel):
@@ -143,8 +167,16 @@ class GetQuestionsRequest(BaseModel):
     asked_question_ids: list[int | None] | None = None
     limit: int | None = 5
 
+import bcrypt
+
+class AuthRequest(BaseModel):
+    username: str
+    password: str
+
+
 
 class GenerateQuestionsRequest(BaseModel):
+    student_id: str | None = None
     topic: str | None = None
     difficulty: str | None = "easy"
     syllabus_scope: str | None = None
@@ -218,6 +250,21 @@ def _trim_feedback(text: str, max_len: int = 520) -> str:
     return cleaned[: max_len - 3].rstrip() + "..."
 
 
+@router.get("/health")
+def health_check():
+    connection = None
+    try:
+        connection = get_connection()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        return {"status": "ok", "database": "ok"}
+    except Exception as exc:
+        return {"status": "ok", "database": "unavailable", "detail": str(exc)}
+    finally:
+        if connection is not None:
+            connection.close()
+
+
 @router.post("/get-questions")
 def get_questions(data: GetQuestionsRequest | None = None):
     topic = data.topic if data else "reflection_refraction"
@@ -230,8 +277,57 @@ def get_questions(data: GetQuestionsRequest | None = None):
         except Exception:
             difficulty = "easy"
 
+    limit = data.limit if data and data.limit else 5
+    if data and data.student_id:
+        asked = {int(i) for i in (data.asked_question_ids or []) if isinstance(i, int)}
+        questions = next_questions(
+            student_id=data.student_id,
+            topic=topic,
+            difficulty=difficulty,
+            count=limit,
+            generate=lambda n: generate_questions(topic, difficulty, question_count=n),
+            extra_exclude=asked,
+        )
+        return {"questions": questions}
+
     questions = generate_questions(topic, difficulty)
-    return {"questions": questions[:5]}
+    return {"questions": questions[:limit]}
+
+
+@router.post("/api/auth/register")
+def register_user(data: AuthRequest):
+    if not data.username or not data.password:
+        raise HTTPException(status_code=400, detail="Username and password required")
+    
+    existing = get_user_by_username(data.username)
+    if existing:
+        raise HTTPException(status_code=400, detail="Username already exists")
+    
+    hashed = bcrypt.hashpw(data.password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+    try:
+        student_id = create_user(data.username, hashed)
+        return {"student_id": student_id, "username": data.username}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/api/auth/login")
+def login_user(data: AuthRequest):
+    user = get_user_by_username(data.username)
+    if not user or not bcrypt.checkpw(data.password.encode('utf-8'), user["password_hash"].encode('utf-8')):
+        raise HTTPException(status_code=401, detail="Invalid username or password")
+    
+    return {"student_id": user["student_id"], "username": user["username"]}
+
+
+@router.get("/api/topics/progress")
+def get_topics_progress(student_id: str):
+    if not student_id:
+        raise HTTPException(status_code=400, detail="Student ID required")
+    progress = get_student_topic_progress(student_id)
+    return {"progress": progress}
+
+
+
 
 
 @router.post("/generate-questions")
@@ -247,17 +343,30 @@ def generate_questions_route(data: GenerateQuestionsRequest | None = None):
         if not untaught_concepts:
             untaught_concepts = scope_profile.get("untaught_concepts") or []
 
-    try:
-        questions = generate_questions(
+    def _generate(n: int):
+        return generate_questions(
             topic=payload.topic or "Laws of Reflection",
             difficulty=payload.difficulty or "easy",
             syllabus_scope=payload.syllabus_scope or SYLLABUS_SCOPE,
-            question_count=payload.question_count,
+            question_count=n,
             tutor_context=payload.tutor_context,
             taught_concepts=taught_concepts,
             untaught_concepts=untaught_concepts,
             lesson_content=payload.lesson_content,
         )
+
+    try:
+        if payload.student_id:
+            # Serve questions this student has not seen; generate only when the bank runs out.
+            questions = next_questions(
+                student_id=payload.student_id,
+                topic=payload.topic or "Laws of Reflection",
+                difficulty=payload.difficulty or "easy",
+                count=payload.question_count or 5,
+                generate=_generate,
+            )
+        else:
+            questions = _generate(payload.question_count or 5)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
@@ -813,9 +922,15 @@ def evaluate_descriptive_answer_route(req: DescriptiveEvaluationRequest):
         elif weighted_score >= 5.0:
             level = "intermediate"
             
-        update_student_level(req.student_id, level)
-        set_student_current_topic(req.student_id, question["topic"])
-        update_student_topic_resolution(req.student_id, question["topic"], tag)
+        record_descriptive_progress(req.student_id, question["topic"], level, tag)
+        log_descriptive_attempt(
+            student_id=req.student_id,
+            topic=question["topic"],
+            question_id=req.question_id,
+            scores=scores,
+            weighted_score=weighted_score,
+            misconception_tag=tag,
+        )
     except Exception as exc:
         print(f"Failed to update student profile / log behavior: {exc}")
 
@@ -825,6 +940,15 @@ def evaluate_descriptive_answer_route(req: DescriptiveEvaluationRequest):
         "is_correct": is_correct
     }
 
+
+
+@router.get("/api/student/{student_id}/dashboard")
+def get_student_dashboard_route(student_id: str):
+    """Per-student progress: summary, topic breakdown, daily accuracy, misconceptions, descriptive scores."""
+    try:
+        return get_student_dashboard(student_id)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @router.get("/student/{student_id}")
@@ -968,27 +1092,226 @@ def submit_numeric_answer(req: NumericAnswerLogRequest):
 
     return {"explanation": explanation, "misconception_tag": tag}
 
+_TTS_CACHE_DIR = Path(__file__).resolve().parent.parent / "cache" / "tts"
+# Edge TTS throttles bursts of parallel connections from one client: a lesson that
+# requests ~10 clips at once saw each clip slow from ~2s to 25-40s+, with some
+# failing outright. Cap concurrency so clips complete quickly in sequence instead.
+_TTS_SEMAPHORE = asyncio.Semaphore(3)
+_TTS_ATTEMPTS = 3
+_TTS_TIMEOUT_S = 20
+
+
 @router.get("/api/tts")
 async def text_to_speech(text: str, voice: str = "en-IN-PrabhatNeural"):
     if not text:
         raise HTTPException(status_code=400, detail="Text is required")
-    
+
     try:
         import edge_tts
     except ImportError:
         raise HTTPException(status_code=500, detail="edge-tts package is not installed. Please run 'pip install edge-tts'.")
 
-    try:
-        communicate = edge_tts.Communicate(text, voice)
-        
-        audio_data = bytearray()
-        print("Starting stream...")
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_data.extend(chunk["data"])
-        print("Finished stream, total bytes:", len(audio_data))
+    # Fix TTS mispronouncing "angles" as "angels"
+    tts_text = re.sub(r'\bangles\b', 'an-gles', text, flags=re.IGNORECASE)
 
-        return Response(content=bytes(audio_data), media_type="audio/mpeg")
+    # Lesson narration is fixed text, so cache each clip on disk: repeat views are instant
+    # and don't depend on the network at all.
+    cache_key = hashlib.sha256(f"{voice}\n{tts_text}".encode("utf-8")).hexdigest()
+    cache_path = _TTS_CACHE_DIR / f"{cache_key}.mp3"
+    if cache_path.is_file() and cache_path.stat().st_size > 0:
+        return Response(content=cache_path.read_bytes(), media_type="audio/mpeg")
+
+    last_exc: Exception | None = None
+    async with _TTS_SEMAPHORE:
+        # Another request may have filled the cache while this one waited for a slot.
+        if cache_path.is_file() and cache_path.stat().st_size > 0:
+            return Response(content=cache_path.read_bytes(), media_type="audio/mpeg")
+
+        for attempt in range(1, _TTS_ATTEMPTS + 1):
+            try:
+                async def _synthesize() -> bytes:
+                    audio = bytearray()
+                    async for chunk in edge_tts.Communicate(tts_text, voice).stream():
+                        if chunk["type"] == "audio":
+                            audio.extend(chunk["data"])
+                    return bytes(audio)
+
+                audio_data = await asyncio.wait_for(_synthesize(), timeout=_TTS_TIMEOUT_S)
+                if not audio_data:
+                    raise RuntimeError("TTS returned no audio")
+                break
+            except Exception as exc:
+                last_exc = exc
+                print(f"[TTS] attempt {attempt}/{_TTS_ATTEMPTS} failed: {exc!r}")
+                if attempt < _TTS_ATTEMPTS:
+                    await asyncio.sleep(0.5 * attempt)
+        else:
+            raise HTTPException(status_code=502, detail=f"TTS service unavailable: {last_exc}")
+
+    try:
+        _TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_path = cache_path.with_suffix(f".{uuid.uuid4().hex}.tmp")
+        tmp_path.write_bytes(audio_data)
+        os.replace(tmp_path, cache_path)
+    except OSError as exc:
+        print(f"[TTS] warning: could not write cache: {exc}")
+
+    return Response(content=audio_data, media_type="audio/mpeg")
+
+
+# ── Material AI Tutor Endpoints (In-Memory Extensible Agent) ──
+
+class MaterialChatRequest(BaseModel):
+    session_id: str = "default"
+    message: str
+    material_ids: list[str] | None = None
+
+
+@router.post("/api/material/upload")
+async def upload_material(
+    file: UploadFile = File(...),
+    session_id: str = Form("default"),
+):
+    try:
+        content_bytes = await file.read()
+        res = material_tutor_agent.process_upload(
+            session_id=session_id,
+            filename=file.filename or "uploaded_file",
+            content_bytes=content_bytes,
+            mime_type=file.content_type or "",
+        )
+        return res
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail=f"Failed to process upload: {str(exc)}")
+
+
+@router.post("/api/material/chat")
+async def chat_with_material(req: MaterialChatRequest):
+    if not req.message.strip():
+        raise HTTPException(status_code=400, detail="Message cannot be empty")
+    try:
+        res = material_tutor_agent.answer_query(
+            session_id=req.session_id,
+            student_query=req.message,
+            material_ids=req.material_ids,
+        )
+        return res
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to generate answer: {str(exc)}")
+
+
+@router.get("/api/material/{session_id}/list")
+async def list_session_materials(session_id: str):
+    records = material_tutor_agent.cache.get_session_materials(session_id)
+    return {
+        "materials": [
+            {
+                "material_id": r.material_id,
+                "filename": r.filename,
+                "page_count": r.page_count,
+                "created_at": r.created_at,
+                "indexing_status": material_tutor_agent.vector_index.get_indexing_status(r.material_id),
+                "chunk_count": material_tutor_agent.vector_index.get_chunk_count(r.material_id),
+            }
+            for r in records
+        ]
+    }
+
+
+@router.delete("/api/material/{session_id}/{material_id}")
+async def delete_session_material(session_id: str, material_id: str):
+    deleted = material_tutor_agent.delete_material(session_id, material_id)
+    return {"deleted": deleted, "material_id": material_id}
+
+
+class MaterialSlidesRequest(BaseModel):
+    session_id: str = "default"
+    mode: str = "quick"  # "quick" or "detailed"
+    material_ids: list[str] | None = None
+
+
+@router.post("/api/material/slides/generate")
+async def generate_material_slides(req: MaterialSlidesRequest):
+    try:
+        res = material_tutor_agent.generate_slide_deck(
+            session_id=req.session_id,
+            mode=req.mode,
+            material_ids=req.material_ids,
+        )
+        if res.get("status") == "need_materials":
+            raise HTTPException(status_code=400, detail=res.get("error", "No materials found"))
+        return res
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to generate slide deck: {str(exc)}")
+
+
+@router.get("/api/material/{session_id}/slides")
+async def get_session_slides(session_id: str, mode: str | None = None):
+    deck = material_tutor_agent.cache.get_slide_deck(session_id, mode=mode)
+    if not deck:
+        raise HTTPException(status_code=404, detail="No generated slides found for this session")
+    return deck
+
+
+# ── NotebookLM Dual-Host Podcast Audio Endpoints ──
+
+@router.get("/api/material/{session_id}/slides/{slide_index}/podcast/audio")
+async def get_slide_podcast_audio(session_id: str, slide_index: int, mode: str | None = None):
+    """
+    Streams multi-voice audio (Dr. Sarah & Alex) for the given slide.
+    Uses cached disk storage with instant sub-millisecond retrieval on repeat listens.
+    """
+    from backend.material_agent.podcast_audio import get_or_create_podcast_audio, ensure_slide_dialogue
+
+    deck = material_tutor_agent.cache.get_slide_deck(session_id, mode=mode)
+    if not deck or "slides" not in deck or not deck["slides"]:
+        raise HTTPException(status_code=404, detail="Slide deck not found for this session")
+
+    slides = deck["slides"]
+    if slide_index < 0 or slide_index >= len(slides):
+        raise HTTPException(status_code=400, detail=f"Slide index {slide_index} out of bounds (0-{len(slides)-1})")
+
+    slide = slides[slide_index]
+    dialogue = ensure_slide_dialogue(slide)
+
+    try:
+        audio_bytes, _ = await get_or_create_podcast_audio(
+            dialogue, cache_prefix=f"{session_id}_{mode or 'deck'}_slide_{slide_index}"
+        )
+        return Response(content=audio_bytes, media_type="audio/mpeg")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Podcast synthesis failed: {str(exc)}")
+
+
+@router.get("/api/material/{session_id}/slides/{slide_index}/podcast/timing")
+async def get_slide_podcast_timing(session_id: str, slide_index: int, mode: str | None = None):
+    """
+    Returns dialogue turn boundaries, timestamps, and active speaker metadata
+    for precise real-time avatar highlighting and subtitle synchronization.
+    """
+    from backend.material_agent.podcast_audio import get_or_create_podcast_audio, ensure_slide_dialogue
+
+    deck = material_tutor_agent.cache.get_slide_deck(session_id, mode=mode)
+    if not deck or "slides" not in deck or not deck["slides"]:
+        raise HTTPException(status_code=404, detail="Slide deck not found for this session")
+
+    slides = deck["slides"]
+    if slide_index < 0 or slide_index >= len(slides):
+        raise HTTPException(status_code=400, detail=f"Slide index {slide_index} out of bounds (0-{len(slides)-1})")
+
+    slide = slides[slide_index]
+    dialogue = ensure_slide_dialogue(slide)
+
+    try:
+        _, metadata = await get_or_create_podcast_audio(
+            dialogue, cache_prefix=f"{session_id}_{mode or 'deck'}_slide_{slide_index}"
+        )
+        return metadata
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Podcast timing extraction failed: {str(exc)}")
+
+
+
 

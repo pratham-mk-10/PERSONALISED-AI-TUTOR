@@ -1,6 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useSessionStore, TITLE_TO_TOPIC_ID } from "../../state/sessionStore";
-import { getStudentMemory } from "../../services/api";
+import {
+  getStudentMemory,
+  getTopicsProgress,
+  uploadMaterialFile,
+  chatWithMaterial,
+  deleteMaterialFile,
+} from "../../services/api";
+import ChatTriggerButton from "../chat/ChatTriggerButton";
+import MaterialChatSidebar from "../chat/MaterialChatSidebar";
 
 // Inverse of TITLE_TO_TOPIC_ID, so renderTopicCard can look up a topic's
 // backend status by its own dashboard `id` (canonical backend titles carry
@@ -73,7 +81,7 @@ const CHAPTERS = [
   },
 ];
 
-export default function Dashboard({ onStartTopic }) {
+export default function Dashboard({ onStartTopic, onOpenProgress }) {
   const {
     user,
     currentChapterId,
@@ -92,14 +100,134 @@ export default function Dashboard({ onStartTopic }) {
     "numericals-umbrella": true,
   });
   const [memoryData, setMemoryData] = useState(null);
+  const [topicsProgress, setTopicsProgress] = useState({});
   const [weakTopicsExpanded, setWeakTopicsExpanded] = useState(false);
 
+  // ── Material Chat sidebar state ──
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [chatFiles, setChatFiles] = useState([]);
+  const [chatMessages, setChatMessages] = useState([]);
+  const [chatIsTyping, setChatIsTyping] = useState(false);
+
+  const sessionId = user?.student_id || user?.name || "guest-student";
+  const toggleChat = useCallback(() => setIsChatOpen((v) => !v), []);
+
+  const handleUploadFiles = useCallback(
+    async (incomingFiles) => {
+      for (const file of incomingFiles) {
+        const tempId = `temp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+        const placeholder = {
+          id: tempId,
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          status: "uploading",
+        };
+        setChatFiles((prev) => [...prev, placeholder]);
+
+        try {
+          const res = await uploadMaterialFile(file, sessionId);
+          setChatFiles((prev) =>
+            prev.map((item) =>
+              item.id === tempId
+                ? {
+                    ...item,
+                    materialId: res.material_id,
+                    pageCount: res.page_count,
+                    status: "ready",
+                  }
+                : item
+            )
+          );
+        } catch (err) {
+          console.error("Upload error:", err);
+          setChatFiles((prev) =>
+            prev.map((item) =>
+              item.id === tempId
+                ? { ...item, status: "error", error: err.message }
+                : item
+            )
+          );
+        }
+      }
+    },
+    [sessionId]
+  );
+
+  const handleDeleteFile = useCallback(
+    async (fileObj) => {
+      if (fileObj.materialId) {
+        try {
+          await deleteMaterialFile(sessionId, fileObj.materialId);
+        } catch (e) {
+          console.warn("Error deleting material from backend", e);
+        }
+      }
+      setChatFiles((prev) =>
+        prev.filter(
+          (item) => item.id !== fileObj.id && item.materialId !== fileObj.materialId
+        )
+      );
+    },
+    [sessionId]
+  );
+
+  const handleChatSend = useCallback(
+    async (text) => {
+      // 1. Append user message
+      setChatMessages((prev) => [
+        ...prev,
+        { role: "user", text, ts: Date.now() },
+      ]);
+
+      // 2. Set typing state
+      setChatIsTyping(true);
+
+      try {
+        const readyMaterialIds = chatFiles
+          .filter((f) => f.status === "ready" && f.materialId)
+          .map((f) => f.materialId);
+
+        const res = await chatWithMaterial({
+          sessionId,
+          message: text,
+          materialIds: readyMaterialIds.length > 0 ? readyMaterialIds : null,
+        });
+
+        setChatMessages((prev) => [
+          ...prev,
+          {
+            role: "agent",
+            text: res.reply,
+            materialsReferenced: res.materials_referenced,
+            ts: Date.now(),
+          },
+        ]);
+      } catch (err) {
+        setChatMessages((prev) => [
+          ...prev,
+          {
+            role: "agent",
+            text: `⚠️ Error generating tutor response: ${err.message}. Please check your connection or try again.`,
+            ts: Date.now(),
+          },
+        ]);
+      } finally {
+        setChatIsTyping(false);
+      }
+    },
+    [chatFiles, sessionId]
+  );
+
   useEffect(() => {
-    const studentId = user?.id || user?.name || "guest-student";
+    const studentId = user?.student_id || user?.name || "guest-student";
 
     let cancelled = false;
     getStudentMemory(studentId).then((data) => {
       if (!cancelled && data?.has_memory) setMemoryData(data);
+    });
+    getTopicsProgress(studentId).then((data) => {
+      if (!cancelled && data?.progress) setTopicsProgress(data.progress);
     });
     return () => {
       cancelled = true;
@@ -132,11 +260,28 @@ export default function Dashboard({ onStartTopic }) {
     }));
   };
 
+  let nextTopicId = null;
+  for (const item of activeChapter.topics) {
+    if (item.type === "folder") {
+      for (const sub of item.subtopics) {
+        if (topicsProgress[sub.id] !== "completed" && !nextTopicId) {
+          nextTopicId = sub.id;
+        }
+      }
+    } else {
+      if (topicsProgress[item.id] !== "completed" && !nextTopicId) {
+        nextTopicId = item.id;
+      }
+    }
+  }
+
   const renderTopicCard = (topic, isSubtopic = false) => {
     const stat = progress[topic.id];
     const isActive = currentTopicId === topic.id;
+    const isNext = topic.id === nextTopicId;
     const canonicalTitle = TOPIC_ID_TO_TITLE[topic.id];
     const status = canonicalTitle ? statusMap[canonicalTitle] : undefined;
+    const dbStatus = topicsProgress[topic.id];
 
     return (
       <div
@@ -144,8 +289,8 @@ export default function Dashboard({ onStartTopic }) {
         style={{
           ...styles.topicCard,
           marginLeft: isSubtopic ? "40px" : "0px",
-          border: isActive ? "1px solid #3B82F6" : "1px solid rgba(255, 255, 255, 0.02)",
-          boxShadow: isActive ? "0 0 15px rgba(59, 130, 246, 0.3)" : "none",
+          border: isNext ? "1px solid #10B981" : (isActive ? "1px solid #3B82F6" : "1px solid rgba(255, 255, 255, 0.02)"),
+          boxShadow: isNext ? "0 0 20px rgba(16, 185, 129, 0.3)" : (isActive ? "0 0 15px rgba(59, 130, 246, 0.3)" : "none"),
         }}
       >
         <div style={styles.topicInfo}>
@@ -157,6 +302,9 @@ export default function Dashboard({ onStartTopic }) {
               />
             )}
             {topic.title}
+            {isNext && <span style={styles.nextBadge}>Up Next</span>}
+            {dbStatus === "completed" && <span style={styles.completedBadge}>Completed</span>}
+            {dbStatus === "attempted" && <span style={styles.attemptedBadge}>Attempted</span>}
           </h3>
           {stat ? (
             <p style={styles.topicMeta}>
@@ -203,8 +351,23 @@ export default function Dashboard({ onStartTopic }) {
             <h1 style={styles.title}>Personalised AI Tutor</h1>
             <p style={styles.subtitle}>Chapters &amp; Topics</p>
           </div>
+          {onOpenProgress && (
+            <button style={styles.logoutBtn} onClick={onOpenProgress}>
+              My progress
+            </button>
+          )}
           <button style={styles.logoutBtn} onClick={logout}>
             Logout
+          </button>
+          <button
+            style={styles.materialAiBtn}
+            onClick={toggleChat}
+            title="Ask AI Material Tutor"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: "6px" }}>
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            Material AI
           </button>
         </div>
       </header>
@@ -321,6 +484,24 @@ export default function Dashboard({ onStartTopic }) {
           </div>
         </section>
       </main>
+
+      {/* ── Material AI Tutor — FAB + Sidebar ── */}
+      <ChatTriggerButton
+        onClick={toggleChat}
+        isOpen={isChatOpen}
+        fileCount={chatFiles.length}
+      />
+      <MaterialChatSidebar
+        isOpen={isChatOpen}
+        onClose={() => setIsChatOpen(false)}
+        files={chatFiles}
+        onUploadFiles={handleUploadFiles}
+        onDeleteFile={handleDeleteFile}
+        messages={chatMessages}
+        onSend={handleChatSend}
+        isTyping={chatIsTyping}
+        sessionId={sessionId}
+      />
     </div>
   );
 }
@@ -393,6 +574,19 @@ const styles = {
     borderRadius: "9999px",
     fontSize: "14px",
     fontWeight: "500",
+    cursor: "pointer",
+    transition: "all 0.2s",
+  },
+  materialAiBtn: {
+    display: "inline-flex",
+    alignItems: "center",
+    border: "1px solid rgba(59, 130, 246, 0.35)",
+    background: "rgba(59, 130, 246, 0.12)",
+    color: "#60A5FA",
+    padding: "8px 16px",
+    borderRadius: "9999px",
+    fontSize: "14px",
+    fontWeight: "600",
     cursor: "pointer",
     transition: "all 0.2s",
   },
@@ -527,6 +721,36 @@ const styles = {
     fontSize: "14px",
     color: "#94A3B8",
     margin: 0,
+  },
+  nextBadge: {
+    fontSize: "12px",
+    fontWeight: "600",
+    backgroundColor: "rgba(16, 185, 129, 0.2)",
+    color: "#34D399",
+    padding: "2px 8px",
+    borderRadius: "9999px",
+    marginLeft: "12px",
+    verticalAlign: "middle",
+  },
+  completedBadge: {
+    fontSize: "12px",
+    fontWeight: "600",
+    backgroundColor: "rgba(59, 130, 246, 0.2)",
+    color: "#60A5FA",
+    padding: "2px 8px",
+    borderRadius: "9999px",
+    marginLeft: "12px",
+    verticalAlign: "middle",
+  },
+  attemptedBadge: {
+    fontSize: "12px",
+    fontWeight: "600",
+    backgroundColor: "rgba(245, 158, 11, 0.2)",
+    color: "#FBBF24",
+    padding: "2px 8px",
+    borderRadius: "9999px",
+    marginLeft: "12px",
+    verticalAlign: "middle",
   },
   topicActions: {
     display: "flex",

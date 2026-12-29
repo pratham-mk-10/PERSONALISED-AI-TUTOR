@@ -6,6 +6,7 @@ import urllib.request
 from pathlib import Path
 from typing import List, Optional
 from pydantic import BaseModel, Field
+from llm_gateway import call_llm
 
 # Add backend and repo root to path to ensure robust imports
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,86 @@ def _get_api_key():
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
     return api_key
 
+# Severity per misconception tag. The catalogue (shared/misconception_tags.json)
+# is the source of truth; the legacy uppercase names are kept so older stored
+# tags still get capped.
+_LEGACY_SEVERITY_MAP = {
+    "CONVEX_REAL_IMAGE": "HIGH", "VIRTUAL_ON_SCREEN": "HIGH", "PLANE_REAL_IMAGE": "HIGH",
+    "REFRACTION_REFLECTION_CONFUSED": "HIGH", "SPEED_OF_LIGHT_MEDIUM": "HIGH",
+    "TOTAL_INTERNAL_LESS_DENSE": "HIGH", "CONCAVE_LENS_REAL_IMAGE": "HIGH", "EYE_DEFECT_LENS_WRONG": "HIGH",
+    "CONCAVE_ALWAYS_REAL": "MEDIUM", "FOCAL_LENGTH_NEGATIVE": "MEDIUM", "CONCAVE_ALWAYS_VIRTUAL": "MEDIUM",
+    "LENS_MIRROR_CONFUSED": "MEDIUM", "OBJECT_AT_FOCUS": "MEDIUM", "IMAGE_SAME_SIDE_VIRTUAL": "MEDIUM",
+    "MIRROR_FORMULA_INVERTED": "MEDIUM", "CRITICAL_ANGLE_CONFUSION": "MEDIUM", "SCATTERING_ALL_EQUAL": "MEDIUM",
+    "CONVEX_LENS_ALWAYS_MAGNIFIED": "MEDIUM", "RAINBOW_REFLECTION_ONLY": "MEDIUM", "NOVEL_UNTAGGED_ERROR": "MEDIUM",
+    "CONVEX_INVERTED": "LOW", "FOCAL_POINT_ON_MIRROR": "LOW", "MAGNIFICATION_ALWAYS_POSITIVE": "LOW",
+    "OBJECT_BEYOND_CENTRE": "LOW", "LENS_FOCAL_BOTH_SIDES": "LOW", "POWER_UNIT_WRONG": "LOW",
+    "APERTURE_BRIGHTNESS_WRONG": "LOW", "DISPERSION_SINGLE_COLOUR": "LOW", "HUMAN_EYE_INVERTED_IGNORED": "LOW",
+    "ACCOMMODATION_PERMANENT": "LOW",
+}
+
+_CATALOGUE_PATH = BACKEND_ROOT.parent / "shared" / "misconception_tags.json"
+
+
+def _load_severity_map() -> dict:
+    severity = dict(_LEGACY_SEVERITY_MAP)
+    try:
+        catalogue = json.loads(_CATALOGUE_PATH.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return severity
+    for tag, entry in catalogue.items():
+        sev = str(entry.get("severity", "")).upper()
+        if sev in {"HIGH", "MEDIUM", "LOW"}:
+            severity[tag.upper()] = sev
+    return severity
+
+
+SEVERITY_MAP = _load_severity_map()
+CAP_VALUES = {"HIGH": 2.5, "MEDIUM": 5.5, "LOW": 8.5}
+
+# Bump when the grading prompt changes: it is part of the grade-cache key.
+PROMPT_VERSION = "grader-v2"
+
+
+def _load_tag_hints() -> dict:
+    try:
+        catalogue = json.loads(_CATALOGUE_PATH.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    hints = {}
+    for tag, entry in catalogue.items():
+        text = str(entry.get("explanation", "")).strip()
+        hints[tag] = text[:220] + ("..." if len(text) > 220 else "")
+    return hints
+
+
+TAG_HINTS = _load_tag_hints()
+
+try:
+    from assesment_agent import grade_cache
+except ImportError:  # pragma: no cover - when imported as backend.<pkg>
+    from backend.assesment_agent import grade_cache
+
+
+def _normalise_tag(tag, allowed_tags):
+    """Map the model's tag onto a valid one; never return an invented name."""
+    text = str(tag).strip()
+    lookup = {t.lower(): t for t in allowed_tags}
+    if text.lower() in lookup:
+        return lookup[text.lower()]
+    if text.upper() == "NOVEL_UNTAGGED_ERROR":
+        return "NOVEL_UNTAGGED_ERROR"
+    return "general_concept_gap" if "general_concept_gap" in lookup else "NOVEL_UNTAGGED_ERROR"
+
+
+def _severity_caps_text() -> str:
+    lines = ["SEVERITY CAPS (apply to BOTH understanding and completeness scores if tag is not null):"]
+    for level in ("HIGH", "MEDIUM", "LOW"):
+        names = sorted(t for t, s in SEVERITY_MAP.items() if s == level)
+        lines.append(f"- {level} severity misconceptions: maximum allowed score = {CAP_VALUES[level]} / 10")
+        lines.append("  Tags: " + ", ".join(names))
+    return "\n".join(lines)
+
+
 # 1. Pydantic Schemas for Validation
 class EvaluationScores(BaseModel):
     understanding: int = Field(ge=0, le=10, description="Score for conceptual understanding, physical correctness, and semantic intent (0-10). Heaviest weight.")
@@ -59,84 +140,81 @@ class DescriptiveEvaluator:
 
     def run_smart_gate(self, student_answer: str, required_keywords: List[str]) -> tuple[bool, str | None]:
         """Stage 1: Smart Gate.
-        Checks length (>= 4 words) and keyword overlap using set.intersection.
+        Checks length (>= 4 words), keyword overlap (supporting formulas/symbols/multi-word phrases),
+        and syntactic/lexical structure (preventing pure keyword dumps).
         """
         cleaned_ans = student_answer.strip()
-        
         words = re.findall(r"\b\w+\b", cleaned_ans.lower())
         if len(words) < 4:
             return False, "Your answer is too short (must be at least 4 words). Please write a complete explanation."
 
         if required_keywords:
-            student_word_set = set(words)
-            keyword_set = {str(k).strip().lower() for k in required_keywords if str(k).strip()}
+            cleaned_lower = cleaned_ans.lower()
+            cleaned_no_spaces = cleaned_lower.replace(" ", "")
+            student_tokens = set(words)
             
-            if not student_word_set.intersection(keyword_set):
-                return False, f"Your answer does not contain the key concepts required (e.g. {', '.join(required_keywords[:3])}). Please focus on the physics elements of the question."
+            has_kw_match = False
+            for kw in required_keywords:
+                kw_clean = str(kw).strip().lower()
+                if not kw_clean:
+                    continue
+                if kw_clean in cleaned_lower or kw_clean.replace(" ", "") in cleaned_no_spaces:
+                    has_kw_match = True
+                    break
+                kw_tokens = set(re.findall(r"\b\w+\b", kw_clean))
+                meaningful_kw_tokens = {t for t in kw_tokens if len(t) > 1 or t in {"u", "v", "f", "r", "p", "i", "m", "c"}}
+                if meaningful_kw_tokens and (meaningful_kw_tokens.issubset(student_tokens) or kw_tokens.intersection(student_tokens)):
+                    has_kw_match = True
+                    break
+            
+            if not has_kw_match:
+                example_kws = ", ".join(required_keywords[:3])
+                return False, f"Your answer does not contain the key concepts required (e.g. {example_kws}). Please focus on the physics elements of the question."
+
+        common_verbs_connectors = {
+            "is", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+            "do", "does", "did", "form", "forms", "formed", "forming", "reflect", "reflects",
+            "reflected", "reflecting", "refract", "refracts", "refracted", "refracting",
+            "bend", "bends", "bent", "bending", "converge", "converges", "converged", "converging",
+            "diverge", "diverges", "diverged", "diverging", "meet", "meets", "met", "meeting",
+            "cross", "crosses", "crossed", "crossing", "create", "creates", "created", "creating",
+            "cause", "causes", "caused", "causing", "make", "makes", "made", "making",
+            "produce", "produces", "produced", "producing", "behave", "behaves", "behaved",
+            "travel", "travels", "traveled", "travelling", "pass", "passes", "passed", "passing",
+            "lie", "lies", "lay", "lying", "appear", "appears", "appeared", "appearing",
+            "act", "acts", "acted", "acting", "show", "shows", "showed", "showing",
+            "happen", "happens", "happened", "equal", "equals", "equalled", "spread", "spreads",
+            "smash", "smashes", "turn", "turns", "bounce", "bounces", "go", "goes", "went",
+            "come", "comes", "came", "because", "since", "so", "when", "where", "why", "which",
+            "that", "as", "than", "if", "while", "due", "thus", "hence", "therefore", "inwards", "outwards",
+            "interacts", "focuses", "focused", "focusing", "intersects", "intersect", "intersecting",
+            "enters", "exits", "strikes", "struck", "striking", "placed", "places", "gets", "got",
+            "gives", "given", "takes", "took", "see", "sees", "seen", "look", "looks", "looked",
+            "held", "holds", "varies", "depends", "increases", "decreases", "remains", "stays", "changes",
+            "moves", "moved", "moving", "can", "could", "will", "would", "should", "may", "might", "must",
+            "between", "through", "along", "into", "from", "with", "by", "of", "to", "for", "in", "on", "at"
+        }
+
+        has_verb_or_connector = any(w in common_verbs_connectors for w in words)
+        keyword_tokens_full = set()
+        for k in (required_keywords or []):
+            keyword_tokens_full.update(re.findall(r"\b\w+\b", str(k).lower()))
+            
+        is_pure_keyword_list = len(words) >= 4 and set(words).issubset(keyword_tokens_full.union({"and", "or", "the", "a", "an"})) and not any(w in common_verbs_connectors - {"of", "to", "for", "in", "on", "at", "and", "or"} for w in words)
+
+        if not has_verb_or_connector or is_pure_keyword_list:
+            return False, "Your answer appears to be a list of isolated keywords. Please write a complete, coherent sentence expressing full lexical meaning and explanation."
 
         return True, None
 
     def _call_llm(self, system_instruction: str, prompt: str) -> str:
-        """Call Gemini 3.5 Flash directly with temperature=0 and JSON output mode."""
-        url = f"{self.api_url}?key={self.api_key}"
-        payload = {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": prompt}]
-                }
-            ],
-            "generationConfig": {
-                "temperature": 0.0,
-                "responseMimeType": "application/json"
-            }
-        }
-        if system_instruction:
-            payload["systemInstruction"] = {
-                "parts": [{"text": system_instruction}]
-            }
-        
-        body = json.dumps(payload).encode("utf-8")
-        req = urllib.request.Request(
-            url,
-            data=body,
-            headers={"Content-Type": "application/json"},
-            method="POST"
+        """Call LLM via the centralised llm_gateway with json_mode=True."""
+        return call_llm(
+            system_instruction=system_instruction,
+            user_prompt=prompt,
+            temperature=0.0,
+            json_mode=True,
         )
-        
-        try:
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                res = json.loads(resp.read().decode("utf-8"))
-                return res["candidates"][0]["content"]["parts"][0]["text"]
-        except Exception as e:
-            mistral_key = os.getenv("MISTRAL_API_KEY", "").strip()
-            if mistral_key:
-                mistral_url = "https://api.mistral.ai/v1/chat/completions"
-                mistral_payload = {
-                    "model": "mistral-small-latest",
-                    "messages": [
-                        {"role": "system", "content": system_instruction},
-                        {"role": "user", "content": prompt}
-                    ],
-                    "temperature": 0.0,
-                    "response_format": {"type": "json_object"}
-                }
-                m_req = urllib.request.Request(
-                    mistral_url,
-                    data=json.dumps(mistral_payload).encode("utf-8"),
-                    headers={
-                        "Authorization": f"Bearer {mistral_key}",
-                        "Content-Type": "application/json"
-                    },
-                    method="POST"
-                )
-                try:
-                    with urllib.request.urlopen(m_req, timeout=8) as m_resp:
-                        m_res = json.loads(m_resp.read().decode("utf-8"))
-                        return m_res["choices"][0]["message"]["content"]
-                except Exception:
-                    pass
-            raise e
 
     def evaluate_answer(
         self,
@@ -164,20 +242,20 @@ class DescriptiveEvaluator:
             }
 
         # --- STAGE 2: UNIFIED CoT LLM ENGINE ---
-        severity_caps_info = """
-SEVERITY CAPS (apply to BOTH understanding and completeness scores if tag is not null):
-- HIGH severity misconceptions: maximum allowed score = 2.5 / 10
-  Tags: CONVEX_REAL_IMAGE, VIRTUAL_ON_SCREEN, PLANE_REAL_IMAGE, REFRACTION_REFLECTION_CONFUSED,
-        SPEED_OF_LIGHT_MEDIUM, TOTAL_INTERNAL_LESS_DENSE, CONCAVE_LENS_REAL_IMAGE, EYE_DEFECT_LENS_WRONG
-- MEDIUM severity misconceptions: maximum allowed score = 5.5 / 10
-  Tags: CONCAVE_ALWAYS_REAL, FOCAL_LENGTH_NEGATIVE, CONCAVE_ALWAYS_VIRTUAL, LENS_MIRROR_CONFUSED,
-        OBJECT_AT_FOCUS, IMAGE_SAME_SIDE_VIRTUAL, MIRROR_FORMULA_INVERTED, CRITICAL_ANGLE_CONFUSION,
-        SCATTERING_ALL_EQUAL, CONVEX_LENS_ALWAYS_MAGNIFIED, RAINBOW_REFLECTION_ONLY, NOVEL_UNTAGGED_ERROR
-- LOW severity misconceptions: maximum allowed score = 8.5 / 10
-  Tags: CONVEX_INVERTED, FOCAL_POINT_ON_MIRROR, MAGNIFICATION_ALWAYS_POSITIVE, OBJECT_BEYOND_CENTRE,
-        LENS_FOCAL_BOTH_SIDES, POWER_UNIT_WRONG, APERTURE_BRIGHTNESS_WRONG, DISPERSION_SINGLE_COLOUR,
-        HUMAN_EYE_INVERTED_IGNORED, ACCOMMODATION_PERMANENT
-"""
+        # Same answer, same question, same tags -> same grade, with no model call.
+        cache_key = grade_cache.make_key(
+            version=PROMPT_VERSION,
+            question_text=question,
+            rubric_items=rubric_items,
+            allowed_tags=[f"{t}|{TAG_HINTS.get(t, '')}" for t in known_misconceptions],
+            severity_map=SEVERITY_MAP,
+            answer=student_answer,
+        )
+        cached = grade_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        severity_caps_info = _severity_caps_text()
 
         system_instruction = f"""You are an expert Class 10 Physics examiner grading a student's descriptive answer using Chain-of-Thought (CoT) reasoning.
 
@@ -188,6 +266,9 @@ CRITICAL OBJECTIVES & GRADING DIRECTIVES:
    - "understanding": Conceptual accuracy & correctness (HEAVIEST WEIGHT, 70%).
    - "completeness": Coverage of required rubric points (SECONDARY WEIGHT, 25%).
    - "keywords": Scientific terminology usage (MINIMAL WEIGHT, 5%).
+4. LEXICAL MEANING vs KEYWORD DUMPING:
+   - An acceptable answer MUST convey genuine lexical and conceptual meaning through coherent sentence structure connecting ideas.
+   - KEYWORD DUMPING PENALTY: If the student merely lists or strings together keywords/phrases without proper syntactic structure, verbs, or explanatory context (e.g. "concave mirror light rays focus real image"), you MUST assign VERY LOW scores for "understanding" (0-2 out of 10) and "completeness" (0-2 out of 10). Isolated keywords do NOT demonstrate conceptual understanding or lexical meaning.
 
 {severity_caps_info}
 
@@ -277,16 +358,40 @@ Anchor Example 3 (Incorrect / Negation Violation - Low Score):
   },
   "feedback": "It looks like you mixed up the two mirrors! A concave mirror curves inwards and converges light, whereas a convex mirror curves outwards and diverges light."
 }
+
+Anchor Example 4 (Keyword Dump / Lack of Lexical Meaning - Low Score):
+- Question: Why does a concave mirror form a real image but a convex mirror forms a virtual one?
+- Rubric (same as above)
+- Student Answer: "concave mirror light rays focus real image convex mirror virtual image"
+- Expected Output JSON:
+{
+  "reasoning_trace": [
+    "Step 1: Analyzed student answer structure. Student listed scientific terms/keywords without proper sentence syntax or explanatory verbs.",
+    "Step 2: Applied Keyword Dumping penalty. Isolated keywords do not express full lexical meaning or explain physical mechanism.",
+    "Step 3: Assigned low understanding (1/10) and completeness (1/10)."
+  ],
+  "contradicted_span": null,
+  "misconception_tag": "NOVEL_UNTAGGED_ERROR",
+  "scores": {
+    "understanding": 1,
+    "completeness": 1,
+    "keywords": 5
+  },
+  "feedback": "Your answer contains relevant keywords but lacks sentence structure and clear lexical explanation. Please write complete sentences explaining how and why light rays form real or virtual images."
+}
 """
 
+        tag_lines = "\n".join(
+            f"- {t}: {TAG_HINTS.get(t, '')}" for t in known_misconceptions
+        )
         prompt = f"""
 Question: {question}
 
 Rubric Requirements:
 {json.dumps(rubric_items, indent=2)}
 
-Allowed Misconception Tags:
-{json.dumps(known_misconceptions, indent=2)}
+Allowed Misconception Tags (use the exact name; the description says when to use it):
+{tag_lines}
 
 {few_shot_anchors}
 
@@ -296,45 +401,9 @@ Student Answer to Evaluate:
 Evaluate the student answer following the Chain of Thought grading process and output JSON strictly conforming to the schema.
 """
 
-        # Severity maps for capping
-        severity_map = {
-            "CONVEX_REAL_IMAGE": "HIGH",
-            "VIRTUAL_ON_SCREEN": "HIGH",
-            "PLANE_REAL_IMAGE": "HIGH",
-            "REFRACTION_REFLECTION_CONFUSED": "HIGH",
-            "SPEED_OF_LIGHT_MEDIUM": "HIGH",
-            "TOTAL_INTERNAL_LESS_DENSE": "HIGH",
-            "CONCAVE_LENS_REAL_IMAGE": "HIGH",
-            "EYE_DEFECT_LENS_WRONG": "HIGH",
-            "CONCAVE_ALWAYS_REAL": "MEDIUM",
-            "FOCAL_LENGTH_NEGATIVE": "MEDIUM",
-            "CONCAVE_ALWAYS_VIRTUAL": "MEDIUM",
-            "LENS_MIRROR_CONFUSED": "MEDIUM",
-            "OBJECT_AT_FOCUS": "MEDIUM",
-            "IMAGE_SAME_SIDE_VIRTUAL": "MEDIUM",
-            "MIRROR_FORMULA_INVERTED": "MEDIUM",
-            "CRITICAL_ANGLE_CONFUSION": "MEDIUM",
-            "SCATTERING_ALL_EQUAL": "MEDIUM",
-            "CONVEX_LENS_ALWAYS_MAGNIFIED": "MEDIUM",
-            "RAINBOW_REFLECTION_ONLY": "MEDIUM",
-            "NOVEL_UNTAGGED_ERROR": "MEDIUM",
-            "CONVEX_INVERTED": "LOW",
-            "FOCAL_POINT_ON_MIRROR": "LOW",
-            "MAGNIFICATION_ALWAYS_POSITIVE": "LOW",
-            "OBJECT_BEYOND_CENTRE": "LOW",
-            "LENS_FOCAL_BOTH_SIDES": "LOW",
-            "POWER_UNIT_WRONG": "LOW",
-            "APERTURE_BRIGHTNESS_WRONG": "LOW",
-            "DISPERSION_SINGLE_COLOUR": "LOW",
-            "HUMAN_EYE_INVERTED_IGNORED": "LOW",
-            "ACCOMMODATION_PERMANENT": "LOW",
-        }
-
-        cap_values = {
-            "HIGH": 2.5,
-            "MEDIUM": 5.5,
-            "LOW": 8.5,
-        }
+        # Severity caps come from the module-level SEVERITY_MAP (catalogue-driven).
+        severity_map = SEVERITY_MAP
+        cap_values = CAP_VALUES
 
         raw_response = ""
         last_error = ""
@@ -354,6 +423,10 @@ Evaluate the student answer following the Chain of Thought grading process and o
                 cleaned = cleaned.strip()
 
                 parsed_dict = json.loads(cleaned)
+                if parsed_dict.get("misconception_tag"):
+                    parsed_dict["misconception_tag"] = _normalise_tag(
+                        parsed_dict["misconception_tag"], known_misconceptions
+                    )
                 
                 # Apply severity caps in python
                 tag = parsed_dict.get("misconception_tag")
@@ -371,7 +444,9 @@ Evaluate the student answer following the Chain of Thought grading process and o
                                 parsed_dict["scores"]["keywords"] = int(round(min(float(parsed_dict["scores"]["keywords"]), cap)))
 
                 val = DescriptiveEvaluation(**parsed_dict)
-                return val.model_dump()
+                result = val.model_dump()
+                grade_cache.put(cache_key, result)
+                return result
             except Exception as e:
                 last_error = str(e)
 

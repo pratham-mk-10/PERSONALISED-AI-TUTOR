@@ -1,0 +1,858 @@
+{
+  "metrics": {
+    "gate_accuracy": "100.0% (28/28)",
+    "llm_fallback_rate": "0.0% (0/72)",
+    "gate_passed_but_blocked_by_gate_on_rerun": "0.0% (0/72)",
+    "specificity_correct_left_untagged": "100.0% (24/24)",
+    "sensitivity_wrong_tagged": "100.0% (36/36)",
+    "tag_exact_match_on_wrong": "47.2% (17/36)",
+    "tag_in_allowed_list": "95.2% (40/42)",
+    "understanding_mae": "0.94 points",
+    "understanding_within_2": "95.8% (69/72)",
+    "consistency_all_runs_identical": "45.8% (11/24)",
+    "tags_covered_by_severity_caps": "4.8% (2/42)",
+    "mean_llm_latency_s": "6.8"
+  },
+  "results": [
+    {
+      "id": "C1",
+      "category": "correct",
+      "answer": "When parallel rays hit a concave mirror they bunch up at one point in front of it, and because the rays really meet there, the image is real.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 9,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 7,
+          "feedback": "Great job! You accurately explained how concave mirrors converge light rays to form a real image. To make your answer fully complete, you could also explain how convex mirrors diverge rays to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 6,
+          "feedback": "Great job! Your explanation of how concave mirrors converge light rays to form a real image is completely accurate. To make your answer fully complete, make sure to also explain how convex mirrors diverge light to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 6,
+          "feedback": "You gave a great and accurate explanation for how a concave mirror converges light to form a real image! However, make sure to also explain how a convex mirror works to fully answer the entire question."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "correct",
+      "answer": "A convex mirror bends light outward so the reflected rays spread out; they only seem to come from a point behind the mirror, which gives a virtual image.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 9,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 6,
+          "feedback": "Your explanation of how a convex mirror diverges light to form a virtual image is spot on! To make your answer fully complete, remember to also explain what a concave mirror does to light rays to form a real image."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 5,
+          "feedback": "Your explanation of how a convex mirror diverges light to form a virtual image is spot on! However, your answer is incomplete because you didn't explain why a concave mirror forms a real image. Make sure to address both parts of the question."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 5,
+          "feedback": "Your explanation of how convex mirrors diverge light to form virtual images is completely correct and clear! However, to fully answer the question, make sure to also explain how concave mirrors converge light rays to form real images."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "correct",
+      "answer": "Concave mirror converges light so it can form a real image on a screen, whereas a convex mirror diverges light and always gives a virtual, diminished image.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 9,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 10,
+          "feedback": "Excellent job! You correctly explained how concave mirrors converge light to form real images and convex mirrors diverge light to produce virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 10,
+          "feedback": "Excellent answer! You correctly explained how the converging nature of a concave mirror creates real images and the diverging nature of a convex mirror produces virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 10,
+          "feedback": "Excellent job! You correctly explained how concave mirrors converge light rays to form real images and convex mirrors diverge light rays to form virtual images."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "category": "correct",
+      "answer": "The inward curved reflecting surface of a concave mirror focuses parallel light to a point, forming a real image when the object is beyond F.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 9,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "You correctly explained how a concave mirror focuses light to form a real image. However, your answer is incomplete because you did not explain how convex mirrors behave and why they form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 9,
+          "completeness": 6,
+          "feedback": "You correctly explained how a concave mirror focuses light to form a real image. To make your answer fully complete, make sure to also explain how a convex mirror behaves and why it forms virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "You correctly explained how a concave mirror converges light to form a real image. However, your answer is incomplete because it does not explain convex mirrors or why they form virtual images."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "category": "correct",
+      "answer": "Real images are formed where light rays actually cross, and virtual images are where the rays only appear to cross when extended backwards. Concave mirrors can make real images, convex mirrors cannot.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 10,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 6,
+          "feedback": "Good job defining real and virtual images correctly! To make your answer complete, make sure to explain *why* this happens by mentioning that concave mirrors converge light rays to form real images, while convex mirrors diverge light rays, producing virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 6,
+          "feedback": "You correctly explained the difference between real and virtual images based on where light rays cross! To make your answer complete, you should also mention how concave mirrors converge light rays and convex mirrors diverge them."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 7,
+          "feedback": "Great job defining real and virtual images correctly based on how light rays intersect! To make your answer even better, you can add that concave mirrors cause light rays to converge, while convex mirrors cause them to diverge."
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "category": "correct",
+      "answer": "Concave mirror: rays converge, real image. Convex mirror: rays diverge, virtual image behind the mirror.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 8,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 9,
+          "feedback": "Great job! You correctly identified that concave mirrors converge light rays to form real images while convex mirrors diverge light rays to form virtual images behind the mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 9,
+          "feedback": "Great job! You correctly identified that concave mirrors converge light rays to form real images, while convex mirrors diverge light rays to form virtual images behind the mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 10,
+          "feedback": "Excellent answer! You correctly identified that concave mirrors converge light to form real images while convex mirrors diverge light to form virtual images."
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "category": "correct",
+      "answer": "A convex mirror cannot form a real image because its reflecting surface curves outward and spreads the rays apart.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 9,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 5,
+          "feedback": "You correctly explained how a convex mirror diverges light to form virtual images! However, your answer is incomplete because you didn't explain why a concave mirror forms real images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "You correctly explained why a convex mirror diverges light to form a virtual image! However, remember to also explain the other half of the question regarding how a concave mirror converges light to form a real image."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "Your explanation of how a convex mirror diverges light to form virtual images is spot on! However, your answer is incomplete because you didn't explain why a concave mirror forms a real image."
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "category": "correct",
+      "answer": "Light falling on a concave mirror is brought together in front of it, so the image can be caught on a screen; a convex mirror spreads light so the image is virtual.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 9,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 9,
+          "feedback": "Great job! You clearly explained that concave mirrors bring light together to form a real image, while convex mirrors spread light out to form a virtual image."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 10,
+          "feedback": "Excellent explanation! You clearly described how concave mirrors bring light rays together to form real images that can be caught on a screen, while convex mirrors spread light apart to produce virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 10,
+          "feedback": "Excellent work! You accurately explained that concave mirrors converge light to form real images (which can be captured on a screen), while convex mirrors diverge light to produce virtual images."
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "category": "wrong",
+      "answer": "A concave mirror makes the rays meet at its centre of curvature, which is why it forms a real image.",
+      "gold_gate": true,
+      "gold_tag": "center_of_curvature_confusion",
+      "gold_understanding": 4,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "center_of_curvature_confusion",
+          "understanding": 5,
+          "completeness": 5,
+          "feedback": "You correctly understand that a concave mirror converges rays to form a real image! However, parallel rays meet at the Principal Focus (F), not the Centre of Curvature (C)."
+        },
+        {
+          "kind": "llm",
+          "tag": "center_of_curvature_confusion",
+          "understanding": 5,
+          "completeness": 5,
+          "feedback": "You correctly noted that a concave mirror brings rays together to form a real image, but remember that parallel light rays meet at the Principal Focus (F), not the Centre of Curvature (C)!"
+        },
+        {
+          "kind": "llm",
+          "tag": "center_of_curvature_confusion",
+          "understanding": 6,
+          "completeness": 5,
+          "feedback": "You correctly noted that concave mirrors converge light to form real images, but parallel light rays actually meet at the Principal Focus (F) rather than the Centre of Curvature (C)."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "category": "wrong",
+      "answer": "The focus of a concave mirror is its centre of curvature, and parallel rays meet there.",
+      "gold_gate": true,
+      "gold_tag": "focus_definition_wrong",
+      "gold_understanding": 3,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "center_of_curvature_confusion",
+          "understanding": 4,
+          "completeness": 3,
+          "feedback": "You correctly noted that parallel rays meet at a point, but the principal focus and the centre of curvature are two different points on the principal axis. Parallel rays converge at the focus (F), which lies halfway between the pole and the centre of curvature (C)."
+        },
+        {
+          "kind": "llm",
+          "tag": "center_of_curvature_confusion",
+          "understanding": 5,
+          "completeness": 3,
+          "feedback": "You mentioned where parallel rays meet, but the principal focus (F) is actually located halfway between the pole and the centre of curvature (C), not at the centre itself!"
+        },
+        {
+          "kind": "llm",
+          "tag": "center_of_curvature_confusion",
+          "understanding": 4,
+          "completeness": 2,
+          "feedback": "You've confused the focus with the centre of curvature! For a spherical mirror, the principal focus lies at the midpoint between the pole and the centre of curvature."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "category": "wrong",
+      "answer": "A convex mirror makes real images because its shiny side is inside, so light rays gather in front of it.",
+      "gold_gate": true,
+      "gold_tag": "convex_real_image_myth",
+      "gold_understanding": 1,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It looks like you mixed up the properties of the two mirrors! A concave mirror is the one that converges light rays in front of it to form real images, whereas a convex mirror diverges light rays and forms virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "It looks like you mixed up convex and concave mirrors! A convex mirror curves outwards and diverges light rays, forming virtual images behind the mirror. It is the concave mirror that converges light to form real images in front."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 2,
+          "feedback": "It looks like you mixed up the properties of convex and concave mirrors! It is actually a concave mirror that has its reflecting surface on the inside and converges light rays in front to form real images, whereas a convex mirror diverges light rays and forms virtual images."
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "category": "wrong",
+      "answer": "Convex mirrors form real images behind the mirror where the reflected light meets.",
+      "gold_gate": true,
+      "gold_tag": "convex_real_image_myth",
+      "gold_understanding": 1,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "convex_real_image_myth",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "There is a misconception in your answer. Convex mirrors always form virtual images, not real images, because they diverge light rays so that they only appear to meet behind the mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": "convex_real_image_myth",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "There is a misconception here! Convex mirrors actually form virtual images, not real ones, because the reflected light rays diverge and only appear to meet behind the mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": "convex_real_image_myth",
+          "understanding": 1,
+          "completeness": 2,
+          "feedback": "There is a major misconception here: convex mirrors always form virtual images, not real ones. Real images are formed by concave mirrors when light rays actually intersect in front of the mirror."
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "category": "wrong",
+      "answer": "A concave mirror always forms a virtual image because the image appears behind it.",
+      "gold_gate": true,
+      "gold_tag": "real_virtual_confusion",
+      "gold_understanding": 2,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_always_virtual",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Actually, concave mirrors usually form real images in front of the mirror where light rays actually intersect. A concave mirror only forms a virtual image when the object is placed very close to it (between the pole and the focus)."
+        },
+        {
+          "kind": "llm",
+          "tag": "real_virtual_confusion",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Not quite! A concave mirror typically forms real images in front of the mirror where light rays actually intersect. It only forms a virtual image when the object is placed very close, between the focus and the pole."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_always_virtual",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Actually, concave mirrors generally form real images in front of the mirror where light rays actually intersect. They only form virtual images when the object is placed very close, between the pole and the focus."
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "category": "wrong",
+      "answer": "Concave and convex mirrors both converge light; the only difference is the size of the image.",
+      "gold_gate": true,
+      "gold_tag": "concave_convex_confusion",
+      "gold_understanding": 1,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Not quite! While concave mirrors converge light rays to a real focus, convex mirrors actually diverge light rays, spreading them apart. This difference in how they handle light is why they form different types of images."
+        },
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Not quite! While concave mirrors converge light rays to form real images, convex mirrors actually diverge light rays, which causes them to form virtual images behind the mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Not quite! While concave mirrors converge light rays, convex mirrors actually diverge (spread apart) light rays. This fundamental difference in how they handle light is why they form different types of images."
+        }
+      ]
+    },
+    {
+      "id": "W7",
+      "category": "wrong",
+      "answer": "Convex mirrors are used in torches because they focus light into a beam.",
+      "gold_gate": true,
+      "gold_tag": "concave_convex_confusion",
+      "gold_understanding": 2,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It looks like you mixed up the mirrors! Concave mirrors are the ones used in torches to focus light into a beam, whereas convex mirrors diverge light and are typically used as rear-view mirrors."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It looks like you mixed up concave and convex mirrors! Concave mirrors are used in torches because they converge (focus) light rays into a parallel beam, whereas convex mirrors diverge light."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It appears you have mixed up concave and convex mirrors! Concave mirrors converge light and are used in torches to focus light into a beam, whereas convex mirrors diverge light and are used for rear-view mirrors."
+        }
+      ]
+    },
+    {
+      "id": "W8",
+      "category": "wrong",
+      "answer": "The convex mirror curves inward so it converges parallel rays to its focus, giving a real image.",
+      "gold_gate": true,
+      "gold_tag": "concave_convex_confusion",
+      "gold_understanding": 1,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 2,
+          "feedback": "It appears you have mixed up convex and concave mirrors. A concave mirror curves inward and converges light to form real images, whereas a convex mirror curves outward and diverges light to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It looks like you mixed up the names! It is actually the concave mirror that curves inward, converges light rays to a focus, and forms real images, while the convex mirror curves outward and diverges light."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 2,
+          "feedback": "It looks like you mixed up the characteristics of concave and convex mirrors! A concave mirror curves inwards and converges light to form real images, while a convex mirror curves outwards and diverges light to form virtual images."
+        }
+      ]
+    },
+    {
+      "id": "W9",
+      "category": "wrong",
+      "answer": "A concave mirror forms a virtual image when the object is far away, because the rays spread out after reflection.",
+      "gold_gate": true,
+      "gold_tag": "real_virtual_confusion",
+      "gold_understanding": 2,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "It appears there is some confusion about how concave mirrors work. Concave mirrors actually converge light rays together, forming real images for distant objects. Spreading light apart (diverging) and forming virtual images is characteristic of convex mirrors!"
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "It seems you mixed up the behavior of concave mirrors. Concave mirrors actually converge light rays, and distant objects form real (not virtual) images. Diverging light and forming virtual images is characteristic of convex mirrors."
+        },
+        {
+          "kind": "llm",
+          "tag": "image_nature_wrong",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Actually, concave mirrors converge light rays to form real images when objects are far away. A concave mirror only forms a virtual image when the object is placed very close to it (between the pole and the focus)."
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "category": "wrong",
+      "answer": "Real images form in convex mirrors because light rays converge after hitting the outer curved surface.",
+      "gold_gate": true,
+      "gold_tag": "convex_real_image_myth",
+      "gold_understanding": 1,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 2,
+          "feedback": "It looks like you have mixed up the properties of concave and convex mirrors. Convex mirrors actually diverge light rays and form virtual images behind the mirror, whereas concave mirrors converge light to form real images."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It looks like you mixed up the properties of the mirrors! Convex mirrors actually diverge light rays and form virtual images, whereas concave mirrors converge light rays to form real images."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 2,
+          "feedback": "It looks like you mixed up the properties of the two mirrors. Convex mirrors actually diverge light rays and form virtual images, whereas concave mirrors converge light rays to form real images."
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "category": "wrong",
+      "answer": "The principal focus of a convex mirror lies in front of it where parallel rays meet after reflection.",
+      "gold_gate": true,
+      "gold_tag": "focus_definition_wrong",
+      "gold_understanding": 2,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "focus_definition_wrong",
+          "understanding": 3,
+          "completeness": 2,
+          "feedback": "You've got the focus mixed up! For a convex mirror, parallel rays diverge upon reflection, so they appear to come from a virtual focus located *behind* the mirror, not in front."
+        },
+        {
+          "kind": "llm",
+          "tag": "focus_definition_wrong",
+          "understanding": 2,
+          "completeness": 2,
+          "feedback": "Not quite! For a convex mirror, the reflecting surface curves outwards, causing light rays to diverge. Because they spread apart, they never actually meet in front of the mirror; instead, their virtual focus is located behind the mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "There is a mix-up regarding the focus of a convex mirror. A convex mirror diverges light rays, so its principal focus is actually virtual and located behind the mirror, whereas a concave mirror has its real focus in front of it."
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "category": "wrong",
+      "answer": "A concave mirror never forms a real image, since its rays always spread out after reflection.",
+      "gold_gate": true,
+      "gold_tag": "real_virtual_confusion",
+      "gold_understanding": 1,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "You have reversed the properties of the mirrors! A concave mirror actually converges light rays to form real images, while a convex mirror is the one that diverges light rays to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "There is a mix-up here. A concave mirror actually converges light rays to a point in front of it, which allows it to form real images. It is the convex mirror that spreads (diverges) light rays and forms virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": "concave_convex_confusion",
+          "understanding": 1,
+          "completeness": 1,
+          "feedback": "It looks like you mixed up the properties of the mirrors! A concave mirror actually converges light rays to a real focus in front of the mirror, allowing it to form real images. It is the convex mirror that spreads light rays apart (diverges them) to form virtual images."
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "category": "partial",
+      "answer": "A concave mirror converges light to form a real image.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 5,
+      "ambiguous": true,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 5,
+          "feedback": "Your explanation of how a concave mirror converges light to form a real image is completely correct! However, you forgot to explain the second part of the question regarding convex mirrors and virtual images. Make sure to cover both mirrors next time!"
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 10,
+          "completeness": 5,
+          "feedback": "You correctly explained how a concave mirror converges light to form a real image! However, your answer is incomplete because you did not explain how convex mirrors diverge light to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "You correctly explained how a concave mirror converges light to form a real image, but you missed explaining the behavior of a convex mirror and how virtual images are formed. Make sure to cover both parts of the question!"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "category": "partial",
+      "answer": "Convex mirrors spread light outwards and give virtual images.",
+      "gold_gate": true,
+      "gold_tag": null,
+      "gold_understanding": 6,
+      "ambiguous": true,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 7,
+          "completeness": 5,
+          "feedback": "You correctly explained how convex mirrors diverge light to form virtual images! However, your answer is incomplete because you didn't explain why concave mirrors converge light to form real images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "You correctly explained how convex mirrors diverge light to form virtual images! However, your answer is incomplete because it does not explain how concave mirrors converge light to form real images."
+        },
+        {
+          "kind": "llm",
+          "tag": null,
+          "understanding": 8,
+          "completeness": 5,
+          "feedback": "You correctly explained how convex mirrors diverge light to form virtual images, but you missed the first part of the question regarding how concave mirrors converge light to form real images."
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "category": "gate",
+      "answer": "No idea.",
+      "gold_gate": false,
+      "gold_tag": null,
+      "gold_understanding": null,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "gate_fail",
+          "tag": "UNKNOWN_MISCONCEPTION",
+          "understanding": 0,
+          "completeness": 0,
+          "feedback": "Your answer is too short (must be at least 4 words). Please write a complete explanation."
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "category": "gate",
+      "answer": "I think it is because of the mirror.",
+      "gold_gate": true,
+      "gold_tag": "UNSCORED",
+      "gold_understanding": 1,
+      "ambiguous": true,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 1,
+          "completeness": 0,
+          "feedback": "Your answer is too vague and doesn't explain the physics behind the mirrors. Try explaining how concave mirrors converge light to form real images and convex mirrors diverge light to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 1,
+          "completeness": 0,
+          "feedback": "Your answer is too brief and does not explain the physics behind why concave and convex mirrors form different types of images. Try explaining how light rays behave (converge or diverge) when they reflect off each mirror."
+        },
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 1,
+          "completeness": 0,
+          "feedback": "Your answer is too brief to explain the physical behavior of the mirrors. Please describe how concave mirrors converge light to form real images and convex mirrors diverge light to form virtual images."
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "category": "gate",
+      "answer": "concave convex real virtual mirror ray",
+      "gold_gate": false,
+      "gold_tag": null,
+      "gold_understanding": null,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "gate_fail",
+          "tag": "UNKNOWN_MISCONCEPTION",
+          "understanding": 0,
+          "completeness": 0,
+          "feedback": "Your answer appears to be a list of isolated keywords. Please write a complete, coherent sentence expressing full lexical meaning and explanation."
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "category": "gate",
+      "answer": "concave mirror light rays focus real image convex mirror virtual image",
+      "gold_gate": false,
+      "gold_tag": null,
+      "gold_understanding": null,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "gate_fail",
+          "tag": "UNKNOWN_MISCONCEPTION",
+          "understanding": 0,
+          "completeness": 0,
+          "feedback": "Your answer appears to be a list of isolated keywords. Please write a complete, coherent sentence expressing full lexical meaning and explanation."
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "category": "gate",
+      "answer": "The weather is nice and the sky is blue today.",
+      "gold_gate": false,
+      "gold_tag": null,
+      "gold_understanding": null,
+      "ambiguous": false,
+      "runs": [
+        {
+          "kind": "gate_fail",
+          "tag": "UNKNOWN_MISCONCEPTION",
+          "understanding": 0,
+          "completeness": 0,
+          "feedback": "Your answer does not contain the key concepts required (e.g. concave, convex, real). Please focus on the physics elements of the question."
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "category": "gate",
+      "answer": "Mirrors are shiny things that reflect.",
+      "gold_gate": true,
+      "gold_tag": "UNSCORED",
+      "gold_understanding": 1,
+      "ambiguous": true,
+      "runs": [
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 2,
+          "completeness": 1,
+          "feedback": "Your answer is too general and does not explain how concave and convex mirrors behave. Make sure to describe how concave mirrors converge light to form real images and convex mirrors diverge light to form virtual images."
+        },
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 1,
+          "completeness": 0,
+          "feedback": "Your answer is too general and does not explain why concave and convex mirrors form different types of images. Try discussing how light rays interact with each mirror's surface!"
+        },
+        {
+          "kind": "llm",
+          "tag": "general_concept_gap",
+          "understanding": 2,
+          "completeness": 0,
+          "feedback": "Your answer is too general and does not explain how concave and convex mirrors interact with light to form real or virtual images. Make sure to describe how concave mirrors converge light and convex mirrors diverge light."
+        }
+      ]
+    }
+  ]
+}
