@@ -7,7 +7,6 @@ import re
 from database.misconception_catalog import (
   coerce_misconception_tag,
   format_misconceptions_for_prompt,
-  get_allowed_misconception_tags,
   topic_key_for,
 )
 
@@ -46,7 +45,7 @@ def _default_misconception_tag(topic: str) -> str:
   """
   topic_key = topic_key_for(topic)
 
-  if topic_key == "laws_of_reflection":
+  if topic_key == "reflection_of_light":
     return "reflection_not_equal"
   if topic_key == "plane_mirror":
     return "plane_mirror_image_properties"
@@ -583,8 +582,6 @@ def generate_questions(
     if not unique_questions:
       raise RuntimeError("LLM returned no valid unique questions")
 
-    allowed_tags = set(get_allowed_misconception_tags(topic))
-
     # Attach a simple, robust misconception map if missing so that
     # evaluation can always infer a misconception tag from any wrong
     # option.
@@ -600,31 +597,23 @@ def generate_questions(
       if _has_equivalent_answer_choices(q, topic):
         continue
 
-
-      if not isinstance(q.get("misconception_map"), dict):
-        mis_map = {}
-        for idx in range(len(options)):
-          if idx == correct_idx:
-            continue
-          mis_map[str(idx)] = coerce_misconception_tag(default_tag, topic)
-        q["misconception_map"] = mis_map
-      else:
-        sanitized_map = {}
-        for key, value in q["misconception_map"].items():
-          if not str(key).isdigit() or int(key) >= len(options):
-            continue
-          coerced = coerce_misconception_tag(value, topic)
-          if coerced in allowed_tags and coerced != "general_concept_gap":
-            sanitized_map[str(key)] = coerced
-        if sanitized_map and len(sanitized_map) > 0:
-          q["misconception_map"] = sanitized_map
+      # Per-index fallback: keep the LLM's tag for each wrong option when
+      # it's valid, otherwise fill just that option with the topic default
+      # -- never leave an option missing from the map entirely, since a
+      # missing key degrades to a generic tag at submission time even when
+      # every other option in the same question was tagged correctly.
+      raw_map = q.get("misconception_map") if isinstance(q.get("misconception_map"), dict) else {}
+      mis_map = {}
+      for idx in range(len(options)):
+        if idx == correct_idx:
+          continue
+        raw_value = raw_map.get(str(idx))
+        coerced = coerce_misconception_tag(raw_value, topic) if raw_value else None
+        if coerced and coerced != "general_concept_gap":
+          mis_map[str(idx)] = coerced
         else:
-          mis_map = {}
-          for idx in range(len(options)):
-            if idx == correct_idx:
-              continue
-            mis_map[str(idx)] = coerce_misconception_tag(default_tag, topic)
-          q["misconception_map"] = mis_map
+          mis_map[str(idx)] = coerce_misconception_tag(default_tag, topic)
+      q["misconception_map"] = mis_map
 
       # Ensure topic is present so downstream consumers don't need to
       # guess.
@@ -667,28 +656,18 @@ def generate_questions(
           continue
 
 
-        if not isinstance(q.get("misconception_map"), dict):
-          mis_map = {}
-          for idx in range(len(options)):
-            if idx == correct_idx:
-              continue
-            mis_map[str(idx)] = coerce_misconception_tag(default_tag, topic)
-          q["misconception_map"] = mis_map
-        else:
-          sanitized_map = {}
-          for key, value in q["misconception_map"].items():
-            coerced = coerce_misconception_tag(value, topic)
-            if coerced in allowed_tags and coerced != "general_concept_gap":
-              sanitized_map[str(key)] = coerced
-          if sanitized_map:
-            q["misconception_map"] = sanitized_map
+        raw_map = q.get("misconception_map") if isinstance(q.get("misconception_map"), dict) else {}
+        mis_map = {}
+        for idx in range(len(options)):
+          if idx == correct_idx:
+            continue
+          raw_value = raw_map.get(str(idx))
+          coerced = coerce_misconception_tag(raw_value, topic) if raw_value else None
+          if coerced and coerced != "general_concept_gap":
+            mis_map[str(idx)] = coerced
           else:
-            mis_map = {}
-            for idx in range(len(options)):
-              if idx == correct_idx:
-                continue
-              mis_map[str(idx)] = coerce_misconception_tag(default_tag, topic)
-            q["misconception_map"] = mis_map
+            mis_map[str(idx)] = coerce_misconception_tag(default_tag, topic)
+        q["misconception_map"] = mis_map
 
         if not q.get("topic"):
           q["topic"] = topic
