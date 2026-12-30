@@ -1186,7 +1186,7 @@ async def upload_material(
 
 
 @router.post("/api/material/chat")
-async def chat_with_material(req: MaterialChatRequest):
+def chat_with_material(req: MaterialChatRequest):
     if not req.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty")
     try:
@@ -1231,7 +1231,7 @@ class MaterialSlidesRequest(BaseModel):
 
 
 @router.post("/api/material/slides/generate")
-async def generate_material_slides(req: MaterialSlidesRequest):
+def generate_material_slides(req: MaterialSlidesRequest):
     try:
         res = material_tutor_agent.generate_slide_deck(
             session_id=req.session_id,

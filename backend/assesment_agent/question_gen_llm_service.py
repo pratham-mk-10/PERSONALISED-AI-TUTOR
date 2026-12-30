@@ -14,9 +14,9 @@ _ENV_CANDIDATES = [
 
 
 def _load_env_files():
-    for env_path in _ENV_CANDIDATES:
+    for env_path in reversed(_ENV_CANDIDATES):
         if env_path.exists():
-            load_dotenv(dotenv_path=env_path, override=True)
+            load_dotenv(dotenv_path=env_path, override=False)
 
 
 _load_env_files()
@@ -24,8 +24,6 @@ _load_env_files()
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 
 def _get_api_key():
-    # Reload env each request to pick up updates without relying on import-time values.
-    _load_env_files()
     return os.getenv("GEMINI_API_KEY", "").strip()
 
 

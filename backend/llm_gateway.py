@@ -31,9 +31,9 @@ _ENV_PATHS = [
     _BACKEND_ROOT.parent / ".env",
 ]
 
-for _p in reversed(_ENV_PATHS):          # load in reverse so root .env wins
+for _p in reversed(_ENV_PATHS):  # Process settings take priority, then root .env.
     if _p.exists():
-        load_dotenv(dotenv_path=_p, override=True)
+        load_dotenv(dotenv_path=_p, override=False)
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -97,10 +97,7 @@ def _set_active_model(model: Optional[str]) -> None:
 # Helpers
 # ---------------------------------------------------------------------------
 def _load_keys() -> tuple[str, str]:
-    """Return (gemini_key, mistral_key) freshly read from env."""
-    for _p in reversed(_ENV_PATHS):
-        if _p.exists():
-            load_dotenv(dotenv_path=_p, override=True)
+    """Read current process keys without resetting unrelated configuration."""
     return (
         os.getenv("GEMINI_API_KEY", "").strip(),
         os.getenv("MISTRAL_API_KEY", "").strip(),

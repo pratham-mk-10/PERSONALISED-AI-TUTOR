@@ -10,9 +10,11 @@ from typing import Any
 
 try:
     from database.connection import get_connection
+    from database.models import ensure_behavior_table, ensure_student_topics_table
     from database.misconception_catalog import get_misconception_metadata
 except ImportError:  # pragma: no cover - when imported as backend.<pkg>
     from backend.database.connection import get_connection
+    from backend.database.models import ensure_behavior_table, ensure_student_topics_table
     from backend.database.misconception_catalog import get_misconception_metadata
 
 _READY = False
@@ -25,6 +27,9 @@ def ensure_tables() -> None:
     global _READY
     if _READY:
         return
+    # A new student can open progress before starting their first lesson.
+    ensure_behavior_table()
+    ensure_student_topics_table()
     conn = get_connection()
     try:
         cur = conn.cursor()
